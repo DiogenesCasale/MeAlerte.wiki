@@ -1,0 +1,1 @@
+- [Dicionário de dados](link), para consultar o dicionário de dados do sistema.  
