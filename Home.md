@@ -1,4 +1,4 @@
-MeAlerte - Gerenciamento de Medicamentos é um projeto desenvolvido para a disciplina de **PROJETO E DESENVOLVIMENTO DE SISTEMAS 2**, do curso superior de Tecnologia em Análise e Desenvolvimento de Sistemas do **Instituto Federal de São Paulo, campus Barretos**.  
+**MeAlerte - Gerenciamento de Medicamentos** é um projeto desenvolvido para a disciplina de **PROJETO E DESENVOLVIMENTO DE SISTEMAS 2**, do curso superior de Tecnologia em Análise e Desenvolvimento de Sistemas do Instituto Federal de São Paulo, campus Barretos.  
 
 O sistema foi idealizado para atender principalmente idosos e pacientes crônicos, ajudando o usuário a seguir corretamente seu tratamento médico e promovendo **mais autonomia, segurança e qualidade de vida**. O aplicativo é totalmente offline, simples e acessível.
 
