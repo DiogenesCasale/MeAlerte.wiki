@@ -6,4 +6,4 @@ Para visualizar a documentação, consulte:
 
 - [Arquitetura](link), para informações sobre a arquitetura utilizada no software;  
 - [Tecnologias](link), para informações sobre as tecnologias e as licenças dos softwares utilizados;  
-- [Documentação](link), para visualização dos requisitos e demais informações sobre a documentação do sistema.  
+- [Documentação](https://github.com/DiogenesCasale/MeAlerte/wiki/Documenta%C3%A7%C3%A3o), para visualização dos requisitos e demais informações sobre a documentação do sistema.  
