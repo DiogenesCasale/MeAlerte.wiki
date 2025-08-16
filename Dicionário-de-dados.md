@@ -20,10 +20,10 @@ Tabela referente a um medicamento do sistema.
 | Nome            | Tipo     | Anulável | Mapeada | Atributos Especiais              | Restrições                                    | Descrição |
 |-----------------|----------|----------|---------|----------------------------------|-----------------------------------------------|-----------|
 | id              | INTEGER  | Não      | Sim     | PK, AUTOINCREMENT                | Único                                         | Identificador único do medicamento |
-| nome            | TEXT     | Não      | Sim     |                                  | Mínimo 1 caractere, obrigatório               | Nome do medicamento |
-| hora            | TEXT     | Não      | Sim     |                                  | Formato `HH:MM` (24h), obrigatório            | Horário previsto para o uso do medicamento |
-| dose            | TEXT     | Não      | Sim     |                                  | Obrigatório                                   | Dosagem a ser tomada (ex.: 500mg, 1 comprimido) |
-| intervalo       | INTEGER  | Não      | Sim     |                                  | Valor em horas, obrigatório                   | Intervalo de repetição entre doses |
-| duracao         | INTEGER  | Não      | Sim     |                                  | Valor em dias, obrigatório                    | Quantidade de dias de uso do medicamento |
-| qtde_disponivel | INTEGER  | Não      | Sim     |                                  | Deve ser ≥ 0, obrigatório                     | Quantidade disponível em estoque |
-| observacao      | TEXT     | Sim      | Sim     |                                  | Opcional                                      | Observações adicionais sobre o medicamento |
+| nome            | TEXT     | Não      | Sim     | -                                | Mínimo 1 caractere, obrigatório               | Nome do medicamento |
+| hora            | TEXT     | Não      | Sim     | -                                | Formato `HH:MM` (24h), obrigatório            | Horário previsto para o uso do medicamento |
+| dose            | TEXT     | Não      | Sim     | -                                | Obrigatório                                   | Dosagem a ser tomada (ex.: 500mg, 1 comprimido) |
+| intervalo       | INTEGER  | Não      | Sim     | -                                | Valor em horas, obrigatório                   | Intervalo de repetição entre doses |
+| duracao         | INTEGER  | Não      | Sim     | -                                | Valor em dias, obrigatório                    | Quantidade de dias de uso do medicamento |
+| qtde_disponivel | INTEGER  | Não      | Sim     | -                                | Deve ser ≥ 0, obrigatório                     | Quantidade disponível em estoque |
+| observacao      | TEXT     | Sim      | Sim     | -                                | Opcional                                      | Observações adicionais sobre o medicamento |
