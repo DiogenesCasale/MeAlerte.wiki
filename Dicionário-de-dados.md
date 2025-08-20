@@ -3,7 +3,7 @@
 A base de dados do sistema deve possuir o nome `DBMeAlerte.db`.  
 Ela será implementada utilizando **SQLite**, por ser um banco de dados leve, embarcado e adequado para aplicações móveis.  
 
-O banco será acessado diretamente pelo aplicativo desenvolvido em **Flutter**, utilizando bibliotecas de integração (como `sqflite` ou `drift`) para manipulação dos dados.  
+O banco será acessado diretamente pelo aplicativo desenvolvido em **Flutter**, utilizando a biblioteca **sqflite** para manipulação dos dados.  
 
 Diferente de sistemas que utilizam servidores de banco de dados (como SQL Server ou MySQL), o **SQLite não necessita de configuração de usuário, senha ou porta de conexão**. O arquivo do banco é criado e gerenciado localmente no dispositivo do usuário.  
 
