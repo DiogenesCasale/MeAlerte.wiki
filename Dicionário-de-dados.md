@@ -27,7 +27,7 @@ Tabela referente a um medicamento do sistema.
 
 ---
 
-## tblMedicamentosAgendamentos
+## tblMedicamentosAgendados
 
 Tabela para guardar a relação entre agendamento e medicamento.
 
