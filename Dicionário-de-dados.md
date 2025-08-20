@@ -17,13 +17,28 @@ A seguir são descritas as tabelas a serem modeladas no banco de dados.
 
 Tabela referente a um medicamento do sistema.
 
-| Nome            | Tipo     | Anulável | Mapeada | Atributos Especiais              | Restrições                                    | Descrição |
-|-----------------|----------|----------|---------|----------------------------------|-----------------------------------------------|-----------|
-| id              | INTEGER  | Não      | Sim     | PK, AUTOINCREMENT                | Único                                         | Identificador único do medicamento |
-| nome            | TEXT     | Não      | Sim     | -                                | Mínimo 1 caractere, obrigatório               | Nome do medicamento |
-| hora            | TEXT     | Não      | Sim     | -                                | Formato `HH:MM` (24h), obrigatório            | Horário previsto para o uso do medicamento |
-| dose            | TEXT     | Não      | Sim     | -                                | Obrigatório                                   | Dosagem a ser tomada (ex.: 500mg, 1 comprimido) |
-| intervalo       | INTEGER  | Não      | Sim     | -                                | Valor em horas, obrigatório                   | Intervalo de repetição entre doses |
-| duracao         | INTEGER  | Não      | Sim     | -                                | Valor em dias, obrigatório                    | Quantidade de dias de uso do medicamento |
-| qtde_disponivel | INTEGER  | Não      | Sim     | -                                | Deve ser ≥ 0, obrigatório                     | Quantidade disponível em estoque |
-| observacao      | TEXT     | Sim      | Sim     | -                                | Opcional                                      | Observações adicionais sobre o medicamento |
+| Nome       | Tipo    | Anulável | Atributos Especiais       | Restrições                              | Descrição                           |
+|------------|---------|----------|--------------------------|---------------------------------------|-----------------------------------|
+| id         | INTEGER | Não      | PK, AUTOINCREMENT        | Único                                 | Identificador único do medicamento |
+| nome       | TEXT    | Não      | -                        | Mínimo 1 caractere, obrigatório       | Nome do medicamento                |
+| quantidade | INTEGER | Não      | -                        | Deve ser ≥ 0, obrigatório              | Quantidade disponível em estoque  |
+| observacao | TEXT    | Sim      | -                        | Opcional                              | Observações adicionais sobre o medicamento |
+| data_criacao | TEXT  | Não      | -                        | Formato `YYYY-MM-DD HH:MM:SS`, obrigatório | Data e hora de criação do registro |
+
+---
+
+## tblMedicamentosAgendamentos
+
+Tabela para guardar a relação entre agendamento e medicamento.
+
+| Nome           | Tipo    | Anulável | Atributos Especiais       | Restrições                                     | Descrição                                     |
+|----------------|---------|----------|--------------------------|------------------------------------------------|-----------------------------------------------|
+| id             | INTEGER | Não      | PK, AUTOINCREMENT        | Único                                          | Identificador único do agendamento             |
+| hora           | TEXT    | Não      | -                        | Formato `HH:MM` (24h), obrigatório             | Horário previsto para o uso do medicamento     |
+| dose           | TEXT    | Não      | -                        | Obrigatório                                    | Dosagem a ser tomada (ex.: 500mg, 1 comprimido)|
+| intervalo      | INTEGER | Não      | -                        | Valor em horas, obrigatório                    | Intervalo de repetição entre doses              |
+| dias           | INTEGER | Não      | -                        | Deve ser ≥ 0, obrigatório                       | Quantidade de dias de uso do medicamento        |
+| observacao     | TEXT    | Sim      | -                        | Opcional                                       | Observações adicionais sobre o medicamento      |
+| medicamento_id | INTEGER | Não      | -                        | Obrigatório a existência em tblMedicamentos   | Referência ao medicamento correspondente        |
+| data_criacao   | TEXT    | Não      | -                        | Formato `YYYY-MM-DD HH:MM:SS`, obrigatório     | Data e hora de criação do registro               |
+
