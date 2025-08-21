@@ -1,2 +1,13 @@
-teste!
-[alt](<img width="789" height="515" alt="image" src="https://github.com/user-attachments/assets/9a1899ef-7eca-455e-834c-ba447079e8ff" />)
+Os casos de uso descrevem o comportamento básico do sistema. A figura abaixo exibe o diagrama de casos de uso do sistema.
+
+<img width="789" height="515" alt="image" src="https://github.com/user-attachments/assets/541d10f8-1699-48d6-985b-3538bf63d923" />
+
+O único ator neste sistema é o próprio usuário, que utiliza o sistema de forma irrestrita.
+
+# 📑 Casos de Uso
+
+## RF01. Iniciar Aplicativo
+
+O usuário inicia o aplicativo para visualizar a tela inicial com a listagem dos medicamentos a serem tomados no dia.  
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Casos-de-Uso-%E2%80%90-RF01.-Iniciar-Aplicativo).
