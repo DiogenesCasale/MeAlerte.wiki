@@ -2,7 +2,7 @@
 
 Este caso de uso ocorre quando o usuário deseja cadastrar um novo medicamento.  
 
-Para maiores informações sobre o requisito, consulte o [RF02 – Adicionar Medicamento](./Requisito-Funcional-‐-RF02).
+Para maiores informações sobre o requisito, consulte o [RF02](https://github.com/DiogenesCasale/MeAlerte/wiki/RF02).
 
 **Autores:**  
 Usuário  
