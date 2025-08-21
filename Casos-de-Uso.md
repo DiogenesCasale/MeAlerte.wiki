@@ -10,4 +10,28 @@ O único ator neste sistema é o próprio usuário, que utiliza o sistema de for
 
 O usuário inicia o aplicativo para visualizar a tela inicial com a listagem dos medicamentos a serem tomados no dia.  
 
-Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Casos-de-Uso-%E2%80%90-RF01.-Iniciar-Aplicativo).
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Iniciar-Aplicativo).
+
+## RF02. Adicionar Medicamento
+
+O usuário informa dados de um novo medicamento através do botão de adicionar.  
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Medicamento).
+
+## RF03. Atualizar Medicamento
+ 
+O usuário seleciona um medicamento para editar ou excluir.  
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Medicamento).
+
+## RF04. Listar Medicamentos
+ 
+O usuário seleciona um medicamento para editar ou excluir.  
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Medicamentos).
+
+## RF05. Excluir Medicamentos
+ 
+O usuário seleciona um medicamento para editar ou excluir.  
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Medicamento).
