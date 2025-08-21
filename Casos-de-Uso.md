@@ -14,24 +14,24 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF02. Adicionar Medicamento
 
-O usuário informa dados de um novo medicamento através do botão de adicionar.  
+O usuário informa dados de um novo medicamento através do botão de adicionar no canto inferior direito da tela (representado com um ícone de "+").  
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Medicamento).
 
 ## RF03. Atualizar Medicamento
  
-O usuário seleciona um medicamento para editar ou excluir.  
+O usuário seleciona um medicamento existente e altera informações como nome, dosagem, horário ou observação.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Medicamento).
 
 ## RF04. Listar Medicamentos
  
-O usuário seleciona um medicamento para editar ou excluir.  
+O sistema apresenta ao usuário todos os medicamentos cadastrados, organizados por data e horário.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Medicamentos).
 
 ## RF05. Excluir Medicamentos
  
-O usuário seleciona um medicamento para editar ou excluir.  
+O usuário seleciona um medicamento existente e opta por removê-lo permanentemente do sistema.  
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Medicamento).
