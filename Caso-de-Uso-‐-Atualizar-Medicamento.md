@@ -2,7 +2,7 @@
 
 Este caso de uso ocorre quando o usuário deseja alterar informações de um medicamento já cadastrado.  
 
-Para maiores informações sobre o requisito, consulte o [RF03 – Atualizar Medicamento](./Requisito-Funcional-‐-RF03).
+Para maiores informações sobre o requisito, consulte o [RF03](https://github.com/DiogenesCasale/MeAlerte/wiki/RF03).
 
 **Autores:**  
 Usuário  
