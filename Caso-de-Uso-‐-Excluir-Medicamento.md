@@ -2,7 +2,7 @@
 
 Este caso de uso ocorre quando o usuário deseja remover permanentemente um medicamento do sistema.  
 
-Para maiores informações sobre o requisito, consulte o [RF05 – Excluir Medicamento](./Requisito-Funcional-‐-RF05).
+Para maiores informações sobre o requisito, consulte o [RF05](https://github.com/DiogenesCasale/MeAlerte/wiki/RF05).
 
 **Autores:**  
 Usuário  
