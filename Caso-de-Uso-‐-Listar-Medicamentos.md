@@ -2,7 +2,7 @@
 
 Este caso de uso ocorre quando o usuário deseja visualizar todos os medicamentos cadastrados.  
 
-Para maiores informações sobre o requisito, consulte o [RF04 – Listar Medicamentos](./Requisito-Funcional-‐-RF04).
+Para maiores informações sobre o requisito, consulte o [RF04](https://github.com/DiogenesCasale/MeAlerte/wiki/RF04).
 
 **Autores:**  
 Usuário  
