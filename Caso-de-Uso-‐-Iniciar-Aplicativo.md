@@ -3,7 +3,7 @@ Este caso de uso ocorre quando o usuário deseja abrir o aplicativo.
 Para maiores informações sobre o requisito, consulte o [RF01](https://github.com/DiogenesCasale/MeAlerte/wiki/RF01).
 
 ## Autores:
-Usuário  
+Usuário.
 
 ## Pré-condição:  
 - O aplicativo deve estar instalado no dispositivo.  
