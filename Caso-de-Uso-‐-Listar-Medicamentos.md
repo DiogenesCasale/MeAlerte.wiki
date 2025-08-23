@@ -1,5 +1,3 @@
-# Listar Medicamentos
-
 Este caso de uso ocorre quando o usuário está cadastrando ou editando algum medicamento no sistema. 
 
 Para maiores informações sobre o requisito, consulte o [RF04](https://github.com/DiogenesCasale/MeAlerte/wiki/RF04).
