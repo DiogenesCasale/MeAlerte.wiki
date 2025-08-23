@@ -1,14 +1,16 @@
-# Caso de Uso – Excluir Medicamento
-
 Este caso de uso ocorre quando o usuário deseja remover permanentemente um medicamento do sistema.  
 
 Para maiores informações sobre o requisito, consulte o [RF05](https://github.com/DiogenesCasale/MeAlerte/wiki/RF05).
 
-**Autores:**  
-Usuário  
+## Autores:
+Usuário.
 
-**Pré-condição:**  
-O aplicativo deve estar iniciado e já deve existir ao menos um medicamento cadastrado.  
+## Pré-condição:  
+- O usuário deve estar logado no aplicativo.
+- O usuário deve estar na tela inicial do aplicativo.
+- O medicamento que será excluído deve existir no banco de dados.
 
-**Pós-condição:**  
-O medicamento é removido do banco e não aparece mais na tela inicial.
+## Pós-condição:  
+- Se a exclusão for confirmada, o medicamento é removido permanentemente do banco de dados.
+- A lista de medicamentos na tela inicial é atualizada para refletir a exclusão.
+- Se a exclusão for cancelada, nenhum dado é alterado.
