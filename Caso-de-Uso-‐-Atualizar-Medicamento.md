@@ -5,7 +5,7 @@ Este caso de uso ocorre quando o usuário deseja alterar informações de um med
 Para maiores informações sobre o requisito, consulte o [RF03](https://github.com/DiogenesCasale/MeAlerte/wiki/RF03).
 
 ## Autores:  
-Usuário  
+Usuário.
 
 ## Pré-condição:  
 - O usuário deve estar logado no aplicativo.
