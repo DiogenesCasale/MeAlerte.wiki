@@ -9,4 +9,4 @@ Usuário
 O aplicativo deve estar instalado no dispositivo.  
 
 ## Pós-condição:  
-A tela inicial é exibida com as informações do(s) medicamento(s) a ser(em) tomado(s) no dia. Caso não tiver nenhum cadastro de medicamento para o dia, o sistema exibirá a seguinte mensagem: “Nenhum medicamento para tomar hoje”.
+A tela inicial é exibida com as informações do(s) medicamento(s) a ser(em) tomado(s) no dia. Caso não haja medicamentos cadastrados para a data atual, o sistema exibirá a seguinte mensagem: “Não há medicamentos para tomar hoje.”.
