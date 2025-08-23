@@ -1,8 +1,20 @@
 # Requisitos Funcionais
 Descrevem funcionalidades do sistema.
 
-## RF01 - Realizar Cadastro de Medicamento
-Realiza o cadastro do medicamento com as informações fornecidas pelo usuário, exibindo uma mensagem de Dados Salvos com Sucesso. Consulte [aqui](link) para mais detalhes.
+## RF01 - Iniciar Aplicativo
+Realiza a listagem na tela inicial do aplicativo dos medicamentos cadastrados pelo usuário. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Iniciar-Aplicativo) para mais detalhes.
+
+## RF02 - Adicionar Medicamento
+Realiza o cadastro do medicamento no banco de dados com as informações fornecidas pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Medicamento) para mais detalhes.
+
+## RF03 - Atualizar Medicamento
+Realiza a alteração no banco de dados das informações do medicamento selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Medicamento) para mais detalhes.
+
+## RF04 - Listar Medicamentos
+Realiza a listagem dos medicamentos já cadastrados no sistema quando o usuário entra na tela de cadastro do medicamento e clica no campo "Nome do Medicamento". Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Medicamentos) para mais detalhes.
+
+## RF05 - Excluir Medicamento
+Realiza a exclusão no banco de dados do medicamento selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Medicamento) para mais detalhes.
 
 # Requisitos Não Funcionais
 Descrevem propriedades do sistema.
@@ -12,3 +24,6 @@ O sistema deve ser escrito na linguagem de programação Flutter, utilizando a v
 
 ## RNF02 - Ambiente de execução
 O sistema deve ser executado em ambiente Android e/ou IOS, a partir da versão X do Android ou versão X do IOS, em dispositivos móveis com processamento de 4GB RAM ou superior e 50MB de espaço livre de armazenamento.
+
+## RNF03 - Mensagem Tratada de Erros
+O sistema deve tratar todas as situações de erro de forma amigável, exibindo mensagens claras e compreensíveis para o usuário, evitando termos técnicos ou mensagens genéricas. Por exemplo, caso haja falha ao salvar um novo medicamento devido ao dispositivo do usuário ter excedido o limite de armazenamento, o sistema deverá informar ao usuário que não foi possível salvar os dados e indicar a causa do problema de maneira compreensível, como: “Não foi possível salvar o medicamento. Seu dispositivo atingiu o limite de armazenamento. Libere espaço e tente novamente.” Essa tratativa garante que o usuário compreenda o problema ocorrido e saiba como proceder, sem comprometer a experiência de uso do aplicativo.
