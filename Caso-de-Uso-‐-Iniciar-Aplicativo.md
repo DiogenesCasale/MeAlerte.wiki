@@ -1,4 +1,4 @@
-Este caso de uso ocorre quando o usuário deseja abrir o aplicativo para visualizar os medicamentos do dia.  
+Este caso de uso ocorre quando o usuário deseja abrir o aplicativo.  
 
 Para maiores informações sobre o requisito, consulte o [RF01](https://github.com/DiogenesCasale/MeAlerte/wiki/RF01).
 
