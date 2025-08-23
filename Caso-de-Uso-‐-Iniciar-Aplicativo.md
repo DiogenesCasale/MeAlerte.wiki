@@ -1,14 +1,12 @@
-# Caso de Uso – Iniciar Aplicativo
-
 Este caso de uso ocorre quando o usuário deseja abrir o aplicativo para visualizar os medicamentos do dia.  
 
 Para maiores informações sobre o requisito, consulte o [RF01](https://github.com/DiogenesCasale/MeAlerte/wiki/RF01).
 
-**Autores:**  
+## Autores:
 Usuário  
 
-**Pré-condição:**  
+## Pré-condição:  
 O aplicativo deve estar instalado no dispositivo.  
 
-**Pós-condição:**  
-A tela inicial é exibida com os medicamentos do dia ou a mensagem “Nenhum medicamento cadastrado”.
+## Pós-condição:  
+A tela inicial é exibida com as informações do(s) medicamento(s) a ser(em) tomado(s) no dia. Caso não tiver nenhum cadastro de medicamento para o dia, o sistema exibirá a seguinte mensagem: “Nenhum medicamento para tomar hoje”.
