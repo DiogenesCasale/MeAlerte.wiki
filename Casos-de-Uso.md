@@ -26,7 +26,7 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF04. Listar Medicamentos
  
-O sistema apresenta ao usuário todos os medicamentos cadastrados, organizados por data e horário.
+O sistema apresenta ao usuário todos os medicamentos cadastrados, organizados primeiramente por nome, e depois por data e horário de sua criação.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Medicamentos).
 
