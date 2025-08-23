@@ -4,11 +4,15 @@ Este caso de uso ocorre quando o usuário deseja alterar informações de um med
 
 Para maiores informações sobre o requisito, consulte o [RF03](https://github.com/DiogenesCasale/MeAlerte/wiki/RF03).
 
-**Autores:**  
+## Autores:  
 Usuário  
 
-**Pré-condição:**  
-O aplicativo deve estar iniciado e já deve existir ao menos um medicamento cadastrado.  
+## Pré-condição:  
+- O usuário deve estar logado no aplicativo.
+- O medicamento a ser atualizado deve existir no banco de dados.
+- O usuário deve estar na tela inicial do aplicativo.
 
-**Pós-condição:**  
-O medicamento é atualizado no banco de dados e aparece na tela inicial.
+## Pós-condição:  
+- O medicamento selecionado é atualizado no banco de dados.
+- O sistema exibe a tela inicial com a listagem de medicamentos revisada.
+- O usuário é informado sobre o resultado da operação (sucesso ou falha).
