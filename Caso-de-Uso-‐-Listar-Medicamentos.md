@@ -12,5 +12,5 @@ Sistema.
 - O banco de dados deve conter medicamentos previamente cadastrados.
 
 **Pós-condição:**  
-- O campo **Nome do medicamento** pode ser preenchido automaticamente a partir da lista de sugestões.
+- O campo **Nome do Medicamento** pode ser preenchido automaticamente a partir da lista de sugestões.
 - O usuário é informado visualmente sobre medicamentos já cadastrados, evitando duplicidade.
