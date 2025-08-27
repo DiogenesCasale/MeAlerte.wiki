@@ -4,7 +4,7 @@ Os casos de uso descrevem o comportamento básico do sistema. A figura abaixo ex
 
 O único ator neste sistema é o próprio usuário, que utiliza o sistema de forma irrestrita.
 
-# 📑 Casos de Uso
+# Casos de Uso
 
 ## RF01. Iniciar Aplicativo
 
