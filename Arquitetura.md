@@ -11,7 +11,7 @@ O sistema é dividido em três principais camadas:
 - **Camada de Apresentação (Front-end)**  
   - Desenvolvida em **Flutter**, utilizando a biblioteca **Material Design** para manter uma interface acessível, minimalista e intuitiva.  
   - Navegação feita por **barra inferior**, com ícones simples e acessíveis.  
-  - Responsável por exibir telas de **dashboard**, **cadastro**, **histórico** e **configurações**.  
+  - Responsável por exibir telas de **ínicio**, **histórico**, **cadastro** e **configurações**.  
 
 - **Camada de Lógica de Negócio (Controladores)**  
   - Implementada em **Dart** com o padrão **MVC** e gerenciamento de estado com **GetX**.  
