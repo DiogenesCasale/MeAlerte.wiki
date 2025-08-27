@@ -4,7 +4,7 @@ O **MeAlerte – Gerenciamento de Medicamentos** foi projetado com uma **arquite
 
 ---
 
-## 🔹 Estrutura em Camadas
+##  Estrutura em Camadas
 
 O sistema é dividido em três principais camadas:  
 
@@ -27,7 +27,7 @@ O sistema é dividido em três principais camadas:
 
 ---
 
-## 🔹 Notificações
+##  Notificações
 
 - Implementadas com o pacote **flutter_local_notifications**.  
 - Funcionam **offline**, disparando lembretes sonoros e visuais no horário programado.  
@@ -35,7 +35,7 @@ O sistema é dividido em três principais camadas:
 
 ---
 
-## 🔹 Justificativas da Arquitetura
+##  Justificativas da Arquitetura
 
 - **Monolítica com modularização interna** → reduz complexidade, ideal para aplicativos simples e de uso offline.  
 - **Flutter** → único código para Android e iOS, com bom desempenho e suporte à acessibilidade.  
@@ -44,4 +44,4 @@ O sistema é dividido em três principais camadas:
 
 ---
 
-📌 Para mais informações sobre ferramentas, consulte [Tecnologias](https://github.com/DiogenesCasale/MeAlerte/wiki/Tecnologias).
+Para mais informações sobre ferramentas, consulte [Tecnologias](https://github.com/DiogenesCasale/MeAlerte/wiki/Tecnologias).
