@@ -20,7 +20,7 @@ Realiza a exclusão no banco de dados do medicamento selecionado pelo usuário, 
 Descrevem propriedades do sistema.
 
 ## RNF01 - Linguagens de programação
-O sistema deve ser escrito na linguagem de programação Flutter, utilizando a versão X ou superior do X.
+O sistema deve ser escrito na linguagem de programação Flutter, utilizando a versão 3.9.0 do Dart ou superior.
 
 ## RNF02 - Ambiente de execução
 O sistema deve ser executado em ambiente Android e/ou IOS, a partir da versão X do Android ou versão X do IOS, em dispositivos móveis com processamento de 4GB RAM ou superior e 50MB de espaço livre de armazenamento.
