@@ -1,4 +1,4 @@
-# 📐 Arquitetura do Sistema
+#  Arquitetura do Sistema
 
 O **MeAlerte – Gerenciamento de Medicamentos** foi projetado com uma **arquitetura monolítica com modularização interna**, visando **simplicidade**, **desempenho offline** e **compatibilidade multiplataforma** (Android e iOS).  
 
