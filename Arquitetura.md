@@ -27,13 +27,13 @@ O sistema é dividido em três principais camadas:
 
 ---
 
-##  Notificações
+<!-- ##  Notificações
 
 - Implementadas com o pacote **flutter_local_notifications**.  
 - Funcionam **offline**, disparando lembretes sonoros e visuais no horário programado.  
 - Pop-ups de confirmação para garantir que o usuário reconheceu a notificação.  
 
----
+--- -->
 
 ##  Justificativas da Arquitetura
 
