@@ -1,5 +1,3 @@
-# Sistema ExemploAula1
-
 A imagem a seguir apresenta o diagrama de classes do sistema desenvolvido.
 
 ![Diagrama de Classes](image)
