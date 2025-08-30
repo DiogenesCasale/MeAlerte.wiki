@@ -1,3 +1,7 @@
-O software desenvolvido foi escrito na linguagem Flutter, utilizando o Dart versão 3.9.0, sendo projetado para ser executado em plataformas Android e iOS. 
-O sistema de mecanismo de banco de dados utilizado foi o sqflite versão 2.3.0.
-A licença desta tecnologia é a MIT, podendo ser consultada neste endereço(link do endereço).
+# Tecnologias Utilizadas
+
+O software foi desenvolvido em **Flutter**, utilizando a linguagem **Dart (versão 3.9.0)**, com suporte às plataformas **Android** e **iOS**.  
+
+Para a persistência local de dados, é utilizado **SQLite**, acessado por meio do pacote **sqflite (versão 2.3.0)**.  
+
+Toda a solução é distribuída sob a **licença MIT**, cujo texto integral pode ser consultado neste endereço: [link da licença](https://github.com/tiagodocusse/ExemploAula1/wiki/Tecnologias).
