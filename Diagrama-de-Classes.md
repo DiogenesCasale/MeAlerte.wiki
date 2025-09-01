@@ -1,5 +1,14 @@
 # Pacotes
 
+## app_remedio
+
+Agrupa todas as classes e funcionalidades do projeto.
+
+---
+## controllers
+
+Agrupa as classes responsáveis por gerenciar o estado e a lógica de negócio da aplicação.
+
 ### Classes
 
 #### MedicationController
