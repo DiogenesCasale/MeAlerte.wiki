@@ -159,15 +159,6 @@ Agrupa as classes responsáveis pela construção da interface gráfica (telas).
 
 ### Classes
 
-#### HomeScreen
-Classe responsável pela construção da tela principal (dashboard) do aplicativo.
-##### **Métodos**
-###### `Widget build(BuildContext context)`
-Constrói e retorna a árvore de widgets que compõe a interface visual da tela. A tela contém atalhos para as principais funcionalidades e um resumo de atividades.
-- **Entrada:**
-    - `context` (BuildContext): O contexto de construção do Flutter.
-- **Retorno:** `Widget`: A tela renderizada.
-
 #### MedicationListScreen
 Classe responsável por exibir a lista de agendamentos de medicamentos para o dia atual.
 ##### **Métodos**
