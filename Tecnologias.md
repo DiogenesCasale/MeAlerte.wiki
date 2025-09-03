@@ -13,7 +13,9 @@ SQLite é um banco de dados relacional leve e embutido, ideal para dispositivos 
 O **sqflite** é um pacote do Flutter que fornece uma interface em Dart para interagir com bancos de dados SQLite. Ele permite executar operações como criação de tabelas, inserções, atualizações e consultas SQL. 
 
 ## Outras Ferramentas
-**IDE:** O desenvolvimento foi realizado utilizando Visual Studio Code, com plugins para Flutter e Dart que facilitam a codificação, depuração e testes.
+**IDE:** O desenvolvimento foi realizado utilizando Visual Studio Code (versão 1.103.2), com plugins para Flutter e Dart que facilitam a codificação, depuração e testes.
+
+**EMULADOR:** Android Studio (versão 2025.1.2 Patch 2) foi utilizado para emulação de dispositivos Android, permitindo testes em diferentes configurações de hardware e sistemas operacionais. O emulador integrado do Android Studio oferece suporte robusto para simular cenários reais de uso, como diferentes tamanhos de tela e versões do sistema operacional.
 
 **Controle de Versão:** O projeto utiliza Git, hospedado no GitHub, para versionamento e colaboração entre os membros da equipe.
 
