@@ -23,7 +23,7 @@ O sistema é dividido em três principais camadas:
 - **Camada de Dados (Persistência)**  
   - Utiliza o banco **SQLite**, acessado via pacote **sqflite**.  
   - Armazena localmente todos os dados de medicamentos, horários e observações, garantindo funcionamento mesmo sem internet.  
-  - Estrutura simples: tabela de **Medicamentos** e tabela de **Notificações** (relacionamento 1:N).  
+  - Estrutura simples: tabela de **tblMedicamentos** e tabela de **tblMedicamentosAgendados** (relacionamento 1:N).  
 
 ---
 
