@@ -23,7 +23,7 @@ Descrevem propriedades do sistema.
 O sistema deve ser escrito na linguagem de programação Flutter, utilizando a versão 3.9.0 do Dart ou superior.
 
 ## RNF02 - Ambiente de execução
-O sistema deve ser executado em ambiente Android e/ou IOS, a partir da API 24 da versão 7.0 Nougat do Android (lançado em 2016) ou versão 13 do IOS (lançado em 2019), em dispositivos móveis com processamento de 4GB RAM ou superior e 50MB de espaço livre de armazenamento.
+O sistema deve ser executado em ambiente Android e/ou IOS, a partir da API 24 da versão 7.0 Nougat do Android (lançado em 2016) ou versão 13 do IOS (lançado em 2019), em dispositivos móveis com processamento de 4GB RAM ou superior e 53MB de espaço livre de armazenamento.
 
 ## RNF03 - Usabilidade
 O sistema deve apresentar uma interface amigável, responsiva e consistente, seguindo os princípios de design de interfaces móveis (Material Design para Android e Human Interface Guidelines para iOS), de forma a garantir fácil utilização pelo usuário final, principalmente pelo fato de que o sistema será desenvolvido focado para idosos.
