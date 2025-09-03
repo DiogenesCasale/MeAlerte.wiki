@@ -1,3 +1,86 @@
+```mermaid
+graph TD
+    subgraph "Ponto de Entrada"
+        direction LR
+        main["main()"]
+    end
+
+    subgraph "View"
+        direction TB
+        MeAlerteApp["MeAlerteApp (Widget Raiz)"]
+        SplashScreen["SplashScreen"]
+        MainLayout["MainLayout (Navegação Principal)"]
+        MedicationListScreen["MedicationListScreen (Lista de Doses)"]
+        AddMedicationScreen["AddMedicationScreen (Agendar)"]
+        EditMedicationScreen["EditMedicationScreen (Editar)"]
+        Widgets["Outros Widgets (FAB, etc)"]
+    end
+
+    subgraph "Controller"
+        direction TB
+        MedicationController["MedicationController"]
+        ThemeController["ThemeController"]
+    end
+
+    subgraph "Utils"
+        direction TB
+        DatabaseController["DatabaseController"]
+        ToastService["ToastService"]
+    end
+
+    subgraph "Model"
+        direction TB
+        MedicationModel["Medication"]
+        ScheduledMedicationModel["ScheduledMedication"]
+        TodayDoseModel["TodayDose"]
+    end
+
+    subgraph "Data Persistence"
+        DB[(fa:fa-database SQLite)]
+    end
+
+    %% Fluxo de Inicialização e Interações
+    main -- "Executa" --> MeAlerteApp
+    main -- "Inicializa (Get.put)" --> MedicationController
+    main -- "Inicializa (Get.put)" --> ThemeController
+
+    MeAlerteApp -- "Rota Inicial é a" --> SplashScreen
+    SplashScreen -- "Após 3s, Navega para" --> MainLayout
+    
+    MainLayout -- "Exibe" --> MedicationListScreen
+    MedicationListScreen -- "Chama Ações" --> MedicationController
+    AddMedicationScreen -- "Chama Ações" --> MedicationController
+    EditMedicationScreen -- "Chama Ações" --> MedicationController
+
+    MedicationController -- "Atualiza Estado (Reativo)" --> MedicationListScreen
+    MedicationController -- "Solicita/Envia Dados" --> DatabaseController
+    ThemeController -- "Atualiza Tema" --> MeAlerteApp
+    
+    DatabaseController -- "Executa CRUD" --> DB
+    DatabaseController -- "Usa / Retorna" --> MedicationModel
+    DatabaseController -- "Usa / Retorna" --> ScheduledMedicationModel
+
+    MedicationController -- "Manipula" --> MedicationModel
+    MedicationController -- "Manipula" --> ScheduledMedicationModel
+    MedicationController -- "Gera" --> TodayDoseModel
+
+    AddMedicationScreen -- "Exibe Notificação" --> ToastService
+    EditMedicationScreen -- "Exibe Notificação" --> ToastService
+    MedicationListScreen -- "Exibe Notificação" --> ToastService
+    
+    classDef entry fill:#E2D1F9,stroke:#222,stroke-width:1px;
+    classDef view fill:#D1E7DD,stroke:#222,stroke-width:1px;
+    classDef controller fill:#F8D7DA,stroke:#222,stroke-width:1px;
+    classDef service fill:#FFF3CD,stroke:#222,stroke-width:1px;
+    classDef model fill:#CFF4FC,stroke:#222,stroke-width:1px;
+    
+    class main entry;
+    class MeAlerteApp,SplashScreen,MainLayout,MedicationListScreen,AddMedicationScreen,EditMedicationScreen,Widgets view;
+    class MedicationController,ThemeController controller;
+    class DatabaseController,ToastService service;
+    class MedicationModel,ScheduledMedicationModel,TodayDoseModel model;
+```
+
 # Pacotes
 
 ## app_remedio
