@@ -159,20 +159,214 @@ Agrupa as classes responsáveis pela construção da interface gráfica (telas).
 
 ### Classes
 
-#### MedicationListScreen
-Classe responsável por exibir a lista de agendamentos de medicamentos para o dia atual.
-##### **Métodos**
-###### `Widget build(BuildContext context)`
-Constrói a interface da tela, que observa o `MedicationController` para exibir uma lista de doses agrupadas por horário. Permite interações como marcar uma dose como tomada.
-- **Entrada:**
-    - `context` (BuildContext): O contexto de construção do Flutter.
-- **Retorno:** `Widget`: A tela renderizada.
+### AddMedicationScreen
 
-#### AddMedicationScreen
-Classe responsável por exibir o formulário de cadastro de um novo tratamento.
-##### **Métodos**
-###### `Widget build(BuildContext context)`
-Constrói a interface do formulário, que permite ao usuário selecionar um medicamento, definir a dose, frequência e duração do tratamento.
-- **Entrada:**
-    - `context` (BuildContext): O contexto de construção do Flutter.
-- **Retorno:** `Widget`: A tela renderizada.
+Classe que representa a tela de adição de um novo agendamento de medicamento. Ela permite ao usuário buscar por um medicamento existente, cadastrar um novo, e preencher os detalhes do tratamento como dose, horário, intervalo e duração.
+
+**Atributos (Estado)**
+
+  - `controller` (MedicationController): Instância do controlador para interagir com a lógica de negócio.
+  - `_formKey` (GlobalKey\<FormState\>): Chave para validação do formulário.
+  - `_doseController` (TextEditingController): Controlador para o campo de texto da dose.
+  - `_intervalController` (TextEditingController): Controlador para o campo de texto do intervalo.
+  - `_durationController` (TextEditingController): Controlador para o campo de texto da duração.
+  - `_observacaoController` (TextEditingController): Controlador para o campo de texto de observações.
+  - `_medicationSearchController` (TextEditingController): Controlador para o campo de busca de medicamentos.
+  - `_selectedMedication` (Medication?): O medicamento selecionado da lista de busca.
+  - `_selectedTime` (TimeOfDay): A hora de início do tratamento selecionada.
+  - `_overlayEntry` (OverlayEntry?): Componente de sobreposição para exibir a lista de sugestões de medicamentos.
+
+**Métodos Principais**
+
+**`Future<void> _addScheduledMedication()`**
+Valida o formulário e, se válido, cria um novo objeto `ScheduledMedication` com os dados inseridos e o envia para o `MedicationController` para ser salvo no banco de dados.
+
+  - **Entrada**: Nenhuma
+  - **Retorno**: Nenhuma (operação assíncrona)
+
+**`void _showAddMedicationDialog()`**
+Exibe um diálogo (modal) que permite ao usuário cadastrar um novo medicamento (nome, quantidade, observação) diretamente da tela de agendamento.
+
+  - **Entrada**: Nenhuma
+  - **Retorno**: Nenhuma
+
+**`void _showDropdown()`**
+Cria e exibe um `OverlayEntry` (dropdown) abaixo do campo de busca de medicamentos, mostrando os resultados filtrados fornecidos pelo `MedicationController`.
+
+  - **Entrada**: Nenhuma
+  - **Retorno**: Nenhuma
+
+**`void _hideDropdown()`**
+Remove o `OverlayEntry` (dropdown) da tela.
+
+  - **Entrada**: Nenhuma
+  - **Retorno**: Nenhuma
+
+**`void _onMedicationSelected(Medication medication)`**
+Callback chamado quando um usuário seleciona um medicamento da lista de sugestões. Atualiza o estado da tela com o medicamento escolhido e fecha o dropdown.
+
+  - **Entrada**:
+      - `medication` (Medication): O objeto do medicamento que foi selecionado.
+  - **Retorno**: Nenhuma
+
+-----
+
+### EditMedicationScreen
+
+Classe que representa a tela de edição de um agendamento de medicamento existente. Permite ao usuário alterar dose, horário de início, intervalo, duração e observações de um tratamento.
+
+**Atributos (Estado)**
+
+  - `dose` (TodayDose): Objeto da dose que será editada, recebido como parâmetro.
+  - `controller` (MedicationController): Instância do controlador para interagir com a lógica de negócio.
+  - `_formKey` (GlobalKey\<FormState\>): Chave para validação do formulário.
+  - `_doseController` (TextEditingController): Controlador para o campo de texto da dose.
+  - `_intervalController` (TextEditingController): Controlador para o campo de texto do intervalo.
+  - `_durationController` (TextEditingController): Controlador para o campo de texto da duração.
+  - `_observacaoController` (TextEditingController): Controlador para o campo de texto de observações.
+  - `_selectedTime` (TimeOfDay): A hora de início do tratamento selecionada.
+  - `_scheduledMedication` (ScheduledMedication?): O objeto completo do agendamento, carregado do banco.
+  - `_isLoading` (bool): Sinalizador que indica se os dados do agendamento estão sendo carregados.
+
+**Métodos Principais**
+
+**`Future<void> _loadScheduledMedication()`**
+Busca no banco de dados o agendamento completo (`ScheduledMedication`) com base no ID da dose recebida e preenche os campos do formulário com os dados existentes.
+
+  - **Entrada**: Nenhuma
+  - **Retorno**: Nenhuma (operação assíncrona)
+
+**`void _updateMedication()`**
+Valida o formulário e, se válido, cria um novo objeto `ScheduledMedication` com os dados atualizados e o envia para o `MedicationController` para ser atualizado no banco de dados.
+
+  - **Entrada**: Nenhuma
+  - **Retorno**: Nenhuma (operação assíncrona)
+
+**`Future<void> _selectTime()`**
+Abre o seletor de tempo nativo do Flutter para permitir que o usuário escolha um novo horário de início para o tratamento e atualiza o estado da tela.
+
+  - **Entrada**: Nenhuma
+  - **Retorno**: Nenhuma (operação assíncrona)
+
+-----
+
+### HomeScreen
+
+Classe que representa a tela inicial (dashboard) do aplicativo. Exibe atalhos para as funcionalidades principais e um resumo de dados.
+
+**Atributos**
+
+  - `themeController` (ThemeController): Instância do controlador para gerenciar o tema da aplicação (claro/escuro).
+
+**Métodos Principais**
+
+**`Widget build(BuildContext context)`**
+Constrói a interface da tela, que inclui um `AppBar`, uma seção de "Acesso rápido" com botões para navegação e uma seção de "Resumo" com cards informativos.
+
+  - **Entrada**:
+      - `context` (BuildContext): O contexto do widget.
+  - **Retorno**: `Widget` - A interface construída da tela.
+
+**`Widget _buildQuickAccessCard(...)`**
+Método auxiliar que constrói os cartões de acesso rápido, como "Novo medicamento" e "Medicamentos".
+
+  - **Entrada**:
+      - `context` (BuildContext): O contexto do widget.
+      - `title` (String): O título do cartão.
+      - `icon` (IconData): O ícone a ser exibido.
+      - `screen` (Widget): A tela para a qual o usuário será navegado ao tocar.
+  - **Retorno**: `Widget` - O cartão de acesso rápido.
+
+-----
+
+### MedicationListScreen
+
+Classe que representa a tela principal, exibindo a lista de doses de medicamentos agendadas para o dia selecionado. As doses são agrupadas por horário.
+
+**Atributos**
+
+  - `showAppBar` (bool): Flag que determina se o `AppBar` padrão deve ser exibido.
+  - `controller` (MedicationController): Instância do controlador GetX para acessar os dados das doses (`groupedDoses`).
+  - `themeController` (ThemeController): Instância do controlador de tema.
+
+**Métodos Principais**
+
+**`void _showDoseDetailsModal(BuildContext context, TodayDose dose)`**
+Exibe um `ModalBottomSheet` com os detalhes completos de uma dose, como nome, dose, horário e observações, além de uma opção para editar o agendamento.
+
+  - **Entrada**:
+      - `context` (BuildContext): O contexto do widget.
+      - `dose` (TodayDose): O objeto da dose cujos detalhes serão exibidos.
+  - **Retorno**: Nenhuma
+
+**`void _editMedication(TodayDose dose)`**
+Navega para a tela `EditMedicationScreen`, passando a dose selecionada para edição.
+
+  - **Entrada**:
+      - `dose` (TodayDose): O objeto da dose a ser editada.
+  - **Retorno**: Nenhuma
+
+**`void _deleteMedication(TodayDose dose)`**
+Exibe um diálogo de confirmação e, se confirmado, solicita ao `MedicationController` que exclua o agendamento completo associado àquela dose.
+
+  - **Entrada**:
+      - `dose` (TodayDose): O objeto da dose cujo agendamento será excluído.
+  - **Retorno**: Nenhuma
+
+-----
+
+### SettingsScreen
+
+Classe que representa a tela de configurações do aplicativo. Atualmente, permite ao usuário alternar entre o tema claro e escuro.
+
+**Atributos**
+
+  - `showBackButton` (bool): Flag que controla a visibilidade do botão de voltar no `AppBar`.
+  - `themeController` (ThemeController): Instância do controlador para gerenciar o estado do tema.
+
+**Métodos Principais**
+
+**`Widget build(BuildContext context)`**
+Constrói a interface da tela de configurações, que inclui seções para "Aparência" (com o switch de tema) e "Sobre" (com a versão do app).
+
+  - **Entrada**:
+      - `context` (BuildContext): O contexto do widget.
+  - **Retorno**: `Widget` - A interface construída da tela.
+
+**`Widget _buildSettingsTile(...)`**
+Método auxiliar que cria um item de lista padronizado para as opções de configuração, contendo ícone, título, subtítulo e um widget de ação (como um `Switch`).
+
+  - **Entrada**:
+      - `icon` (IconData): Ícone do item.
+      - `title` (String): Título do item.
+      - `subtitle` (String?): Subtítulo opcional.
+      - `trailing` (Widget?): Widget opcional à direita (ex: Switch).
+      - `onTap` (VoidCallback?): Função a ser chamada ao tocar no item.
+  - **Retorno**: `Widget` - O item de lista de configuração.
+
+-----
+
+### MainLayout
+
+Classe que serve como a estrutura principal da interface do usuário após o login. Gerencia a navegação entre as telas principais através de uma barra de navegação inferior.
+
+**Atributos (Estado)**
+
+  - `_currentIndex` (int): O índice da tela atualmente selecionada na barra de navegação.
+  - `_screens` (List\<Widget\>): A lista de telas que podem ser exibidas (`MedicationListScreen`, `SettingsScreen`).
+
+**Métodos Principais**
+
+**`void _onTabTapped(int index)`**
+Callback chamado quando um item da barra de navegação inferior é tocado. Atualiza o `_currentIndex` para alternar a tela visível.
+
+  - **Entrada**:
+      - `index` (int): O índice do item que foi tocado.
+  - **Retorno**: Nenhuma
+
+**`Widget build(BuildContext context)`**
+Constrói a estrutura da tela, utilizando um `IndexedStack` para manter o estado das telas ao alternar entre elas e um `BottomNavigationWidget` para a navegação.
+
+  - **Entrada**:
+      - `context` (BuildContext): O contexto do widget.
+  - **Retorno**: `Widget` - A estrutura principal da UI.
