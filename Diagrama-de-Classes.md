@@ -11,93 +11,162 @@ Agrupa as classes responsáveis por gerenciar o estado e a lógica de negócio d
 
 ### Classes
 
-#### MedicationController
+### DatabaseController
+
+Classe responsável por gerenciar a conexão com o banco de dados SQLite e encapsular todas as operações de CRUD (Criar, Ler, Atualizar, Deletar) para as tabelas de medicamentos e agendamentos. Utiliza o padrão Singleton para garantir uma única instância de conexão.
+
+**Atributos**
+
+  - `instance` (DatabaseController): Instância estática única da classe.
+  - `_database` (Database?): Objeto da conexão com o banco de dados.
+
+**Métodos de Inicialização**
+
+**`Future<Database> get database`**
+Getter que retorna a instância do banco de dados. Se o banco ainda não foi inicializado, ele chama o método `_initDB` para criar e abrir a conexão.
+
+  - **Entrada**: Nenhuma
+  - **Retorno**: `Future<Database>` - A instância do banco de dados pronta para uso.
+
+**`Future _createDB(Database db, int version)`**
+Método chamado durante a criação do banco de dados. É responsável por executar os comandos SQL que criam as tabelas `tblMedicamentos` e `tblMedicamentosAgendados`.
+
+  - **Entrada**:
+      - `db` (Database): A instância do banco de dados.
+      - `version` (int): O número da versão do banco.
+  - **Retorno**: Nenhuma (operação assíncrona)
+
+**Métodos para Medicamentos**
+
+**`Future<Medication> createMedication(Medication medication)`**
+Insere um novo medicamento na tabela `tblMedicamentos`.
+
+  - **Entrada**:
+      - `medication` (Medication): O objeto do medicamento a ser salvo.
+  - **Retorno**: `Future<Medication>` - O objeto do medicamento com o `id` gerado pelo banco.
+
+**`Future<List<Medication>> getAllMedications()`**
+Retorna uma lista com todos os medicamentos cadastrados, ordenados pelo nome.
+
+  - **Entrada**: Nenhuma
+  - **Retorno**: `Future<List<Medication>>` - A lista de todos os medicamentos.
+
+**Métodos para Medicamentos Agendados**
+
+**`Future<ScheduledMedication> createScheduledMedication(ScheduledMedication scheduledMedication)`**
+Insere um novo agendamento na tabela `tblMedicamentosAgendados`.
+
+  - **Entrada**:
+      - `scheduledMedication` (ScheduledMedication): O objeto do agendamento a ser salvo.
+  - **Retorno**: `Future<ScheduledMedication>` - O objeto do agendamento com o `id` gerado.
+
+**`Future<void> updateScheduledMedication(ScheduledMedication scheduledMedication)`**
+Atualiza um agendamento existente na tabela `tblMedicamentosAgendados`.
+
+  - **Entrada**:
+      - `scheduledMedication` (ScheduledMedication): O objeto do agendamento com os dados atualizados.
+  - **Retorno**: Nenhuma (operação assíncrona)
+
+**`Future<void> deleteScheduledMedication(int id)`**
+Exclui um agendamento da tabela `tblMedicamentosAgendados` com base no seu `id`.
+
+  - **Entrada**:
+      - `id` (int): ID do agendamento a ser excluído.
+  - **Retorno**: Nenhuma (operação assíncrona)
+
+**`Future<Map<String, List<TodayDose>>> getTodayDoses()`**
+Busca todos os agendamentos ativos e calcula, com base na data e hora atuais, quais doses devem ser administradas no dia corrente. Ele processa os intervalos de cada agendamento para gerar a lista de horários.
+
+  - **Entrada**: Nenhuma
+  - **Retorno**: `Future<Map<String, List<TodayDose>>>` - Um mapa onde as chaves são os horários (ex: "08:00") e os valores são as listas de doses para aquele horário.
+
+-----
+
+### MedicationController
 
 Classe que gerencia o estado da interface do usuário (UI) e interage com o `DatabaseController` para realizar as operações de negócio.
 
-##### **Atributos Observáveis**
-- `groupedDoses` (Map<String, List<ScheduledDose>>): Lista de doses do dia, agrupadas por horário.
-- `allMedications` (List<Medication>): Lista de todos os medicamentos cadastrados.
-- `isLoading` (bool): Sinalizador que indica se uma operação de carregamento de dados está em andamento.
+**Atributos Observáveis**
 
-##### **Métodos**
+  - `groupedDoses` (Map\<String, List\<TodayDose\>\>): Lista de doses do dia, agrupadas por horário.
+  - `allMedications` (List\<Medication\>): Lista de todos os medicamentos cadastrados.
+  - `filteredMedications` (List\<Medication\>): Lista de medicamentos filtrada pela busca do usuário.
+  - `isLoading` (bool): Sinalizador que indica se uma operação de carregamento de dados está em andamento.
 
-###### `Future<void> onInit()`
-Método do ciclo de vida do GetX, chamado quando o controller é inicializado. Ele orquestra a busca inicial de dados.
-- **Entrada:** Nenhuma
-- **Retorno:** Nenhuma (operação assíncrona)
+**Métodos**
 
-###### `Future<void> fetchScheduledDoses()`
-Busca as doses agendadas para o dia atual no banco de dados e atualiza o estado `groupedDoses`.
-- **Entrada:** Nenhuma
-- **Retorno:** Nenhuma (operação assíncrona)
+**`Future<void> fetchTodayDoses()`**
+Busca as doses agendadas para o dia atual no `DatabaseController` e atualiza o estado `groupedDoses`.
 
-###### `Future<void> fetchAllMedications()`
-Busca todos os medicamentos cadastrados no banco de dados e atualiza o estado `allMedications`.
-- **Entrada:** Nenhuma
-- **Retorno:** Nenhuma (operação assíncrona)
+  - **Entrada**: Nenhuma
+  - **Retorno**: Nenhuma (operação assíncrona)
 
-###### `Future<void> addNewMedication(String name, int stock)`
-Cadastra um novo medicamento no banco de dados e atualiza a lista de medicamentos na UI.
-- **Entrada:**
-    - `name` (String): Nome do novo medicamento.
-    - `stock` (int): Quantidade inicial em estoque.
-- **Retorno:** Nenhuma (operação assíncrona)
+**`Future<void> fetchAllMedications()`**
+Busca todos os medicamentos cadastrados no banco de dados e atualiza os estados `allMedications` e `filteredMedications`.
 
-###### `Future<void> addTreatment(Treatment treatment)`
+  - **Entrada**: Nenhuma
+  - **Retorno**: Nenhuma (operação assíncrona)
+
+**`void searchMedications(String query)`**
+Filtra a lista `allMedications` com base em uma string de busca e atualiza o estado `filteredMedications` para a UI.
+
+  - **Entrada**:
+      - `query` (String): O texto a ser usado para filtrar os nomes dos medicamentos.
+  - **Retorno**: Nenhuma
+
+**`Future<void> addNewMedication(String name, int stock, String? observacao)`**
+Cria um novo medicamento no banco de dados através do `DatabaseController` e, em seguida, atualiza a lista de medicamentos na UI.
+
+  - **Entrada**:
+      - `name` (String): Nome do novo medicamento.
+      - `stock` (int): Quantidade inicial em estoque.
+      - `observacao` (String?): Observação opcional.
+  - **Retorno**: Nenhuma (operação assíncrona)
+
+**`Future<void> addScheduledMedication(ScheduledMedication scheduledMedication)`**
 Cadastra um novo tratamento no banco de dados e atualiza a lista de doses agendadas na UI.
-- **Entrada:**
-    - `treatment` (Treatment): Objeto `Treatment` contendo os detalhes do novo tratamento.
-- **Retorno:** Nenhuma (operação assíncrona)
 
-###### `Future<void> markDoseAsTaken(int treatmentId, DateTime scheduledTime)`
-Marca uma dose específica como "tomada" no banco de dados e atualiza a UI para refletir a mudança.
-- **Entrada:**
-    - `treatmentId` (int): ID do tratamento ao qual a dose pertence.
-    - `scheduledTime` (DateTime): Data e hora exatas da dose que foi agendada.
-- **Retorno:** Nenhuma (operação assíncrona)
+  - **Entrada**:
+      - `scheduledMedication` (ScheduledMedication): Objeto contendo os detalhes do novo tratamento.
+  - **Retorno**: Nenhuma (operação assíncrona)
 
----
-## database
+**`Future<void> updateScheduledMedication(ScheduledMedication scheduledMedication)`**
+Atualiza um tratamento existente no banco e atualiza a lista de doses agendadas.
 
-Agrupa as classes responsáveis pela comunicação com o banco de dados.
+  - **Entrada**:
+      - `scheduledMedication` (ScheduledMedication): Objeto do tratamento com os dados atualizados.
+  - **Retorno**: Nenhuma (operação assíncrona)
 
-### Classes
+**`Future<void> deleteScheduledMedication(int id)`**
+Exclui um tratamento do banco de dados pelo seu ID e atualiza a lista de doses agendadas.
 
-#### DatabaseController
-Classe que gerencia a conexão com o banco de dados SQLite e encapsula todas as operações de leitura e escrita (CRUD).
+  - **Entrada**:
+      - `id` (int): ID do tratamento a ser excluído.
+  - **Retorno**: Nenhuma (operação assíncrona)
 
-##### **Métodos**
+-----
 
-###### `Future<Database> get database`
-Ponto de acesso principal ao banco de dados. Retorna a instância do banco, inicializando-a na primeira chamada (padrão Singleton).
-- **Entrada:** Nenhuma
-- **Retorno:** `Future<Database>`: A instância ativa do banco de dados SQLite.
+### ThemeController
 
-###### `Future<Medication> createMedication(Medication medication)`
-Insere um novo registro na tabela `medicamentos`.
-- **Entrada:**
-    - `medication` (Medication): O objeto `Medication` a ser salvo.
-- **Retorno:** `Future<Medication>`: O objeto `Medication` com o `id` preenchido pelo banco de dados.
+Classe que gerencia o estado do tema da aplicação (claro ou escuro), persistindo a escolha do usuário no armazenamento local do dispositivo.
 
-###### `Future<List<Medication>> getAllMedications()`
-Busca e retorna todos os registros da tabela `medicamentos`.
-- **Entrada:** Nenhuma
-- **Retorno:** `Future<List<Medication>>`: Uma lista contendo todos os medicamentos.
+**Atributos Observáveis**
 
-###### `Future<Treatment> createTreatment(Treatment treatment)`
-Insere um novo registro na tabela `tratamentos`.
-- **Entrada:**
-    - `treatment` (Treatment): O objeto `Treatment` a ser salvo.
-- **Retorno:** `Future<Treatment>`: O objeto `Treatment` com o `id` preenchido pelo banco de dados.
+  - `isDarkMode` (bool): Sinalizador que indica se o tema escuro está ativo.
 
-###### `Future<void> markDoseAsTaken(int treatmentId, DateTime scheduledTime)`
-Insere um registro na tabela `doses_historico` para marcar uma dose como tomada.
-- **Entrada:**
-    - `treatmentId` (int): ID do tratamento.
-    - `scheduledTime` (DateTime): Horário agendado da dose.
-- **Retorno:** Nenhuma (operação assíncrona)
+**Métodos**
 
+**`Future<void> _loadTheme()`**
+Método privado chamado na inicialização do controller. Carrega a preferência de tema salva no `SharedPreferences` e atualiza o estado `isDarkMode`.
+
+  - **Entrada**: Nenhuma
+  - **Retorno**: Nenhuma (operação assíncrona)
+
+**`Future<void> toggleTheme()`**
+Alterna o valor do estado `isDarkMode`, salva a nova preferência no `SharedPreferences` e força uma atualização da UI de toda a aplicação para refletir a mudança de tema.
+
+  - **Entrada**: Nenhuma
+  - **Retorno**: Nenhuma (operação assíncrona)
 ---
 ## models
 
