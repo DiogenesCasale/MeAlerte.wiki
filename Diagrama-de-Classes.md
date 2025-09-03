@@ -174,52 +174,109 @@ Agrupa as classes que representam as estruturas de dados (entidades) da aplicaç
 
 ### Classes
 
-#### Medication
-Classe que representa um medicamento e seu estoque.
+### ActionButtonModel
+Classe que representa o modelo de dados para um botão de ação, tipicamente usado em um menu flutuante expansível (Floating Action Button). Ela define as propriedades essenciais de cada botão.
 
-##### **Atributos**
-- `id` (int): Identificador único do medicamento.
+**Atributos**
+- `onPressed` (VoidCallback): A função a ser executada quando o botão é pressionado.
+- `icon` (Widget): O ícone a ser exibido no botão.
+- `label` (String?): O texto opcional de rótulo para o botão.
+- `backgroundColor` (Color?): A cor de fundo opcional do botão.
+
+**Construtores e Métodos**
+
+**`ActionButtonModel({required this.onPressed, required this.icon, this.label, this.backgroundColor})`**
+Construtor principal para criar uma instância de `ActionButtonModel`.
+- **Entrada**:
+    - `onPressed` (VoidCallback): Função de callback obrigatória.
+    - `icon` (Widget): Widget do ícone obrigatório.
+    - `label` (String?): Rótulo opcional.
+    - `backgroundColor` (Color?): Cor de fundo opcional.
+- **Retorno**: Um novo objeto `ActionButtonModel`.
+
+---
+
+### Medication
+Classe que representa um medicamento no sistema. Contém as informações do catálogo de medicamentos, como nome e quantidade em estoque.
+
+**Atributos**
+- `id` (int?): Identificador único do medicamento no banco de dados.
 - `nome` (String): Nome do medicamento.
-- `quantidadeEstoque` (int): Quantidade disponível.
-- `observacao` (String): Observações adicionais.
+- `quantidade` (int): Quantidade disponível em estoque.
+- `observacao` (String?): Observações adicionais sobre o medicamento.
+- `dataCriacao` (String?): Data de cadastro do medicamento, em formato ISO 8601.
 
-##### **Métodos**
+**Construtores e Métodos**
 
-###### `static Medication fromMap(Map<String, dynamic> map)`
-Cria um objeto `Medication` a partir de um mapa (geralmente vindo do banco de dados).
-- **Entrada:**
-    - `map` (Map<String, dynamic>): Mapa com os dados do medicamento.
-- **Retorno:** `Medication`: Uma nova instância de `Medication`.
+**`static Medication fromMap(Map<String, dynamic> map)`**
+Construtor de fábrica que cria um objeto `Medication` a partir de um `Map`, geralmente utilizado para desserializar dados vindos do banco de dados.
+- **Entrada**:
+    - `map` (Map<String, dynamic>): O mapa de dados do medicamento.
+- **Retorno**: Uma nova instância de `Medication`.
 
-###### `Map<String, dynamic> toMap()`
-Converte o objeto `Medication` em um mapa para ser salvo no banco de dados.
-- **Entrada:** Nenhuma
-- **Retorno:** `Map<String, dynamic>`: Mapa com os dados do objeto.
+**`Map<String, dynamic> toMap()`**
+Converte o objeto `Medication` em um `Map`, útil para serializar os dados para salvar no banco de dados. A data de criação é preenchida automaticamente se for nula.
+- **Entrada**: Nenhuma
+- **Retorno**: `Map<String, dynamic>` representando o objeto `Medication`.
 
+**`Medication copyWith({int? id})`**
+Cria uma cópia do objeto `Medication`, permitindo substituir o `id` se necessário. É útil após a inserção no banco para obter o objeto completo com o ID gerado.
+- **Entrada**:
+    - `id` (int?): O novo ID para a cópia do objeto.
+- **Retorno**: Uma nova instância de `Medication` com o `id` atualizado.
 
-#### Treatment
-Classe que representa um tratamento, associando um medicamento a uma posologia.
+---
 
-##### **Atributos**
-- `id` (int): Identificador único do tratamento.
-- `medicamentoId` (int): ID do medicamento associado.
-- `dose` (String): Descrição da dose (ex: "1 comprimido").
-- `dataHoraInicio` (String): Data e hora de início do tratamento.
-- `intervaloHoras` (int): Intervalo entre as doses.
-- `duracaoDias` (int): Duração total do tratamento em dias.
+### ScheduledMedication
+Classe que representa as regras de um tratamento ou agendamento de um medicamento. Define a dose, o horário de início, o intervalo entre as doses e a duração do tratamento.
 
-##### **Métodos**
+**Atributos**
+- `id` (int?): Identificador único do agendamento.
+- `hora` (String): Hora de início do tratamento no formato "HH:MM".
+- `dose` (double): Quantidade da dose a ser administrada.
+- `intervalo` (int): Intervalo entre as doses, em horas.
+- `dias` (int): Duração total do tratamento, em dias.
+- `observacao` (String?): Observações adicionais sobre o tratamento.
+- `medicamentoId` (int): Chave estrangeira que referencia o `id` do medicamento na tabela de medicamentos.
+- `dataCriacao` (String?): Data de criação do agendamento.
+- `medicationName` (String?): Campo auxiliar para armazenar o nome do medicamento ao realizar junções (joins) no banco de dados.
 
-###### `static Treatment fromMapWithMedication(Map<String, dynamic> map)`
-Cria um objeto `Treatment` a partir de um mapa.
-- **Entrada:**
-    - `map` (Map<String, dynamic>): Mapa com os dados do tratamento.
-- **Retorno:** `Treatment`: Uma nova instância de `Treatment`.
+**Construtores e Métodos**
 
-###### `Map<String, dynamic> toMap()`
-Converte o objeto `Treatment` em um mapa para ser salvo no banco de dados.
-- **Entrada:** Nenhuma
-- **Retorno:** `Map<String, dynamic>`: Mapa com os dados do objeto.
+**`Map<String, dynamic> toMap()`**
+Converte o objeto `ScheduledMedication` em um `Map` para ser salvo no banco de dados.
+- **Entrada**: Nenhuma
+- **Retorno**: `Map<String, dynamic>` representando o agendamento.
+
+**`static ScheduledMedication fromMap(Map<String, dynamic> map)`**
+Cria uma instância de `ScheduledMedication` a partir de um `Map` básico vindo do banco de dados.
+- **Entrada**:
+    - `map` (Map<String, dynamic>): O mapa de dados do agendamento.
+- **Retorno**: Uma nova instância de `ScheduledMedication`.
+
+**`static ScheduledMedication fromMapWithMedication(Map<String, dynamic> map)`**
+Cria uma instância de `ScheduledMedication` a partir de um `Map` que inclui o nome do medicamento (campo `medicationName`), resultado de uma consulta com `JOIN`.
+- **Entrada**:
+    - `map` (Map<String, dynamic>): O mapa de dados do agendamento com o nome do medicamento.
+- **Retorno**: Uma nova instância de `ScheduledMedication` com o nome do medicamento preenchido.
+
+**`ScheduledMedication copyWith({int? id})`**
+Cria uma cópia do objeto `ScheduledMedication`, permitindo substituir o `id`.
+- **Entrada**:
+    - `id` (int?): O novo ID para a cópia do objeto.
+- **Retorno**: Uma nova instância de `ScheduledMedication`.
+
+---
+
+### TodayDose
+Classe auxiliar (modelo de visualização) que representa uma dose específica a ser tomada no dia atual. É um objeto gerado dinamicamente a partir das regras de um `ScheduledMedication` e não corresponde a uma tabela no banco de dados.
+
+**Atributos**
+- `scheduledMedicationId` (int): O ID do agendamento (`ScheduledMedication`) que originou esta dose.
+- `medicationName` (String): O nome do medicamento a ser tomado.
+- `dose` (double): A quantidade da dose a ser administrada.
+- `scheduledTime` (DateTime): O horário exato agendado para esta dose específica no dia atual.
+- `observacao` (String?): As observações associadas ao tratamento.
 
 ---
 ## views
