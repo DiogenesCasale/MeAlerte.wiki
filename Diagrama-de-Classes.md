@@ -4,8 +4,55 @@
 
 Agrupa todas as classes e funcionalidades do projeto.
 
+### Classes
+
+### MeAlerteApp
+
+Classe que representa o widget raiz da aplicação.
+
+**Descrição**
+É um `StatelessWidget` que configura o `GetMaterialApp`, que por sua vez serve como a base para toda a navegação, gerenciamento de estado e temas com o pacote GetX.
+
+**Métodos**
+
+**`Widget build(BuildContext context)`**
+Constrói o widget `GetMaterialApp` e define as configurações globais do aplicativo.
+
+  * Define o título do aplicativo como 'MeAlerte'.
+  * Configura os temas claro (`theme`) e escuro (`darkTheme`), especificando as cores primárias e a família de fontes 'Inter' para ambos.
+  * Define a tela inicial a ser exibida como `SplashScreen`.
+
+-----
+
+### SplashScreen
+
+Classe que implementa a tela de boas-vindas (splash screen) da aplicação.
+
+**Descrição**
+É um `StatefulWidget` exibido na inicialização do app. Ele mostra o logo e o nome da aplicação com animações de fade e escala por um breve período antes de redirecionar o usuário para a tela principal.
+
+**Atributos (Estado)**
+
+  * `_animationController` (AnimationController): Controlador responsável por gerenciar a duração e o estado das animações.
+  * `_fadeAnimation` (Animation\<double\>): Animação que controla o efeito de surgimento (fade-in) dos elementos da tela.
+  * `_scaleAnimation` (Animation\<double\>): Animação que controla o efeito de crescimento (escala) dos elementos da tela.
+
+**Métodos (Estado Interno)**
+
+**`void initState()`**
+Método do ciclo de vida chamado quando o widget é criado. Ele inicializa o `AnimationController` e as animações de fade e escala. Ao final, chama `_startSplashScreen` para dar início ao processo.
+
+**`void _startSplashScreen()`**
+Inicia a execução das animações e agenda um `Timer` de 3 segundos. Após o tempo determinado, navega para a tela `MainLayout`, substituindo a `SplashScreen` na pilha de navegação para que o usuário não possa retornar a ela.
+
+**`Widget build(BuildContext context)`**
+Constrói a interface da tela de splash, que consiste no logo, nome, slogan do app e um indicador de progresso circular. Utiliza `AnimatedBuilder` com `FadeTransition` e `ScaleTransition` para aplicar os efeitos de animação aos elementos visuais.
+
+**`void dispose()`**
+Método do ciclo de vida que libera os recursos do `AnimationController` quando o widget é removido da árvore de widgets, evitando vazamentos de memória.
+
 ---
-## controllers
+## Controllers
 
 Agrupa as classes responsáveis por gerenciar o estado e a lógica de negócio da aplicação.
 
@@ -168,7 +215,7 @@ Alterna o valor do estado `isDarkMode`, salva a nova preferência no `SharedPref
   - **Entrada**: Nenhuma
   - **Retorno**: Nenhuma (operação assíncrona)
 ---
-## models
+## Models
 
 Agrupa as classes que representam as estruturas de dados (entidades) da aplicação.
 
@@ -279,7 +326,7 @@ Classe auxiliar (modelo de visualização) que representa uma dose específica a
 - `observacao` (String?): As observações associadas ao tratamento.
 
 ---
-## views
+## Views
 
 Agrupa as classes responsáveis pela construção da interface gráfica (telas).
 
@@ -496,3 +543,149 @@ Constrói a estrutura da tela, utilizando um `IndexedStack` para manter o estado
   - **Entrada**:
       - `context` (BuildContext): O contexto do widget.
   - **Retorno**: `Widget` - A estrutura principal da UI.
+
+## Widgets
+
+Agrupa widgets utilizados comumente na aplicação
+
+### Classes
+
+### BottomNavigationWidget
+
+Classe que representa a barra de navegação inferior customizada do aplicativo. É um widget sem estado (`StatelessWidget`) que exibe os ícones de navegação principais e gerencia o estado visual (ativo/inativo) de cada item.
+
+**Atributos**
+
+  - `currentIndex` (int): O índice do item de navegação que está atualmente selecionado.
+  - `onTap` (Function(int)): A função de callback que é chamada quando um item da barra de navegação é tocado, retornando o índice do item clicado.
+
+**Métodos Principais**
+
+**`Widget build(BuildContext context)`**
+Constrói a interface da barra de navegação. Utiliza um `Container` com uma borda superior e um `Row` para distribuir os itens de navegação.
+
+  - **Entrada**:
+      - `context` (BuildContext): O contexto do widget.
+  - **Retorno**: `Widget` - A interface construída da barra de navegação.
+
+**`Widget _buildNavItem({required IconData icon, ...})`**
+Método auxiliar privado que constrói cada item individual da barra de navegação (ícone e rótulo). A aparência do item muda com base no parâmetro `isActive`.
+
+  - **Entrada**:
+      - `icon` (IconData): O ícone para o estado inativo.
+      - `activeIcon` (IconData): O ícone para o estado ativo.
+      - `label` (String): O texto a ser exibido abaixo do ícone.
+      - `index` (int): O índice do item.
+      - `isActive` (bool): Um booleano que indica se este item é o atualmente selecionado.
+  - **Retorno**: `Widget` - O item de navegação construído.
+
+-----
+
+### DateSelectorWidget
+
+Classe que representa o widget seletor de datas, exibido no topo da tela principal. Mostra uma barra de rolagem horizontal com os dias da semana, destacando o dia atual.
+
+**Atributos**
+
+  - N/A (Este widget não possui atributos públicos configuráveis via construtor).
+
+**Métodos Principais**
+
+**`Widget build(BuildContext context)`**
+Constrói a interface do seletor de datas. Inclui um cabeçalho com o logo e nome do app e uma `ListView` horizontal para exibir os dias. A lógica interna calcula os 7 dias a serem exibidos com base na data atual.
+
+  - **Entrada**:
+      - `context` (BuildContext): O contexto do widget.
+  - **Retorno**: `Widget` - A interface construída do seletor de datas.
+
+**`String _getDayAbbreviation(DateTime date)`**
+Método auxiliar privado que recebe uma data e retorna a abreviação de três letras para o dia da semana correspondente em português (ex: "SEG", "TER").
+
+  - **Entrada**:
+      - `date` (DateTime): A data da qual o dia da semana será extraído.
+  - **Retorno**: `String` - A abreviação do dia da semana.
+
+-----
+
+### ExpandableFab
+
+Classe que representa um botão de ação flutuante (FAB) que pode se expandir para revelar um conjunto de sub-ações. É um widget com estado (`StatefulWidget`) que gerencia a animação de abertura e fechamento.
+
+**Atributos**
+
+  - `initialOpen` (bool?): Define se o menu de ações deve começar já aberto. O padrão é fechado.
+  - `distance` (double): A distância em pixels que os botões de ação secundários se expandem a partir do botão principal.
+  - `children` (List\<ActionButtonModel\>): Uma lista de objetos `ActionButtonModel` que definem cada um dos botões de ação a serem exibidos quando o FAB for expandido.
+
+**Métodos Principais**
+
+**`void _toggle()`**
+Método principal que controla o estado de aberto/fechado do menu. Ele inverte o estado atual (`_open`) e executa a animação correspondente (`_controller.forward()` para abrir, `_controller.reverse()` para fechar).
+
+  - **Entrada**: Nenhuma
+  - **Retorno**: Nenhuma
+
+**`Widget build(BuildContext context)`**
+Constrói a estrutura do widget, utilizando um `Stack` para sobrepor os botões. Ele renderiza o botão de fechar, os botões de ação expansíveis e o botão principal de abrir, controlando a visibilidade e a posição de cada um com base no estado da animação.
+
+  - **Entrada**:
+      - `context` (BuildContext): O contexto do widget.
+  - **Retorno**: `Widget` - A interface completa do FAB expansível.
+
+**`List<Widget> _buildExpandingActionButtons()`**
+Método auxiliar que itera sobre a lista de `children` (`ActionButtonModel`) e cria um widget `_ExpandingActionButton` para cada um, calculando o ângulo e a distância para criar o efeito de leque.
+
+  - **Entrada**: Nenhuma
+  - **Retorno**: `List<Widget>` - A lista de widgets de botões de ação secundários.
+
+## Utils
+
+Agrupa diferentes utilidades gerais
+
+### Classes
+
+### ToastService
+Classe de serviço estática, responsável por exibir notificações flutuantes (toasts) no topo da tela. A classe gerencia a criação, exibição e remoção automática das notificações usando o sistema de `Overlay` do Flutter.
+
+**Enum: ToastType**
+Enumeração que define os tipos de toast disponíveis, cada um associado a uma cor e ícone específicos.
+- **Valores**: `success`, `error`, `warning`, `info`.
+
+**Métodos Estáticos**
+
+**`void showToast({required BuildContext context, ...})`**
+Método principal que constrói e insere um widget de toast na árvore de widgets da aplicação. Ele garante que qualquer toast anterior seja removido antes de exibir um novo.
+- **Entrada**:
+  - `context` (BuildContext): O contexto do widget, necessário para encontrar o `Overlay`.
+  - `message` (String): A mensagem a ser exibida no toast.
+  - `type` (ToastType): O tipo de toast (success, error, etc.), que define a cor e o ícone.
+  - `duration` (Duration): O tempo que o toast permanecerá na tela. O padrão é 3 segundos.
+- **Retorno**: Nenhuma.
+
+**`void showSuccess(BuildContext context, String message)`**
+Método de conveniência que exibe um toast do tipo `success`.
+- **Entrada**:
+  - `context` (BuildContext): O contexto do widget.
+  - `message` (String): A mensagem de sucesso.
+- **Retorno**: Nenhuma.
+
+**`void showError(BuildContext context, String message)`**
+Método de conveniência que exibe um toast do tipo `error`.
+- **Entrada**:
+  - `context` (BuildContext): O contexto do widget.
+  - `message` (String): A mensagem de erro.
+- **Retorno**: Nenhuma.
+
+**`void showWarning(BuildContext context, String message)`**
+Método de conveniência que exibe um toast do tipo `warning`.
+- **Entrada**:
+  - `context` (BuildContext): O contexto do widget.
+  - `message` (String): A mensagem de aviso.
+- **Retorno**: Nenhuma.
+
+**`void showInfo(BuildContext context, String message)`**
+Método de conveniência que exibe um toast do tipo `info`.
+- **Entrada**:
+  - `context` (BuildContext): O contexto do widget.
+  - `message` (String): A mensagem informativa.
+- **Retorno**: Nenhuma.
