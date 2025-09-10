@@ -30,7 +30,7 @@ O sistema na tela de cadastro do medicamento, apresenta ao usuário todos os med
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Medicamentos).
 
-## RF05. Excluir Medicamentos
+## RF05. Excluir Medicamento
  
 O usuário seleciona um medicamento existente e opta por removê-lo permanentemente do sistema.  
 
