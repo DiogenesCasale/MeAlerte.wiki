@@ -35,3 +35,65 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 O usuário seleciona um medicamento existente e opta por removê-lo permanentemente do sistema.  
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Medicamento).
+
+## RF06. Adicionar Perfil
+
+O usuário informa os dados de um novo perfil (nome, idade, observação) para criar um novo perfil no sistema.
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Perfil).
+
+---
+
+## RF07. Atualizar Perfil
+
+O usuário seleciona um perfil existente e altera informações como nome, idade ou observação.
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Perfil).
+
+---
+
+## RF08. Listar Perfis
+
+O sistema apresenta ao usuário todos os perfis cadastrados, listando-os em ordem alfabética ou de criação.
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Perfis).
+
+---
+
+## RF09. Excluir Perfil
+
+O usuário seleciona um perfil existente e opta por removê-lo permanentemente do sistema.
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Perfil).
+
+---
+
+## RF10. Adicionar Agendamento
+
+O usuário informa os dados de um novo agendamento (nome da consulta, data, hora, local e observação) para criar um novo lembrete no sistema.
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Agendamento).
+
+---
+
+## RF11. Atualizar Agendamento
+
+O usuário seleciona um agendamento existente e altera informações como data, hora, local ou observação.
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Agendamento).
+
+---
+
+## RF12. Listar Agendamentos
+
+O sistema apresenta ao usuário todos os agendamentos cadastrados, organizando-os por data e horário.
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Agendamentos).
+
+---
+
+## RF13. Excluir Agendamento
+
+O usuário seleciona um agendamento existente e opta por removê-lo permanentemente do sistema.
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento).
