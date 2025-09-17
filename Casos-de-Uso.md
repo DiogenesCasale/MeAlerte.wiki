@@ -1,6 +1,6 @@
 Os casos de uso descrevem o comportamento básico do sistema. A figura abaixo exibe o diagrama de casos de uso do sistema.
 
-<img width="789" height="515" alt="image" src="https://github.com/user-attachments/assets/541d10f8-1699-48d6-985b-3538bf63d923" />
+<img width="1140" height="625" alt="image" src="https://github.com/user-attachments/assets/c051e144-8b6f-428e-a334-5f63986f2e75" />
 
 O único ator neste sistema é o próprio usuário, que utiliza o sistema de forma irrestrita.
 
