@@ -58,15 +58,14 @@ Tabela responsável pelos horários/doses agendadas para cada medicamento.
 
 ## tblPerfil
 
-Tabela para gerenciamento dos perfis de usuário (ex.: diferentes pessoas no mesmo app).
+Tabela responsável por armazenar os dados de cada perfil do usuário.
 
 | Nome            | Tipo    | Anulável | Atributos Especiais | Restrições             | Descrição                              |
 |-----------------|---------|----------|--------------------|----------------------|----------------------------------------|
 | id              | INTEGER | Não      | PK, AUTOINCREMENT  | Único               | Identificador único do perfil          |
-| nome            | TEXT    | Não      | -                  | Obrigatório         | Nome do perfil (usuário/paciente)      |
+| nome            | TEXT    | Não      | -                  | Obrigatório         | Nome do perfil                         |
 | dataNascimento  | TEXT    | Sim      | -                  | Opcional            | Data de nascimento                     |
-| genero          | TEXT    | Sim      | -                  | Opcional            | Gênero do perfil                        |
-| peso            | REAL    | Sim      | -                  | Opcional            | Peso em kg                              |
+| genero          | TEXT    | Sim      | -                  | Opcional            | Gênero(Masculino,Feminino,Outro         |
 | caminhoImagem   | TEXT    | Sim      | -                  | Opcional            | Foto associada ao perfil                |
 | deletado        | INTEGER | Não      | -                  | Valor padrão 0      | Exclusão lógica                         |
 | dataCriacao     | TEXT    | Não      | -                  | ISO-8601           | Data de criação do perfil               |
@@ -76,7 +75,7 @@ Tabela para gerenciamento dos perfis de usuário (ex.: diferentes pessoas no mes
 
 ## tblDosesTomadas
 
-Tabela para registrar quando as doses realmente foram tomadas.
+Tabela responsável por registrar as doses marcadas como tomadas, referenciando a tblMedicamentosAgendados e tblPerfil.
 
 | Nome            | Tipo    | Anulável | Atributos Especiais | Restrições                          | Descrição                               |
 |-----------------|---------|----------|--------------------|-------------------------------------|-----------------------------------------|
