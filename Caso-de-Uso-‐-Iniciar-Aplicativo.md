@@ -7,6 +7,7 @@ Usuário.
 
 ## Pré-condição:  
 - O aplicativo deve estar instalado no dispositivo.  
+- O usuário deve abrir o aplicativo.
 
 ## Pós-condição:  
-- A tela inicial é exibida com as informações do(s) medicamento(s) a ser(em) tomado(s) no dia. Caso não haja medicamentos cadastrados para a data atual, o sistema exibirá a seguinte mensagem: “Não há medicamentos para tomar hoje.”.
+- A tela inicial é exibida com as informações dos medicamentos a serem tomados no dia. Caso não haja medicamentos cadastrados para a data atual, o sistema exibirá a seguinte mensagem: “Nenhum Agendamento para hoje.”.
