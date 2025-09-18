@@ -1,4 +1,4 @@
-# RF02 – Adicionar Medicamento
+# Adicionar Medicamento
 
 ## Descrição
 Este requisito é realizado quando o usuário deseja cadastrar um novo medicamento no aplicativo. O sistema deve exibir uma tela de cadastro que permita informar os dados obrigatórios e opcionais do medicamento, validar as informações inseridas e salvar os registros no banco de dados.  
