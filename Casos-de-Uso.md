@@ -38,10 +38,9 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF06. Adicionar Perfil
 
-O usuário informa os dados de um novo perfil (nome, idade, observação) para criar um novo perfil no sistema.
+O usuário informa os dados de um novo perfil (nome, data de nascimento, gênero, peso e foto) para criar um perfil no sistema. O campo nome é obrigatório, e os demais são opcionais.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Perfil).
-
 
 ## RF07. Atualizar Perfil
 
