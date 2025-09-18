@@ -44,7 +44,7 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF07. Atualizar Perfil
 
-O usuário seleciona um perfil existente e altera informações como nome, idade ou observação.
+O usuário seleciona um perfil existente e altera informações como nome, idade, peso, foto ou observação.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Perfil).
 
