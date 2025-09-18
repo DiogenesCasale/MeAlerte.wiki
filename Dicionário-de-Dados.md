@@ -65,7 +65,7 @@ Tabela responsável por armazenar os dados de cada perfil do usuário.
 | id              | INTEGER | Não      | PK, AUTOINCREMENT  | Único               | Identificador único do perfil          |
 | nome            | TEXT    | Não      | -                  | Obrigatório         | Nome do perfil                         |
 | dataNascimento  | TEXT    | Sim      | -                  | Opcional            | Data de nascimento                     |
-| genero          | TEXT    | Sim      | -                  | Opcional            | Gênero(Masculino,Feminino,Outro         |
+| genero          | TEXT    | Sim      | -                  | Opcional            | Gênero (Masculino,Feminino,Outro)       |
 | caminhoImagem   | TEXT    | Sim      | -                  | Opcional            | Foto associada ao perfil                |
 | deletado        | INTEGER | Não      | -                  | Valor padrão 0      | Exclusão lógica                         |
 | dataCriacao     | TEXT    | Não      | -                  | ISO-8601           | Data de criação do perfil               |
