@@ -1,4 +1,4 @@
-# 📦 Base de Dados
+# Base de Dados
 
 A base de dados do sistema possui o nome `app_remedio_v4.db`.  
 Ela é implementada em **SQLite**, um banco leve e embarcado, ideal para aplicações móveis offline.  
@@ -8,13 +8,13 @@ Dessa forma, **não há necessidade de usuário, senha ou configuração de serv
 
 ---
 
-# 🗂️ Tabelas
+# Tabelas
 
 A seguir, o dicionário de dados atualizado com base na implementação atual.
 
 ---
 
-## 📑 tblMedicamentos
+## tblMedicamentos
 
 Tabela responsável por armazenar os medicamentos cadastrados pelo usuário.
 
@@ -33,7 +33,7 @@ Tabela responsável por armazenar os medicamentos cadastrados pelo usuário.
 
 ---
 
-## 📑 tblMedicamentosAgendados
+## tblMedicamentosAgendados
 
 Tabela responsável pelos horários/doses agendadas para cada medicamento.
 
@@ -56,7 +56,7 @@ Tabela responsável pelos horários/doses agendadas para cada medicamento.
 
 ---
 
-## 📑 tblPerfil
+## tblPerfil
 
 Tabela para gerenciamento dos perfis de usuário (ex.: diferentes pessoas no mesmo app).
 
@@ -74,7 +74,7 @@ Tabela para gerenciamento dos perfis de usuário (ex.: diferentes pessoas no mes
 
 ---
 
-## 📑 tblDosesTomadas
+## tblDosesTomadas
 
 Tabela para registrar quando as doses realmente foram tomadas.
 
