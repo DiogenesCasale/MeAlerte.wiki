@@ -17,16 +17,35 @@ Realiza a listagem dos medicamentos já cadastrados no sistema quando o usuário
 Realiza a exclusão no banco de dados do medicamento selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Medicamento) para mais detalhes.
 
 # Requisitos Não Funcionais
+
 Descrevem propriedades do sistema.
 
-## RNF01 - Linguagens de programação
-O sistema deve ser escrito na linguagem de programação Flutter, utilizando a versão 3.9.0 do Dart ou superior.
+## RNF01 – Linguagens de Programação  
+O sistema deve ser desenvolvido utilizando o framework **Flutter**, com código escrito em **Dart** na versão **3.9.0 ou superior**.
 
-## RNF02 - Ambiente de execução
-O sistema deve ser executado em ambiente Android e/ou IOS, a partir da API 24 da versão 7.0 Nougat do Android (lançado em 2016) ou versão 13 do IOS (lançado em 2019), em dispositivos móveis com processamento de 4GB RAM ou superior e 53MB de espaço livre de armazenamento.
+## RNF02 – Ambiente de Execução  
+O sistema deve ser compatível com dispositivos móveis **Android** (a partir da API 24 – Android 7.0 Nougat, 2016) e **iOS** (a partir da versão 13, 2019), exigindo no mínimo **4GB de RAM** e **53MB de espaço livre em armazenamento**.
 
-## RNF03 - Usabilidade
-O sistema deve apresentar uma interface amigável, responsiva e consistente, seguindo os princípios de design de interfaces móveis (Material Design para Android e Human Interface Guidelines para iOS), de forma a garantir fácil utilização pelo usuário final, principalmente pelo fato de que o sistema será desenvolvido focado para idosos.
+## RNF03 – Usabilidade e Design  
+O sistema deve apresentar uma interface amigável, responsiva e consistente, seguindo os seguintes critérios verificáveis:
 
-## RNF04 - Mensagem Tratada de Erros
-O sistema deve tratar todas as situações de erro de forma amigável, exibindo mensagens claras e compreensíveis para o usuário, evitando termos técnicos ou mensagens genéricas. Por exemplo, caso haja falha ao salvar um novo medicamento devido ao dispositivo do usuário ter excedido o limite de armazenamento, o sistema deverá informar ao usuário que não foi possível salvar os dados e indicar a causa do problema de maneira compreensível, como: “Não foi possível salvar o medicamento.
+- Utilização dos princípios do **Material Design** (Android) e **Human Interface Guidelines** (iOS).  
+- Elementos de interface (botões, campos, listas) devem ter tamanho mínimo de **48x48dp** para facilitar o toque.  
+- Contraste mínimo de **4.5:1** entre texto e fundo, conforme recomendações de acessibilidade.  
+- **Feedback visual claro** para ações do usuário (ex: botões com efeito de toque, campos destacados em caso de erro).  
+- **Navegação intuitiva**, com menus e ícones padronizados.  
+- Textos em **fonte legível (mínimo 16sp)** e linguagem simples, adequada ao **público idoso**.
+
+## RNF04 – Tratamento e Mensagens de Erro  
+O sistema deve tratar todas as situações de erro de forma **amigável**, exibindo mensagens **claras, compreensíveis e específicas** para o usuário, evitando termos técnicos ou mensagens genéricas. As mensagens devem indicar a **causa do problema sempre que possível**.
+
+**Exemplos práticos**:
+
+- Falha ao salvar um novo medicamento por falta de espaço:
+  > “Não foi possível salvar o medicamento. O armazenamento do dispositivo está cheio. Libere espaço e tente novamente.”
+
+- Campo obrigatório não preenchido:
+  > “O campo Nome do medicamento é obrigatório.”
+
+- Falha de conexão com o banco de dados:
+  > “Não foi possível acessar os dados. Verifique sua conexão e tente novamente.”
