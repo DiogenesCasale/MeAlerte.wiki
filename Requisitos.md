@@ -34,7 +34,7 @@ O sistema deve apresentar uma interface amigável, responsiva e consistente, seg
 - Contraste mínimo de **4.5:1** entre texto e fundo, conforme recomendações de acessibilidade.  
 - **Feedback visual claro** para ações do usuário (ex: botões com efeito de toque, campos destacados em caso de erro).  
 - **Navegação intuitiva**, com menus e ícones padronizados.  
-- Textos em **fonte legível (mínimo 16sp)** e linguagem simples, adequada ao **público idoso**.
+- Textos em **fonte legível (mínimo 14sp)** e linguagem simples, adequada ao **público idoso**.
 
 ## RNF04 – Tratamento e Mensagens de Erro  
 O sistema deve tratar todas as situações de erro de forma **amigável**, exibindo mensagens **claras, compreensíveis e específicas** para o usuário, evitando termos técnicos ou mensagens genéricas. As mensagens devem indicar a **causa do problema sempre que possível**.
