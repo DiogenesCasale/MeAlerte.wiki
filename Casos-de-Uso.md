@@ -9,7 +9,7 @@ O único ator neste sistema é o próprio usuário, que utiliza o sistema de for
 ## RF01. Iniciar Aplicativo
 
 O usuário inicia o aplicativo para visualizar a tela inicial com a listagem dos medicamentos a serem tomados no dia.
-Caso não exista nenhum perfil cadastrado, o sistema irá abrir a tela de cadastro de perfil.
+Caso não exista nenhum perfil cadastrado, o aplicativo irá iniciar na tela de cadastro de perfil.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Iniciar-Aplicativo).
 
