@@ -16,14 +16,14 @@ O sistema é dividido em três principais camadas:
 - **Camada de Lógica de Negócio (Controladores)**  
   - Implementada em **Dart** com o padrão **MVC** e gerenciamento de estado com **GetX**.  
   - Responsável por regras de negócio, como:  
-    - Cadastro, atualização e exclusão de medicamentos.  
+    - Cadastro, atualização e exclusão de medicamentos e agendamentos.
     - Controle de lembretes e notificações.  
     - Validação de dados antes de salvar no banco.  
 
 - **Camada de Dados (Persistência)**  
   - Utiliza o banco **SQLite**, acessado via pacote **sqflite**.  
-  - Armazena localmente todos os dados de medicamentos, horários e observações, garantindo funcionamento mesmo sem internet.  
-  - Estrutura simples: tabela de **tblMedicamentos** e tabela de **tblMedicamentosAgendados** (relacionamento 1:N).  
+  - Armazena localmente todos os dados de medicamentos, horários agendados e observações, garantindo funcionamento mesmo sem internet.  
+  - Estrutura simples: tabela de **tblMedicamentos**,tabela de **tblMedicamentosAgendados** (relacionamento 1:N).
 
 ---
 
