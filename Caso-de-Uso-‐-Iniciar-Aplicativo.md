@@ -10,4 +10,4 @@ Usuário.
 - O usuário deve abrir o aplicativo.
 
 ## Pós-condição:  
-- A tela inicial é exibida com as informações dos medicamentos a serem tomados no dia. Caso não haja medicamentos cadastrados para a data atual, o sistema exibirá a seguinte mensagem: “Nenhum Agendamento para hoje.”.
+- A tela inicial é exibida com as informações dos medicamentos a serem tomados no dia. Caso não haja medicamentos cadastrados para a data atual, o sistema exibirá a seguinte mensagem: “Nenhum Agendamento para hoje.”, e terá um botão abaixo da frase "+ Agendar Medicamento", para que o usuário clique e adicione um novo agendamento.
