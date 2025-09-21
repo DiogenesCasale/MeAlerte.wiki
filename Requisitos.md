@@ -2,7 +2,8 @@
 Descrevem funcionalidades do sistema.
 
 ## RF01 - Iniciar Aplicativo
-Realiza a listagem na tela inicial do aplicativo dos medicamentos a serem tomados na data atual, cadastrados pelo usuário. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Iniciar-Aplicativo) para mais detalhes.
+Realiza a listagem na tela inicial do aplicativo dos medicamentos a serem tomados na data atual, cadastrados pelo perfil do usuário. Caso não exista nenhum perfil cadastrado, o aplicativo irá iniciar na tela de cadastro de perfil.
+Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Iniciar-Aplicativo) para mais detalhes.
 
 ## RF02 - Adicionar Medicamento
 Realiza o cadastro do medicamento no banco de dados com as informações fornecidas pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Medicamento) para mais detalhes.
