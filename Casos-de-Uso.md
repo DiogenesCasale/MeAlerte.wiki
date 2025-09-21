@@ -21,7 +21,7 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF03. Atualizar Medicamento
  
-O usuário seleciona um medicamento existente na tela de Medicamentos e altera as informações que desejar (foto, nome, tipo, estoque, observações.
+O usuário seleciona um medicamento existente na tela de Medicamentos e altera as informações que desejar (foto, nome, tipo, estoque, observações).
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Medicamento).
 
