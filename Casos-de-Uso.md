@@ -15,13 +15,13 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF02. Adicionar Medicamento
 
-O usuário informa dados de um novo medicamento através do botão de adicionar no canto inferior direito da tela (representado com um ícone de "+").  
+O usuário informa dados de um novo medicamento (foto, nome, tipo do medicamento, quantidade em estoque e observações) através do botão de adicionar no canto inferior direito da tela (representado com um ícone de "+").  
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Medicamento).
 
 ## RF03. Atualizar Medicamento
  
-O usuário seleciona um medicamento existente na tela de Medicamentos e altera as informações que desejar.
+O usuário seleciona um medicamento existente na tela de Medicamentos e altera as informações que desejar (foto, nome, tipo, estoque, observações.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Medicamento).
 
