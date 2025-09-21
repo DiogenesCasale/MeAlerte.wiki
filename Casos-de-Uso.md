@@ -21,72 +21,72 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF03. Atualizar Medicamento
  
-O usuário seleciona um medicamento existente e altera as informações que desejar.
+O usuário seleciona um medicamento existente na tela de Medicamentos e altera as informações que desejar.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Medicamento).
 
 ## RF04. Listar Medicamentos
  
-O sistema na tela de cadastro do medicamento, apresenta ao usuário todos os medicamentos cadastrados, organizados primeiramente por nome, e depois por data e horário de sua criação.
+O sistema na tela de Medicamentos, apresenta ao usuário todos os medicamentos cadastrados, organizados primeiramente por nome, e depois por data e horário de sua criação.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Medicamentos).
 
 ## RF05. Excluir Medicamento
  
-O usuário seleciona um medicamento existente e opta por removê-lo permanentemente do sistema.  
+O usuário na tela de Medicamentos seleciona um medicamento existente e opta por removê-lo permanentemente do sistema.  
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Medicamento).
 
 ## RF06. Adicionar Perfil
 
-O usuário informa os dados de um novo perfil (foto, nome, data de nascimento e gênero) para criar um perfil no sistema. O campo nome é obrigatório, e os demais são opcionais.
+O usuário na tela de Gerenciar Perfis, só clicar no botão "+" no canto inferior direito da tela, informa os dados de um novo perfil (foto, nome, data de nascimento e gênero) para cria-lo no sistema. O campo nome é obrigatório, e os demais são opcionais.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Perfil).
 
 ## RF07. Atualizar Perfil
 
-O usuário seleciona um perfil existente e altera informações como nome, idade, peso, foto ou observação.
+O usuário na tela de Perfil tem como clicar na opção "Editar Perfil" para editar o próprio perfil logado, ou acessar a opção "Gerenciar Perfis" e então selecionar um perfil existente para alterar informações como foto, nome, data de nascimento e gênero.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Perfil).
 
 
 ## RF08. Listar Perfis
 
-O sistema apresenta ao usuário todos os perfis cadastrados, listando-os em ordem alfabética ou de criação.
+O sistema na tela de "Gerenciar Perfis" apresenta ao usuário todos os perfis cadastrados, listando-os em ordem alfabética e de criação.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Perfis).
 
 
 ## RF09. Excluir Perfil
 
-O usuário seleciona um perfil existente e opta por removê-lo permanentemente do sistema.
+O usuário na tela de Gerenciar Perfis seleciona um perfil existente e opta por removê-lo permanentemente do sistema.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Perfil).
 
 
 ## RF10. Adicionar Agendamento
 
-O usuário informa os dados de um novo agendamento (nome da consulta, data, hora, local e observação) para criar um novo lembrete no sistema.
+O usuário ao clicar no "+" localizado no canto inferior direito, terá a opção de "Adicionar Agendamento", após clicar ele irá informar os dados de um novo agendamento (selecionar um medicamento, Dose, Hora Início, Intervalo(em horas), Data Início, Data Fim e Observações) para criar um novo lembrete de medicamento no sistema.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Agendamento).
 
 
 ## RF11. Atualizar Agendamento
 
-O usuário seleciona um agendamento existente e altera informações como data, hora, local ou observação.
+O usuário na tela Início (Home), seleciona um agendamento existente, pode marcar como tomado, ou desmarcar (se for o caso). Além disso, pode clicar na opção "Editar Agendamento" e altera informações como Dose, Hora Início, Intervalo, Data Fim ou Observações.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Agendamento).
 
 
 ## RF12. Listar Agendamentos
 
-O sistema apresenta ao usuário todos os agendamentos cadastrados, organizando-os por data e horário.
+O sistema apresenta ao usuário na tela inicial (Home) todos os agendamentos cadastrados organizando-os por data e horário. Essa listagem será realizada toda vez que o usuário mudar de dia no Calendário da tela.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Agendamentos).
 
 
 ## RF13. Excluir Agendamento
 
-O usuário seleciona um agendamento existente e opta por removê-lo permanentemente do sistema.
+O usuário na tela Início (Home), seleciona um agendamento existente, clica na opção "Deletar Agendamento" e opta por remover todo o agendamento permanentemente do sistema.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento).
