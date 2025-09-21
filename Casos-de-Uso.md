@@ -15,7 +15,7 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF02. Adicionar Medicamento
 
-O usuário informa dados de um novo medicamento (foto, nome, tipo do medicamento, quantidade em estoque e observações) através do botão de adicionar no canto inferior direito da tela (representado com um ícone de "+").  
+O usuário ao clicar no botão "+" (localizado no canto inferior direito da tela) e selecionar a opção "Novo Medicamento", informa dados de um novo medicamento (foto, nome, tipo do medicamento, quantidade em estoque e observações). Os campos Nome, Tipo e Estoque são obrigatórios, e os demais são opcionais.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Medicamento).
 
@@ -39,7 +39,7 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF06. Adicionar Perfil
 
-O usuário na tela de Gerenciar Perfis, só clicar no botão "+" no canto inferior direito da tela, informa os dados de um novo perfil (foto, nome, data de nascimento e gênero) para cria-lo no sistema. O campo nome é obrigatório, e os demais são opcionais.
+O usuário na tela de Gerenciar Perfis, só clicar no botão "+" no canto inferior direito da tela, informa os dados de um novo perfil (foto, nome, data de nascimento e gênero) para cria-lo no sistema. O campo Nome é obrigatório, e os demais são opcionais.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Perfil).
 
@@ -66,7 +66,7 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF10. Adicionar Agendamento
 
-O usuário ao clicar no "+" localizado no canto inferior direito, terá a opção de "Adicionar Agendamento", após clicar ele irá informar os dados de um novo agendamento (selecionar um medicamento, Dose, Hora Início, Intervalo(em horas), Data Início, Data Fim e Observações) para criar um novo lembrete de medicamento no sistema.
+O usuário ao clicar no "+" localizado no canto inferior direito, terá a opção de "Adicionar Agendamento", após clicar ele irá informar os dados de um novo agendamento (selecionar um medicamento, Dose, Hora Início, Intervalo(em horas), Data Início, Data Fim e Observações) para criar um novo lembrete de medicamento no sistema. Os campos Medicamento, Dose, Hora Início, Intervalo, Data Início, Data Fim são obrigatórios, somente o campo Observações é opcional.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Agendamento).
 
