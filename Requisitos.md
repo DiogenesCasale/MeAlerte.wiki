@@ -12,7 +12,7 @@ Realiza o cadastro do medicamento no banco de dados com as informações forneci
 Realiza a alteração no banco de dados das informações do medicamento selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Medicamento) para mais detalhes.
 
 ## RF04 - Listar Medicamentos
-Realiza a listagem dos medicamentos já cadastrados no sistema quando o usuário entra na tela de cadastro do medicamento e clica no campo "Nome do Medicamento". Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Medicamentos) para mais detalhes.
+Realiza a listagem dos medicamentos já cadastrados no sistema quando o usuário entra na tela de Medicamentos. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Medicamentos) para mais detalhes.
 
 ## RF05 - Excluir Medicamento
 Realiza a exclusão no banco de dados do medicamento selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Medicamento) para mais detalhes.
