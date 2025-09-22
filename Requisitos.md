@@ -17,6 +17,30 @@ Realiza a listagem dos medicamentos já cadastrados no sistema quando o usuário
 ## RF05 - Excluir Medicamento
 Realiza a exclusão no banco de dados do medicamento selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Medicamento) para mais detalhes.
 
+## RF06 - Adicionar Perfil
+Realiza o cadastro de um novo perfil no banco de dados com as informações fornecidas pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Perfil) para mais detalhes.
+
+## RF07 - Atualizar Perfil
+Realiza a alteração no banco de dados das informações do perfil selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Perfil) para mais detalhes.
+
+## RF08 - Listar Perfis
+Realiza a listagem dos perfis já cadastrados no sistema quando o usuário entra na tela de Gerenciar Perfis. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Perfis) para mais detalhes.
+
+## RF09 - Excluir Perfil
+Realiza a exclusão no banco de dados do perfil selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Perfil) para mais detalhes.
+
+## RF10 - Adicionar Agendamento
+Realiza o cadastro de um novo agendamento no banco de dados com as informações fornecidas pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Agendamento) para mais detalhes.
+
+## RF11 - Atualizar Agendamento
+Realiza a alteração no banco de dados das informações do agendamento selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Agendamento) para mais detalhes.
+
+## RF12 - Listar Agendamentos
+Realiza a listagem dos agendamentos cadastrados no sistema, exibidos na tela inicial do aplicativo de acordo com a data selecionada no calendário. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Agendamentos) para mais detalhes.
+
+## RF13 - Excluir Agendamento
+Realiza a exclusão no banco de dados do agendamento selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento) para mais detalhes.
+
 # Requisitos Não Funcionais
 
 Descrevem propriedades do sistema.
