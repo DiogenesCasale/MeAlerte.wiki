@@ -7,10 +7,10 @@ Usuário.
 
 ## Pré-condição:  
 - O usuário deve estar logado no aplicativo.
-- O usuário deve estar na tela inicial do aplicativo.
+- O usuário deve estar na tela Medicamentos (localizada na barra de navegação inferior) do aplicativo.
 - O medicamento que será excluído deve existir no banco de dados.
 
 ## Pós-condição:  
 - Se a exclusão for confirmada, o medicamento é removido permanentemente do banco de dados.
-- A lista de medicamentos na tela inicial é atualizada para refletir a exclusão.
+- A lista de medicamentos na tela de Medicamentos é atualizada para refletir a exclusão.
 - Se a exclusão for cancelada, nenhum dado é alterado.
