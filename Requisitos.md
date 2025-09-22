@@ -49,7 +49,7 @@ Descrevem propriedades do sistema.
 O sistema deve ser desenvolvido utilizando o framework **Flutter**, com código escrito em **Dart** na versão **3.9.0 ou superior**.
 
 ## RNF02 – Ambiente de Execução  
-O sistema deve ser compatível com dispositivos móveis **Android** (a partir da API 24 – Android 7.0 Nougat, 2016) e **iOS** (a partir da versão 13, 2019), exigindo no mínimo **4GB de RAM** e **53MB de espaço livre em armazenamento**.
+O sistema deve ser compatível com dispositivos móveis **Android** (a partir da API 24 – Android 7.0 Nougat, 2016) e **iOS** (a partir da versão 13, 2019), exigindo no mínimo **4GB de RAM** e **57MB de espaço livre em armazenamento**.
 
 ## RNF03 – Usabilidade e Design  
 O sistema deve apresentar uma interface amigável, responsiva e consistente, seguindo os seguintes critérios verificáveis:
@@ -66,11 +66,15 @@ O sistema deve tratar todas as situações de erro de forma **amigável**, exibi
 
 **Exemplos práticos**:
 
+- Campo obrigatório não preenchido:
+  > “Por favor, corrija os campos destacados.”
+
+  > Após exibir essa mensagem, os campos obrigatórios ficaram sinalizados em vermelho. Em baixo de cada campo irá aparecer que o campo é obrigatório.
+
+- Falha ao excluir medicamento (quando o mesmo tiver agendamentos)
+  > “Não é possível excluir este medicamento pois existem agendamentos vinculados a ele. Exclua ou finalize os agendamentos primeiro.”
+
 - Falha ao salvar um novo medicamento por falta de espaço:
   > “Não foi possível salvar o medicamento. O armazenamento do dispositivo está cheio. Libere espaço e tente novamente.”
 
-- Campo obrigatório não preenchido:
-  > “O campo Nome do medicamento é obrigatório.”
 
-- Falha de conexão com o banco de dados:
-  > “Não foi possível acessar os dados. Verifique sua conexão e tente novamente.”
