@@ -11,5 +11,5 @@ Para maiores informações sobre o requisito, consulte o [RF02](https://github.c
 
 ## Pós-condição: 
 - O novo medicamento fica armazenado no banco de dados.
-- O sistema exibe a tela de medicamentos o novo medicamento listado.
+- O sistema exibe a tela de medicamentos com o novo medicamento listado.
 - O usuário é informado sobre o resultado da operação (sucesso ou falha).
