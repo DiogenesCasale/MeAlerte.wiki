@@ -6,9 +6,10 @@ Para maiores informações sobre o requisito, consulte o [RF04](https://github.c
 Sistema. 
 
 ## Pré-condição:
-- O usuário deve estar na tela de cadastro ou atualização de medicamento.
+- O usuário deve estar na tela de Medicamentos (localizada na barra de navegação na parte inferior do aplicativo).
 - O banco de dados deve conter medicamentos previamente cadastrados.
 
 ## Pós-condição:
-- O campo Nome do Medicamento pode ser preenchido automaticamente a partir da lista de sugestões.
-- O usuário é informado visualmente sobre medicamentos já cadastrados, evitando duplicidade.
+- O sistema irá exibir todos os medicamentos cadastrados àquele perfil.
+- O usuário pode utilizar a barra de Pesquisa na tela para filtrar medicamentos pelo nome (o filtro será atualizado em tempo real na tela, filtrando pelo texto digitado - Ele irá buscar todos os medicamentos que contém a palavra digitada).
+- O usuário é informado visualmente sobre medicamentos já cadastrados.
