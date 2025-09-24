@@ -1,4 +1,4 @@
-Este caso de uso ocorre quando o usuário acessa a tela de Medicamentos do sistema, ou utiliza o campo de pesquisa da tela para filtrar medicamentos já cadastrados. 
+Este caso de uso ocorre quando o usuário acessa a tela de Medicamentos do sistema, ou utiliza o campo de pesquisa da tela para buscar medicamentos já cadastrados. 
 
 Para maiores informações sobre o requisito, consulte o [RF04](https://github.com/DiogenesCasale/MeAlerte/wiki/RF04).
 
