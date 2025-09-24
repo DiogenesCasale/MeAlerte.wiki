@@ -7,8 +7,8 @@ Usuário.
 
 ## Pré-condição:
 - O usuário deve estar logado no aplicativo.
-- O usuário deve estar na tela de Perfil (localizada na barra de navegação inferior) do aplicativo, para clicar na opção **Gerenciar Perfis**
+- O usuário deve estar na tela de Perfil (localizada na barra de navegação inferior) do aplicativo, para clicar na opção **Gerenciar Perfis**.
 
 ## Pós-condição:
 - O sistema exibe a lista completa de perfis cadastrados.
-- O usuário pode selecionar um perfil para trocar de perfil, edição ou exclusão.
+- O usuário pode selecionar um perfil para trocar de perfil, ou clicar nos 3 pontinhos ao lado direito para edição ou exclusão.
