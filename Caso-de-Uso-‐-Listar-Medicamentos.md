@@ -11,5 +11,5 @@ Sistema.
 
 ## Pós-condição:
 - O sistema irá exibir todos os medicamentos cadastrados àquele perfil.
-- O usuário pode utilizar a barra de Pesquisa na tela para filtrar medicamentos pelo nome (o filtro será atualizado em tempo real na tela, filtrando pelo texto digitado - Ele irá buscar todos os medicamentos que contém a palavra digitada).
+- O usuário pode utilizar a barra de Pesquisa na tela para buscar medicamentos já cadastrados no aplicativo (a busca será atualizado em tempo real na tela, filtrando os medicamentos pelo texto digitado - Ele irá buscar todos os medicamentos que contém a palavra digitada).
 - O usuário é informado visualmente sobre medicamentos já cadastrados.
