@@ -8,9 +8,9 @@ Usuário.
 ## Pré-condição:
 - O usuário deve estar logado no aplicativo.
 - Deve existir ao menos um agendamento cadastrado.
-- O usuário deve estar na lista de agendamentos.
+- O usuário deve estar na tela de Ínicio (Home).
 
 ## Pós-condição:
 - O agendamento é atualizado no banco de dados.
-- O sistema exibe a lista de agendamentos com as informações atualizadas.
+- O sistema exibe a lista de agendamentos na tela Home com as informações atualizadas.
 - O usuário é informado sobre o resultado da operação (sucesso ou falha).
