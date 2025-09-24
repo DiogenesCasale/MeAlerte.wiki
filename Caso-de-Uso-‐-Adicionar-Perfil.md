@@ -7,9 +7,9 @@ Usuário.
 
 ## Pré-condição:
 - O usuário deve estar logado no aplicativo.
-- O usuário deve estar na tela de gerenciamento de perfis.
+- O usuário deve estar na tela de Gerenciar Perfis.
 
 ## Pós-condição:
 - O novo perfil fica armazenado no banco de dados.
-- O sistema exibe a lista de perfis com o novo perfil incluído.
+- O sistema exibe a lista de perfis com o novo perfil incluído na tela de Gerenciar Perfis.
 - O usuário é informado sobre o resultado da operação (sucesso ou falha).
