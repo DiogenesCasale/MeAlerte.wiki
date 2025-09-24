@@ -7,10 +7,10 @@ Usuário.
 
 ## Pré-condição:
 - O usuário deve estar logado no aplicativo.
-- Deve existir ao menos um perfil cadastrado.
-- O usuário deve estar na lista de perfis.
+- Deve existir mais de um perfil cadastrado.
+- O usuário deve estar na tela de **Gerenciar Perfis**.
 
 ## Pós-condição:
 - O perfil selecionado é removido do banco de dados.
-- O sistema exibe a lista de perfis sem o perfil excluído.
+- O sistema exibe a lista de perfis na tela de Gerenciar Perfis sem o perfil que foi excluído.
 - O usuário é informado sobre o resultado da operação (sucesso ou falha).
