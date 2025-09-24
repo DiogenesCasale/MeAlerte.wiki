@@ -8,9 +8,9 @@ Usuário.
 ## Pré-condição:
 - O usuário deve estar logado no aplicativo.
 - Deve existir ao menos um agendamento cadastrado.
-- O usuário deve estar na lista de agendamentos.
+- O usuário deve estar na tela inicial (Home).
 
 ## Pós-condição:
 - O agendamento selecionado é removido do banco de dados.
-- O sistema exibe a lista de agendamentos sem o item excluído.
+- O sistema exibe a lista de agendamentos sem o item que foi excluído.
 - O usuário é informado sobre o resultado da operação (sucesso ou falha).
