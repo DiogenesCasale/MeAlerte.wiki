@@ -5,10 +5,12 @@ Para maiores informações sobre o requisito, consulte o [RF04](https://github.c
 ## Autores:  
 Sistema. 
 
-## Pré-condição:  
-- O usuário deve estar na tela de cadastro ou atualização de medicamento.
-- O banco de dados deve conter medicamentos previamente cadastrados.
+## Pré-condição:
+- O usuário deve estar logado no aplicativo.
+- O usuário deve estar na tela Medicamentos (localizada na barra de navegação inferior).
+- O banco de dados deve conter medicamentos previamente cadastrados para o perfil do usuário.
 
-## Pós-condição: 
-- O campo **Nome do Medicamento** pode ser preenchido automaticamente a partir da lista de sugestões.
-- O usuário é informado visualmente sobre medicamentos já cadastrados, evitando duplicidade.
+## PPós-condição:
+- O usuário visualiza a lista atualizada de medicamentos cadastrados.
+- O sistema garante que apenas medicamentos não deletados sejam exibidos.
+- O usuário pode selecionar um medicamento para visualizar detalhes, editar ou excluir.
