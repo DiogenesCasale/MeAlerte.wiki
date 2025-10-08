@@ -69,7 +69,7 @@ Atualmente o sistema possui apenas quatro tabelas: tblMedicamentos, tblMedicamen
 
 Abaixo está exemplificado o Diagrama Relacional das quatro tabelas existentes do sistema: 
 
-<img width="1077" height="829" alt="ImagemDiagramaRelacional" src="https://github.com/user-attachments/assets/ceeb345d-8452-415d-944b-570a5fdd7c7e" />
+<img width="715" height="733" alt="image" src="https://github.com/user-attachments/assets/57449786-dbdf-4c1e-b1f9-fd76309a4a63" />
 
 **OBS:** A letra N foi representada pelo asterisco(*) na imagem.
 
