@@ -6,9 +6,13 @@ Para maiores informações sobre o requisito, consulte o [RF14](https://github.c
 Usuário.
 
 ## Pré-condição:
-- O usuário deve estar logado e com um perfil ativo.
-- Deve acessar a seção de “Dados de Saúde”.
+- O usuário deve estar logado no aplicativo.
+- Deve acessar a tela **Dados de Saúde** (localizada na barra de navegação inferior).
+- Deve haver pelo menos um perfil ativo.
+- Os campos obrigatórios devem estar visíveis para preenchimento.
 
 ## Pós-condição:
-- Os dados informados são salvos no banco de dados local.
-- O sistema atualiza as estatísticas relacionadas à saúde do usuário.
+- Se o cadastro for confirmado, os dados são salvos no banco de dados local.
+- O sistema atualiza automaticamente as estatísticas relacionadas à saúde.
+- Caso o cadastro seja cancelado, nenhum dado é alterado.
+- Um toast ou alerta confirma o sucesso ou falha da operação.
