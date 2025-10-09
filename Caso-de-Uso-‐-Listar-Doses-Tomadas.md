@@ -6,8 +6,10 @@ Para maiores informações sobre o requisito, consulte o [RF19](https://github.c
 Usuário.
 
 ## Pré-condição:
-- O usuário deve estar logado.
-- Deve ter ao menos uma dose registrada como tomada.
+- O usuário deve estar logado no aplicativo.
+- Deve acessar a tela **Histórico de Doses**.
+- Deve existir ao menos uma dose registrada como tomada.
 
 ## Pós-condição:
 - O sistema exibe a lista de doses tomadas, filtradas por data e medicamento.
+- Um toast ou alerta indica se a operação foi concluída com sucesso.
