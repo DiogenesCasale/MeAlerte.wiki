@@ -6,8 +6,10 @@ Para maiores informações sobre o requisito, consulte o [RF21](https://github.c
 Usuário.
 
 ## Pré-condição:
-- O usuário deve estar logado.
+- O usuário deve estar logado no aplicativo.
+- Deve acessar a tela **Histórico de Estoque**.
 - Deve existir ao menos uma movimentação registrada.
 
 ## Pós-condição:
 - O sistema exibe o histórico detalhado de entradas e saídas de estoque.
+- Um toast ou alerta confirma a operação.
