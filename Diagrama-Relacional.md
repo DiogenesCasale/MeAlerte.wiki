@@ -65,15 +65,13 @@ Table tblDosesTomadas {
   Note: "Tabela responsável por registrar as doses marcadas como tomadas, referenciando a tblMedicamentosAgendados e tblPerfil."
 }
 ```
-Atualmente o sistema possui apenas quatro tabelas: tblMedicamentos, tblMedicamentosAgendados, tblPerfil e tblDosesTomadas.
+Atualmente o sistema possui sete tabelas: tblMedicamentos, tblMedicamentosAgendados, tblPerfil, tblDosesTomadas, tblDadosSaude, tblEstoqueMedicamentos e tblNotificações.
 
-Abaixo está exemplificado o Diagrama Relacional das quatro tabelas existentes do sistema: 
+Abaixo está exemplificado o Diagrama Relacional com as tabelas existentes do sistema: 
 
 <img width="715" height="733" alt="image" src="https://github.com/user-attachments/assets/57449786-dbdf-4c1e-b1f9-fd76309a4a63" />
 
 **OBS:** A letra N foi representada pelo asterisco(*) na imagem.
-
-#### Essas tabelas representam os dados principais do aplicativo, com a tabela tblMedicamentos armazenando informações sobre os medicamentos, a tabela tblMedicamentosAgendados gerenciando os agendamentos de medicação dos perfis, a tabela tblPerfil armazenando as informações dos perfis dos usuários, e a tabela tblDosesTomadas responsável por registrar as doses marcadas como tomadas, referenciando a tblMedicamentosAgendados e a tblPerfil.
 
 ## Relacionamentos
 
@@ -81,5 +79,6 @@ Abaixo está exemplificado o Diagrama Relacional das quatro tabelas existentes d
 2. tblPerfil ↔ tblMedicamentosAgendados: Existe um relacionamento de 1 para N entre tblPerfil e tblMedicamentosAgendados, ou seja, um perfil (usuário) pode ter vários agendamentos de medicamentos, mas cada agendamento está associado a apenas um perfil. Esse vínculo é feito pela chave estrangeira idPerfil em ambas as tabelas tblMedicamentosAgendados e tblMedicamentos, garantindo que os agendamentos sejam específicos para cada usuário.
 3. tblPerfil ↔ tblDosesTomadas: O relacionamento entre tblPerfil e tblDosesTomadas é de 1 para N. Isso significa que um perfil (usuário) pode ter várias doses registradas, mas cada dose tomada está associada a um único perfil. Esse vínculo é feito pela chave estrangeira idPerfil na tabela tblDosesTomadas.
 4. tblMedicamentosAgendados ↔ tblDosesTomadas: A relação entre tblMedicamentosAgendados e tblDosesTomadas é de 1 para N. Ou seja, um agendamento pode ter vários registros de doses tomadas, mas cada registro de dose está associado a apenas um agendamento. Esse vínculo é feito através da chave estrangeira idAgendamento na tabela tblDosesTomadas, que faz referência à chave primária id da tabela tblMedicamentosAgendados.
+5.tblPerfil ↔ tblMedicamentos: Relacionamento 1 para N, indicando que cada perfil pode possuir diversos remédios, mas cada remédio deve ser apenas de um perfil. Esse vínculo é feito através da chave estrangeira idPerfil na tabela tblMedicamentos, que faz referência à chave primária id da tabela tblPerfil.
 
 Para mais detalhes sobre os campos de cada tabela, consulte o [Dicionário de Dados](https://github.com/DiogenesCasale/MeAlerte/wiki/Dicion%C3%A1rio-de-dados). O dicionário descreve todos os atributos e as restrições de cada campo, ajudando no entendimento da estrutura e das regras do banco de dados.
