@@ -6,7 +6,10 @@ Para maiores informações sobre o requisito, consulte o [RF24](https://github.c
 Usuário.
 
 ## Pré-condição:
-- O usuário deve estar logado.
+- O usuário deve estar logado no aplicativo.
+- Deve acessar a tela **Configurações**.
 
 ## Pós-condição:
 - O tema selecionado é aplicado imediatamente e salvo como preferência do usuário.
+- Caso a alteração seja cancelada, o tema atual permanece.
+- Um toast ou alerta confirma a ação.
