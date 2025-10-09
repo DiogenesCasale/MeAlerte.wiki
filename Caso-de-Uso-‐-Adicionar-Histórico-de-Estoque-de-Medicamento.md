@@ -6,9 +6,12 @@ Para maiores informações sobre o requisito, consulte o [RF20](https://github.c
 Usuário, Sistema.
 
 ## Pré-condição:
+- O usuário deve estar logado no aplicativo.
+- Deve acessar a tela **Estoque de Medicamentos**.
 - O medicamento deve estar cadastrado no sistema.
-- O usuário deve estar logado.
 
 ## Pós-condição:
-- O sistema salva o registro no histórico de estoque.
-- O estoque atual é atualizado automaticamente.
+- Se confirmado, o registro de alteração é salvo no histórico de estoque.
+- O estoque atual do medicamento é atualizado.
+- Caso a operação seja cancelada, nenhum dado é alterado.
+- Um toast ou alerta confirma o sucesso da ação.
