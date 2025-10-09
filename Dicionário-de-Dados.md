@@ -91,3 +91,59 @@ Tabela responsável por registrar as doses marcadas como tomadas, referenciando 
 | deletado        | INTEGER | Não      | -                   | Valor padrão 0                               | Exclusão lógica                         |
 | dataCriacao     | TEXT    | Não      | -                   | ISO-8601                                     | Data de criação do registro             |
 | dataAtualizacao | TEXT    | Não      | -                   | ISO-8601                                     | Última atualização do registro          |
+
+---
+
+## tblDadosSaude
+
+Tabela responsável por registrar os dados de saúde do perfil, como altura, peso, glicose, pressão arterial e outras informações relacionadas a saúde. (WIP)
+
+| Nome            | Tipo    | Anulável | Atributos Especiais | Restrições                                   | Descrição                               |
+|-----------------|---------|----------|---------------------|----------------------------------------------|-----------------------------------------|
+| id              | INTEGER | Não      | PK, AUTOINCREMENT   | Único                                        | Identificador único do registro         |
+| idPerfil        | INTEGER | Não      | FK                  | Referência a `tblPerfil (id)`                | Perfil correspondente                   |
+| tipo            | TEXT    | Não      | -                   |                                              |                                         |
+| valor           | REAL    | Sim      | -                   |                                              |                                         |
+| valorSistolica  | REAL    | Sim      | -                   |                                              |                                         |
+| valorDiastolica | REAL    | Sim      | -                   |                                              |                                         |
+| unidade         | TEXT    | Sim      | -                   |                                              |                                         |
+| observacao      | TEXT    | Sim      | -                   |                                              |                                         |
+| dataRegistro    | TEXT    | Não      | -                   | ISO-8601                                     |                                         |
+| deletado        | INTEGER | Não      | -                   | Valor padrão 0                               | Exclusão lógica                         |
+| dataCriacao     | TEXT    | Não      | -                   | ISO-8601                                     |                                         |
+| dataAtualizacao | TEXT    | Não      | -                   | ISO-8601                                     |                                         |
+
+---
+
+## tblEstoqueMedicamento
+
+Tabela que contém os dados relacionados ao controle da quantidade de remédios presente no estoque.
+
+| Nome            | Tipo    | Anulável | Atributos Especiais | Restrições                                   | Descrição                               |
+|-----------------|---------|----------|---------------------|----------------------------------------------|-----------------------------------------|
+| id              | INTEGER | Não      | PK, AUTOINCREMENT   | Único                                        | Identificador único do registro         |
+| idMedicamento   | INTEGER | Não      | FK                  | Referência a `tblMedicamentos (id)`          | Medicamento correspondente              |
+| idPerfil        | INTEGER | Não      | FK                  | Referência a `tblPerfil (id)`                | Perfil correspondente                   |
+| idDoseTomada    | INTEGER | Sim      | -                   |                                              |                                         |
+| tipo            | TEXT    | Não      | -                   |                                              |                                         |
+| quantidade      | INTEGER | Não      | -                   |                                              |                                         |
+| deletado        | INTEGER | Não      | -                   | Valor padrão 0                               | Exclusão lógica                         |
+| dataCriacao     | TEXT    | Não      | -                   | ISO-8601                                     |                                         |
+
+---
+
+## tblNotificacoes
+
+Tabela onde são armazenadas as informações relacionadas à notificações da aplicação.
+
+| Nome            | Tipo    | Anulável | Atributos Especiais | Restrições                                   | Descrição                               |
+|-----------------|---------|----------|---------------------|----------------------------------------------|-----------------------------------------|
+| id              | INTEGER | Não      | PK, AUTOINCREMENT   | Único                                        | Identificador único do registro         |
+| idPerfil        | INTEGER | Não      | FK                  | Referência a `tblPerfil (id)`                | Perfil correspondente                   |
+| idAgendamento   | INTEGER | Não      | FK                  | Referência a `tblMedicamentosAgendados (id)` | Agendamento correspondente              |
+| horarioAgendado | TEXT    | Não      | -                   |                                              |                                         |
+| titulo          | TEXT    | Não      | -                   |                                              |                                         |
+| mensagem        | TEXT    | Não      | -                   |                                              |                                         |
+| lida            | INTEGER | Não      | -                   | Valor padrão 0                               |                                         |
+| deletado        | INTEGER | Não      | -                   | Valor padrão 0                               | Exclusão lógica                         |
+| dataCriacao     | TEXT    | Não      | -                   | ISO-8601                                     |                                         |
