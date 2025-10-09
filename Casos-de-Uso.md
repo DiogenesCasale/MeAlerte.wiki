@@ -185,11 +185,11 @@ O usuário pode selecionar ou alterar a imagem do perfil utilizando a galeria de
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Selecionar-Imagem-de-Perfil).
 
 
-## RF27. Selecionar Data/Hora para Agendamento
+## RF27. Selecionar Data Hora Agendamento
 
 O usuário, ao adicionar ou editar um agendamento, pode abrir um seletor de data e hora para escolher o horário exato da dose.
 
-Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Selecionar-Data-Hora-para-Agendamento).
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Selecionar-Data-Hora-Agendamento).
 
 
 ## RF28. Visualizar Estatísticas de Saúde
