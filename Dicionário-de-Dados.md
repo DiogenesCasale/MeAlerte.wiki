@@ -96,22 +96,22 @@ Tabela responsável por registrar as doses marcadas como tomadas, referenciando 
 
 ## tblDadosSaude
 
-Tabela responsável por registrar os dados de saúde do perfil, como altura, peso, glicose, pressão arterial e outras informações relacionadas a saúde. (WIP)
+Tabela responsável por guardar os dados de monitoramento da saúde do usuário.
 
 | Nome            | Tipo    | Anulável | Atributos Especiais | Restrições                                   | Descrição                               |
 |-----------------|---------|----------|---------------------|----------------------------------------------|-----------------------------------------|
 | id              | INTEGER | Não      | PK, AUTOINCREMENT   | Único                                        | Identificador único do registro         |
 | idPerfil        | INTEGER | Não      | FK                  | Referência a `tblPerfil (id)`                | Perfil correspondente                   |
-| tipo            | TEXT    | Não      | -                   |                                              |                                         |
-| valor           | REAL    | Sim      | -                   |                                              |                                         |
-| valorSistolica  | REAL    | Sim      | -                   |                                              |                                         |
-| valorDiastolica | REAL    | Sim      | -                   |                                              |                                         |
-| unidade         | TEXT    | Sim      | -                   |                                              |                                         |
-| observacao      | TEXT    | Sim      | -                   |                                              |                                         |
-| dataRegistro    | TEXT    | Não      | -                   | ISO-8601                                     |                                         |
+| tipo            | TEXT    | Não      | -                   | Obrigatório                                  |                                         |
+| valor           | REAL    | Sim      | -                   | Opcional                                     |                                         |
+| valorSistolica  | REAL    | Sim      | -                   | Opcional                                     | Medida da pressão do usuário            |
+| valorDiastolica | REAL    | Sim      | -                   | Opcional                                     | Medida da pressão do usuário            |
+| unidade         | TEXT    | Sim      | -                   | Opcional                                     |                                         |
+| observacao      | TEXT    | Sim      | -                   | Opcional                                     | Observações sobre o registro feito      |
+| dataRegistro    | TEXT    | Não      | -                   | ISO-8601                                     | Data em que os dados foram registrados  |
 | deletado        | INTEGER | Não      | -                   | Valor padrão 0                               | Exclusão lógica                         |
-| dataCriacao     | TEXT    | Não      | -                   | ISO-8601                                     |                                         |
-| dataAtualizacao | TEXT    | Não      | -                   | ISO-8601                                     |                                         |
+| dataCriacao     | TEXT    | Não      | -                   | ISO-8601                                     | Data de criação do dado                 |
+| dataAtualizacao | TEXT    | Não      | -                   | ISO-8601                                     | Última atualização do registro          |
 
 ---
 
@@ -125,10 +125,10 @@ Tabela que contém os dados relacionados ao controle da quantidade de remédios 
 | idMedicamento   | INTEGER | Não      | FK                  | Referência a `tblMedicamentos (id)`          | Medicamento correspondente              |
 | idPerfil        | INTEGER | Não      | FK                  | Referência a `tblPerfil (id)`                | Perfil correspondente                   |
 | idDoseTomada    | INTEGER | Sim      | -                   |                                              |                                         |
-| tipo            | TEXT    | Não      | -                   |                                              |                                         |
-| quantidade      | INTEGER | Não      | -                   |                                              |                                         |
+| tipo            | TEXT    | Não      | -                   | Obrigatório                                  | Tipo de remédio em estoque              |
+| quantidade      | INTEGER | Não      | -                   | Obrigatório                                  | quantidade do remédio em estoque        |
 | deletado        | INTEGER | Não      | -                   | Valor padrão 0                               | Exclusão lógica                         |
-| dataCriacao     | TEXT    | Não      | -                   | ISO-8601                                     |                                         |
+| dataCriacao     | TEXT    | Não      | -                   | ISO-8601                                     | Data de criação do estoque              |
 
 ---
 
@@ -141,9 +141,9 @@ Tabela onde são armazenadas as informações relacionadas à notificações da 
 | id              | INTEGER | Não      | PK, AUTOINCREMENT   | Único                                        | Identificador único do registro         |
 | idPerfil        | INTEGER | Não      | FK                  | Referência a `tblPerfil (id)`                | Perfil correspondente                   |
 | idAgendamento   | INTEGER | Não      | FK                  | Referência a `tblMedicamentosAgendados (id)` | Agendamento correspondente              |
-| horarioAgendado | TEXT    | Não      | -                   |                                              |                                         |
-| titulo          | TEXT    | Não      | -                   |                                              |                                         |
-| mensagem        | TEXT    | Não      | -                   |                                              |                                         |
-| lida            | INTEGER | Não      | -                   | Valor padrão 0                               |                                         |
+| horarioAgendado | TEXT    | Não      | -                   | HH:MM                                        | Horário que a notificação aparece       |
+| titulo          | TEXT    | Não      | -                   | Obrigatório                                  | Nome dado à notificação                 |
+| mensagem        | TEXT    | Não      | -                   | Obrigatório                                  | Mensagem apresentada pela notificação   |
+| lida            | INTEGER | Não      | -                   | Valor padrão 0                               | Indica se a notificação foi lida ou não |
 | deletado        | INTEGER | Não      | -                   | Valor padrão 0                               | Exclusão lógica                         |
-| dataCriacao     | TEXT    | Não      | -                   | ISO-8601                                     |                                         |
+| dataCriacao     | TEXT    | Não      | -                   | ISO-8601                                     | Data de criação da notificação          |
