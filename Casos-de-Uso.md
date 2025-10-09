@@ -171,11 +171,11 @@ O usuário pode alternar entre os modos claro e escuro do aplicativo nas configu
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Alterar-Tema-do-Aplicativo).
 
 
-## RF25. Exibir Toast/Notificações
+## RF25. Exibir Notificações
 
 O sistema exibe mensagens rápidas (toast) para informar ações realizadas com sucesso, erros ou avisos importantes durante o uso do aplicativo.
 
-Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Exibir-Toast-Notificações).
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Exibir-Notificações).
 
 
 ## RF26. Selecionar Imagem de Perfil
