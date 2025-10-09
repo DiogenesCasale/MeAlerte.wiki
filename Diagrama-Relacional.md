@@ -67,7 +67,7 @@ Table tblDosesTomadas {
 ```
 Atualmente o sistema possui sete tabelas: tblMedicamentos, tblMedicamentosAgendados, tblPerfil, tblDosesTomadas, tblDadosSaude, tblEstoqueMedicamentos e tblNotificações.
 
-Abaixo está exemplificado o Diagrama Relacional com as tabelas existentes do sistema: 
+Abaixo está exemplificado o Diagrama Relacional com as tabelas existentes no sistema: 
 
 <img width="1341" height="1064" alt="diagrama" src="https://github.com/user-attachments/assets/9298a126-3d9e-42f7-a98b-5198bd22a036" />
 
