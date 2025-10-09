@@ -6,9 +6,13 @@ Para maiores informações sobre o requisito, consulte o [RF17](https://github.c
 Usuário.
 
 ## Pré-condição:
-- O usuário deve estar logado.
-- Deve haver um registro de saúde existente.
+- O usuário deve estar logado no aplicativo.
+- Deve acessar a tela **Dados de Saúde**.
+- Deve existir pelo menos um registro de saúde.
+- O usuário deve selecionar o registro que deseja excluir.
 
 ## Pós-condição:
-- O registro é excluído do banco de dados.
-- A lista de dados de saúde é atualizada.
+- Se a exclusão for confirmada, o registro é removido permanentemente do banco de dados.
+- A lista de dados de saúde é atualizada na tela.
+- Caso o usuário cancele a exclusão, nenhum dado é alterado.
+- Um toast ou alerta confirma a exclusão ou cancelamento.
