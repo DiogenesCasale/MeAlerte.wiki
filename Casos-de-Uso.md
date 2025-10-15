@@ -134,7 +134,7 @@ O usuário, através do botão "+" da tela Home ou Medicamentos, consegue estar 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Reposição-de-Estoque).
 
 
-## RF20. Listar Histórico de Estoque dos Medicamentos
+## RF20. Listar Histórico de Estoque
 
 O sistema apresenta ao usuário, na tela de detalhes de um medicamento, todas as alterações de estoque registradas, com data, tipo de movimentação e quantidade.
 
