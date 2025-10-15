@@ -106,7 +106,6 @@ O usuário seleciona um registro existente de dados de saúde e altera os campos
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Dados-de-Saúde).
 
-
 ## RF16. Listar Dados de Saúde
 
 O sistema apresenta ao usuário todos os registros de dados de saúde cadastrados, organizados por data de registro (mais recentes primeiro).
@@ -129,71 +128,28 @@ O sistema registra automaticamente a data e hora da tomada, associando o evento 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Registrar-Dose-Tomada).
 
 
-## RF19. Listar Doses Tomadas
-
-O sistema exibe uma listagem histórica com todas as doses registradas como tomadas, organizadas por medicamento e data.
-
-Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Doses-Tomadas).
-
-
-## RF20. Adicionar Histórico de Estoque de Medicamento
+## RF19. Adicionar Histórico de Estoque de Medicamento
 
 O sistema registra automaticamente uma entrada no histórico de estoque sempre que o usuário adiciona, atualiza ou consome uma quantidade de medicamento.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Histórico-de-Estoque-de-Medicamento).
 
 
-## RF21. Listar Histórico de Estoque de Medicamento
+## RF20. Listar Histórico de Estoque de Medicamento
 
 O sistema apresenta ao usuário, na tela de detalhes de um medicamento, todas as alterações de estoque registradas, com data, tipo de movimentação e quantidade.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Histórico-de-Estoque-de-Medicamento).
 
-
-## RF22. Configurar Perfil Padrão
-
-O usuário pode definir qual perfil será considerado padrão. Esse perfil será automaticamente selecionado ao iniciar o aplicativo.
-
-Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Configurar-Perfil-Padrão).
-
-
-## RF23. Compartilhar Mensagem do Perfil
-
-O usuário, na tela de Perfil, pode compartilhar uma mensagem personalizada com informações básicas do perfil (nome, idade, dados de saúde, etc.) através de aplicativos externos (WhatsApp, e-mail, etc.).
-
-Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Compartilhar-Mensagem-do-Perfil).
-
-
-## RF24. Alterar Tema do Aplicativo
+## RF21. Alterar Tema do Aplicativo
 
 O usuário pode alternar entre os modos claro e escuro do aplicativo nas configurações de tema, e o sistema aplica imediatamente o novo estilo visual.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Alterar-Tema-do-Aplicativo).
 
 
-## RF25. Exibir Notificações
+## RF22. Exibir Notificações
 
 O sistema exibe mensagens rápidas (toast) para informar ações realizadas com sucesso, erros ou avisos importantes durante o uso do aplicativo.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Exibir-Notificações).
-
-
-## RF26. Selecionar Imagem de Perfil
-
-O usuário pode selecionar ou alterar a imagem do perfil utilizando a galeria de fotos do dispositivo.
-
-Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Selecionar-Imagem-de-Perfil).
-
-
-## RF27. Selecionar Data Hora Agendamento
-
-O usuário, ao adicionar ou editar um agendamento, pode abrir um seletor de data e hora para escolher o horário exato da dose.
-
-Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Selecionar-Data-Hora-Agendamento).
-
-
-## RF28. Visualizar Estatísticas de Saúde
-
-O usuário pode acessar a tela de estatísticas, onde o sistema apresenta gráficos e indicadores sobre o histórico de saúde e uso de medicamentos, como peso, pressão, doses tomadas e agendamentos ativos.
-
-Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Visualizar-Estatísticas-de-Saúde).
