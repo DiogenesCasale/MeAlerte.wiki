@@ -127,15 +127,14 @@ O sistema registra automaticamente a data e hora da tomada, associando o evento 
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Registrar-Dose-Tomada).
 
+## RF19. Adicionar Reposição de Estoque
 
-## RF19. Adicionar Histórico de Estoque de Medicamento
+O usuário, através do botão "+" da tela Home ou Medicamentos, consegue estar adicionando uma nova Reposição do Medicamento no estoque.
 
-O sistema registra automaticamente uma entrada no histórico de estoque sempre que o usuário adiciona, atualiza ou consome uma quantidade de medicamento.
-
-Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Histórico-de-Estoque-de-Medicamento).
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Reposição-de-Estoque).
 
 
-## RF20. Listar Histórico de Estoque de Medicamento
+## RF20. Listar Histórico de Estoque dos Medicamentos
 
 O sistema apresenta ao usuário, na tela de detalhes de um medicamento, todas as alterações de estoque registradas, com data, tipo de movimentação e quantidade.
 
