@@ -138,7 +138,7 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 O sistema apresenta ao usuário, na tela de detalhes de um medicamento, todas as alterações de estoque registradas, com data, tipo de movimentação e quantidade.
 
-Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Histórico-de-Estoque-de-Medicamento).
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Histórico-de-Estoque).
 
 ## RF21. Alterar Tema do Aplicativo
 
