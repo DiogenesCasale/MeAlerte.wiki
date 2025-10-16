@@ -1,6 +1,6 @@
 Este caso de uso ocorre quando o usuário altera entre os modos claro e escuro do aplicativo.
 
-Para maiores informações sobre o requisito, consulte o [RF24](https://github.com/DiogenesCasale/MeAlerte/wiki/RF24).
+Para maiores informações sobre o requisito, consulte o [RF21](https://github.com/DiogenesCasale/MeAlerte/wiki/RF21).
 
 ## Autores:
 Usuário.
