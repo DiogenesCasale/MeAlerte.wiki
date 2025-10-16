@@ -1,6 +1,6 @@
 Este caso de uso ocorre quando o usuário deseja visualizar as movimentações de estoque de um medicamento.
 
-Para maiores informações sobre o requisito, consulte o [RF21](https://github.com/DiogenesCasale/MeAlerte/wiki/RF21).
+Para maiores informações sobre o requisito, consulte o [RF21](https://github.com/DiogenesCasale/MeAlerte/wiki/RF20).
 
 ## Autores:
 Usuário.
