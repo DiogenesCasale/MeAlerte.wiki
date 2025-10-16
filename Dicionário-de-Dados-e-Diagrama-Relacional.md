@@ -199,6 +199,8 @@ Table tblPerfil {
   deletado INTEGER [not null, default: 0, note: "Exclusão lógica (0: não deletado, 1: deletado)"]
   dataCriacao TEXT [not null, note: "Data de criação do perfil (ISO-8601)"]
   dataAtualizacao TEXT [not null, note: "Última atualização do perfil (ISO-8601)"]
+  perfilPadrao INTEGER [not null, default: 0, note: "Indica o principal perfil do usuário"]
+  mensagemCompartilhar TEXT [not null, default: "", note: "Mensagem de compartilhamento (se houver)"]
 
   Note: "Tabela para armazenar os dados de cada perfil de usuário"
 }
@@ -217,21 +219,125 @@ Table tblDosesTomadas {
 
   Note: "Tabela responsável por registrar as doses marcadas como tomadas, referenciando a tblMedicamentosAgendados e tblPerfil."
 }
+
+Table tblDadosSaude {
+  id INTEGER [pk, increment, not null, note: "Identificador único do registro"]
+  idPerfil INTEGER [not null, ref: > tblPerfil.id, note: "Perfil correspondente"]
+  tipo TEXT [not null, note: "Tipo de dado (ex.: pressão arterial, glicose)"]
+  valor REAL [note: "Valor da medida (opcional)"]
+  valorSistolica REAL [note: "Pressão sistólica (opcional)"]
+  valorDiastolica REAL [note: "Pressão diastólica (opcional)"]
+  unidade TEXT [note: "Unidade de medida (opcional)"]
+  observacao TEXT [note: "Observações adicionais (opcional)"]
+  dataRegistro TEXT [not null, note: "Data em que os dados foram registrados (ISO-8601)"]
+  deletado INTEGER [not null, default: 0, note: "Exclusão lógica (0: não deletado, 1: deletado)"]
+  dataCriacao TEXT [not null, note: "Data de criação do dado (ISO-8601)"]
+  dataAtualizacao TEXT [not null, note: "Última atualização do registro (ISO-8601)"]
+
+  Note: "Tabela para registrar os dados de monitoramento da saúde do usuário"
+}
+
+Table tblEstoqueMedicamento {
+  id INTEGER [pk, increment, not null, note: "Identificador único do registro"]
+  idMedicamento INTEGER [not null, ref: > tblMedicamentos.id, note: "Medicamento correspondente"]
+  idPerfil INTEGER [not null, ref: > tblPerfil.id, note: "Perfil correspondente"]
+  idDoseTomada INTEGER [note: "Relacionamento com doses tomadas (opcional)"]
+  tipo TEXT [not null, note: "Tipo de remédio em estoque"]
+  quantidade INTEGER [not null, note: "Quantidade do remédio em estoque"]
+  deletado INTEGER [not null, default: 0, note: "Exclusão lógica (0: não deletado, 1: deletado)"]
+  dataCriacao TEXT [not null, note: "Data de criação do estoque (ISO-8601)"]
+
+  Note: "Tabela para registrar o controle de estoque de medicamentos"
+}
+
+Table tblNotificacoes {
+  id INTEGER [pk, increment, not null, note: "Identificador único do registro"]
+  idPerfil INTEGER [not null, ref: > tblPerfil.id, note: "Perfil correspondente"]
+  idAgendamento INTEGER [not null, ref: > tblMedicamentosAgendados.id, note: "Agendamento correspondente"]
+  horarioAgendado TEXT [not null, note: "Horário que a notificação aparece (HH:MM)"]
+  titulo TEXT [not null, note: "Título da notificação"]
+  mensagem TEXT [not null, note: "Mensagem apresentada pela notificação"]
+  lida INTEGER [not null, default: 0, note: "Indica se a notificação foi lida (0: não, 1: sim)"]
+  deletado INTEGER [not null, default: 0, note: "Exclusão lógica (0: não deletado, 1: deletado)"]
+  dataCriacao TEXT [not null, note: "Data de criação da notificação (ISO-8601)"]
+
+  Note: "Tabela para armazenar as notificações do sistema"
+}
 ```
-Atualmente o sistema possui sete tabelas: tblMedicamentos, tblMedicamentosAgendados, tblPerfil, tblDosesTomadas, tblDadosSaude, tblEstoqueMedicamentos e tblNotificações.
+Atualmente o sistema possui sete tabelas: tblMedicamentos, tblMedicamentosAgendados, tblPerfil, tblDosesTomadas, tblEstoqueMedicamento, tblNotificacoes, tblDadosSaude.
 
 Abaixo está exemplificado o Diagrama Relacional com as tabelas existentes no sistema: 
 
-<img width="1341" height="1064" alt="diagrama" src="https://github.com/user-attachments/assets/9298a126-3d9e-42f7-a98b-5198bd22a036" />
+<img width="1300" height="1000" alt="DiagramaRelacional" src="https://github.com/user-attachments/assets/4daa0b18-84e0-4b4d-b78f-d3c41f332e81" />
 
 **OBS:** A letra N foi representada pelo asterisco(*) na imagem.
 
-## Relacionamentos
+# Relacionamentos entre Tabelas
 
-1. tblMedicamentos ↔ tblMedicamentosAgendados: O relacionamento entre tblMedicamentos e tblMedicamentosAgendados é de 1 para N. Isso significa que um medicamento pode ter vários agendamentos, mas cada agendamento está associado a apenas um medicamento. Esse vínculo é feito pela chave estrangeira medicamento_id na tabela tblMedicamentosAgendados, que referencia a chave primária id na tabela tblMedicamentos.
-2. tblPerfil ↔ tblMedicamentosAgendados: Existe um relacionamento de 1 para N entre tblPerfil e tblMedicamentosAgendados, ou seja, um perfil (usuário) pode ter vários agendamentos de medicamentos, mas cada agendamento está associado a apenas um perfil. Esse vínculo é feito pela chave estrangeira idPerfil em ambas as tabelas tblMedicamentosAgendados e tblMedicamentos, garantindo que os agendamentos sejam específicos para cada usuário.
-3. tblPerfil ↔ tblDosesTomadas: O relacionamento entre tblPerfil e tblDosesTomadas é de 1 para N. Isso significa que um perfil (usuário) pode ter várias doses registradas, mas cada dose tomada está associada a um único perfil. Esse vínculo é feito pela chave estrangeira idPerfil na tabela tblDosesTomadas.
-4. tblMedicamentosAgendados ↔ tblDosesTomadas: A relação entre tblMedicamentosAgendados e tblDosesTomadas é de 1 para N. Ou seja, um agendamento pode ter vários registros de doses tomadas, mas cada registro de dose está associado a apenas um agendamento. Esse vínculo é feito através da chave estrangeira idAgendamento na tabela tblDosesTomadas, que faz referência à chave primária id da tabela tblMedicamentosAgendados.
-5. tblPerfil ↔ tblMedicamentos: Relacionamento 1 para N, indicando que cada perfil pode possuir diversos remédios, mas cada remédio deve ser apenas de um perfil. Esse vínculo é feito através da chave estrangeira idPerfil na tabela tblMedicamentos, que faz referência à chave primária id da tabela tblPerfil.
+### **tblMedicamentos ↔ tblMedicamentosAgendados**
+- **Relacionamento 1 para N**.
+- Um medicamento pode ter vários agendamentos associados a ele, mas cada agendamento se refere a um único medicamento.
+- **Chave estrangeira**: `idMedicamento` em `tblMedicamentosAgendados` referencia a chave primária `id` de `tblMedicamentos`.
 
-Para mais detalhes sobre os campos de cada tabela, consulte o [Dicionário de Dados](https://github.com/DiogenesCasale/MeAlerte/wiki/Dicion%C3%A1rio-de-dados). O dicionário descreve todos os atributos e as restrições de cada campo, ajudando no entendimento da estrutura e das regras do banco de dados.
+---
+
+### **tblPerfil ↔ tblMedicamentosAgendados**
+- **Relacionamento 1 para N**.
+- Um perfil pode ter vários agendamentos de medicamentos, mas cada agendamento pertence a apenas um perfil (usuário).
+- **Chave estrangeira**: `idPerfil` em `tblMedicamentosAgendados` e em `tblMedicamentos` faz referência à chave primária `id` de `tblPerfil`.
+
+---
+
+### **tblPerfil ↔ tblDosesTomadas**
+- **Relacionamento 1 para N**.
+- Um perfil (usuário) pode ter várias doses tomadas registradas, mas cada dose tomada está associada a um único perfil.
+- **Chave estrangeira**: `idPerfil` em `tblDosesTomadas` faz referência à chave primária `id` de `tblPerfil`.
+
+---
+
+### **tblMedicamentosAgendados ↔ tblDosesTomadas**
+- **Relacionamento 1 para N**.
+- Um agendamento de medicamento pode ter vários registros de doses tomadas, mas cada registro de dose está associado a apenas um agendamento.
+- **Chave estrangeira**: `idAgendamento` em `tblDosesTomadas` faz referência à chave primária `id` de `tblMedicamentosAgendados`.
+
+---
+
+### **tblPerfil ↔ tblMedicamentos**
+- **Relacionamento 1 para N**.
+- Cada perfil (usuário) pode ter vários medicamentos associados, mas cada medicamento pertence a apenas um perfil.
+- **Chave estrangeira**: `idPerfil` em `tblMedicamentos` faz referência à chave primária `id` de `tblPerfil`.
+
+---
+
+### **tblMedicamentos ↔ tblEstoqueMedicamento**
+- **Relacionamento 1 para N**.
+- Um medicamento pode ter várias entradas no estoque, mas cada entrada no estoque refere-se a um único medicamento.
+- **Chave estrangeira**: `idMedicamento` em `tblEstoqueMedicamento` faz referência à chave primária `id` de `tblMedicamentos`.
+
+---
+
+### **tblPerfil ↔ tblEstoqueMedicamento**
+- **Relacionamento 1 para N**.
+- Cada perfil (usuário) pode ter várias entradas no estoque de medicamentos, mas cada entrada no estoque pertence a um único perfil.
+- **Chave estrangeira**: `idPerfil` em `tblEstoqueMedicamento` faz referência à chave primária `id` de `tblPerfil`.
+
+---
+
+### **tblMedicamentosAgendados ↔ tblNotificacoes**
+- **Relacionamento 1 para N**.
+- Cada agendamento de medicamento pode gerar várias notificações associadas, mas cada notificação está vinculada a um único agendamento.
+- **Chave estrangeira**: `idAgendamento` em `tblNotificacoes` faz referência à chave primária `id` de `tblMedicamentosAgendados`.
+
+---
+
+### **tblPerfil ↔ tblNotificacoes**
+- **Relacionamento 1 para N**.
+- Um perfil (usuário) pode ter várias notificações relacionadas a diferentes agendamentos e eventos, mas cada notificação se refere a um único perfil.
+- **Chave estrangeira**: `idPerfil` em `tblNotificacoes` faz referência à chave primária `id` de `tblPerfil`.
+
+---
+
+### **tblPerfil ↔ tblDadosSaude**
+- **Relacionamento 1 para N**.
+- Um perfil pode ter vários registros de dados de saúde, mas cada dado de saúde está associado a um único perfil.
+- **Chave estrangeira**: `idPerfil` em `tblDadosSaude` faz referência à chave primária `id` de `tblPerfil`.
