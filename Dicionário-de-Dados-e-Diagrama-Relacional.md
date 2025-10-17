@@ -23,7 +23,7 @@ Tabela responsável por armazenar os medicamentos cadastrados pelo usuário.
 | id              | INTEGER | Não      | PK, AUTOINCREMENT  | Único                              | Identificador único do medicamento             |
 | nome            | TEXT    | Não      | -                  | Obrigatório, mínimo 1 caractere    | Nome do medicamento                            |
 | estoque         | INTEGER | Não      | -                  | Deve ser ≥ 0                       | Quantidade disponível                          |
-| tipo            | TEXT    | Não      | -                  | Valor padrão `'comprimido'`        | Tipo do medicamento (comprimido, cápsula etc.) |
+| tipo            | TEXT    | Não      | -                  | Valor padrão                       | Tipo do medicamento (comprimido, cápsula etc.) |
 | observacao      | TEXT    | Sim      | -                  | Opcional                           | Observações adicionais                         |
 | caminhoImagem   | TEXT    | Sim      | -                  | Opcional                           | Caminho da imagem associada                    |
 | idPerfil        | INTEGER | Não      | FK                 | Referência a `tblPerfil (id)`      | Identifica a quem pertence o medicamento       |
@@ -37,22 +37,23 @@ Tabela responsável por armazenar os medicamentos cadastrados pelo usuário.
 
 Tabela responsável pelos horários/doses agendadas para cada medicamento.
 
-| Nome            | Tipo    | Anulável | Atributos Especiais| Restrições                        | Descrição                                            |
-|-----------------|---------|----------|--------------------|------------------------------------|------------------------------------------------------|
-| id              | INTEGER | Não      | PK, AUTOINCREMENT  | Único                              | Identificador único do agendamento                   |
-| hora            | TEXT    | Não      | -                  | Formato `HH:MM`                    | Horário previsto para uso                            |
-| dose            | REAL    | Não      | -                  | Deve ser > 0                       | Dosagem da medicação                                 |
-| intervalo       | INTEGER | Não      | -                  | Valor em horas                     | Intervalo de repetição                               |
-| dias            | INTEGER | Não      | -                  | Deve ser ≥ 0                       | Quantidade de dias de uso                            |
-| observacao      | TEXT    | Sim      | -                  | Opcional                           | Observações adicionais                               |
-| idMedicamento   | INTEGER | Não      | FK                 | Referência a `tblMedicamentos (id)`| Medicamento ao qual o agendamento pertence           |
-| idPerfil        | INTEGER | Não      | FK                 | Referência a `tblPerfil (id)`      | Perfil ao qual o agendamento pertence                |
-| dataInicio      | TEXT    | Sim      | -                  | ISO-8601                           | Data de início do ciclo de doses                     |
-| dataFim         | TEXT    | Sim      | -                  | ISO-8601                           | Data de término do ciclo de doses                    |
-| paraSempre      | INTEGER | Não      | -                  | Valor padrão 0 (booleano 0/1)      | Indica se o agendamento é recorrente indefinidamente |
-| deletado        | INTEGER | Não      | -                  | Valor padrão 0                     | Exclusão lógica                                      |
-| dataCriacao     | TEXT    | Não      | -                  | ISO-8601                           | Data de criação do registro                          |
-| dataAtualizacao | TEXT    | Sim      | -                  | ISO-8601                           | Última atualização do registro                       |
+| Nome            | Tipo    | Anulável | Atributos Especiais  | Restrições                         | Descrição                                          |
+|-----------------|---------|----------|---------------------|------------------------------------|-----------------------------------------------------|
+| id              | INTEGER | Não      | PK, AUTOINCREMENT   | Único                              | Identificador único do agendamento                  |
+| hora            | TEXT    | Não      | -                   | Formato `HH:MM`                    | Horário previsto para uso                           |
+| dose            | REAL    | Não      | -                   | Deve ser > 0                       | Dosagem da medicação                                |
+| intervalo       | INTEGER | Não      | -                   | Valor em horas                     | Intervalo de repetição                              |
+| dias            | INTEGER | Não      | -                   | Deve ser ≥ 0                       | Quantidade de dias de uso                           |
+| observacao      | TEXT    | Sim      | -                   | Opcional                           | Observações adicionais                              |
+| idMedicamento   | INTEGER | Não      | FK                  | Referência a `tblMedicamentos (id)`| Medicamento ao qual o agendamento pertence          |
+| idPerfil        | INTEGER | Não      | FK                  | Referência a `tblPerfil (id)`      | Perfil ao qual o agendamento pertence               |
+| idAgendamentoPai| INTEGER | Sim      | FK                  | Referência a `tblMedicamentosAgendados (id)`| Se presente, indica que esse horário foi desmembrado de outro| 
+| dataInicio      | TEXT    | Sim      | -                   | ISO-8601                           | Data de início do ciclo de doses                    |
+| dataFim         | TEXT    | Sim      | -                   | ISO-8601                           | Data de término do ciclo de doses                   |
+| paraSempre      | INTEGER | Não      | -                   | Valor padrão 0 (booleano 0/1)      | Indica se o agendamento é recorrente indefinidamente|
+| deletado        | INTEGER | Não      | -                   | Valor padrão 0                     | Exclusão lógica                                     |
+| dataCriacao     | TEXT    | Não      | -                   | ISO-8601                           | Data de criação do registro                         |
+| dataAtualizacao | TEXT    | Sim      | -                   | ISO-8601                           | Última atualização do registro                      |
 
 ---
 
@@ -96,22 +97,22 @@ Tabela responsável por registrar as doses marcadas como tomadas, referenciando 
 
 ## tblDadosSaude
 
-Tabela responsável por guardar os dados de monitoramento da saúde do usuário.
+Tabela responsável por guardar os dados de monitoramento de saúde do usuário.
 
-| Nome            | Tipo    | Anulável | Atributos Especiais | Restrições                                   | Descrição                               |
-|-----------------|---------|----------|---------------------|----------------------------------------------|-----------------------------------------|
-| id              | INTEGER | Não      | PK, AUTOINCREMENT   | Único                                        | Identificador único do registro         |
-| idPerfil        | INTEGER | Não      | FK                  | Referência a `tblPerfil (id)`                | Perfil correspondente                   |
-| tipo            | TEXT    | Não      | -                   | Obrigatório                                  |                                         |
-| valor           | REAL    | Sim      | -                   | Opcional                                     |                                         |
-| valorSistolica  | REAL    | Sim      | -                   | Opcional                                     | Medida da pressão do usuário            |
-| valorDiastolica | REAL    | Sim      | -                   | Opcional                                     | Medida da pressão do usuário            |
-| unidade         | TEXT    | Sim      | -                   | Opcional                                     |                                         |
-| observacao      | TEXT    | Sim      | -                   | Opcional                                     | Observações sobre o registro feito      |
-| dataRegistro    | TEXT    | Não      | -                   | ISO-8601                                     | Data em que os dados foram registrados  |
-| deletado        | INTEGER | Não      | -                   | Valor padrão 0                               | Exclusão lógica                         |
-| dataCriacao     | TEXT    | Não      | -                   | ISO-8601                                     | Data de criação do dado                 |
-| dataAtualizacao | TEXT    | Não      | -                   | ISO-8601                                     | Última atualização do registro          |
+Nome | Tipo | Anulável | Atributos Especiais | Restrições | Descrição
+-- | -- | -- | -- | -- | --
+id | INTEGER | Não | PK, AUTOINCREMENT | Único | Identificador único do registro
+idPerfil | INTEGER | Não | FK | Referência a `tblPerfil (id)` | Perfil correspondente ao registro
+tipo | TEXT | Não | - | Obrigatório | Tipo do dado de saúde (ex: pressão, glicemia, etc.)
+valor | REAL | Sim | - | Opcional | Valor genérico associado ao tipo, se aplicável
+valorSistolica | REAL | Sim | - | Opcional | Valor da pressão sistólica
+valorDiastolica | REAL | Sim | - | Opcional | Valor da pressão diastólica
+unidade | TEXT | Sim | - | Opcional | Unidade de medida usada no valor (ex: mmHg, mg/dL)
+observacao | TEXT | Sim | - | Opcional | Observações sobre o registro
+dataRegistro | TEXT | Não | - | ISO-8601 | Data em que os dados foram registrados
+deletado | INTEGER | Não | - | Valor padrão 0 | Marca de exclusão lógica
+dataCriacao | TEXT | Não | - | ISO-8601 | Data de criação do registro
+dataAtualizacao | TEXT | Não | - | ISO-8601 | Última atualização do registro
 
 ---
 
@@ -119,16 +120,17 @@ Tabela responsável por guardar os dados de monitoramento da saúde do usuário.
 
 Tabela que contém os dados relacionados ao controle da quantidade de remédios presente no estoque.
 
-| Nome            | Tipo    | Anulável | Atributos Especiais | Restrições                                   | Descrição                               |
-|-----------------|---------|----------|---------------------|----------------------------------------------|-----------------------------------------|
-| id              | INTEGER | Não      | PK, AUTOINCREMENT   | Único                                        | Identificador único do registro         |
-| idMedicamento   | INTEGER | Não      | FK                  | Referência a `tblMedicamentos (id)`          | Medicamento correspondente              |
-| idPerfil        | INTEGER | Não      | FK                  | Referência a `tblPerfil (id)`                | Perfil correspondente                   |
-| idDoseTomada    | INTEGER | Sim      | -                   |                                              |                                         |
-| tipo            | TEXT    | Não      | -                   | Obrigatório                                  | Tipo de remédio em estoque              |
-| quantidade      | INTEGER | Não      | -                   | Obrigatório                                  | quantidade do remédio em estoque        |
-| deletado        | INTEGER | Não      | -                   | Valor padrão 0                               | Exclusão lógica                         |
-| dataCriacao     | TEXT    | Não      | -                   | ISO-8601                                     | Data de criação do estoque              |
+Nome | Tipo | Anulável | Atributos Especiais | Restrições | Descrição
+-- | -- | -- | -- | -- | --
+id | INTEGER | Não | PK, AUTOINCREMENT | Único | Identificador único do registro
+idMedicamento | INTEGER | Não | FK | Referência a `tblMedicamentos (id)` | Medicamento ao qual o controle de estoque pertence
+idPerfil | INTEGER | Não | FK | Referência a `tblPerfil (id)` | Perfil responsável pelo estoque
+idDoseTomada | INTEGER | Sim | - | Referência a `tblDosesTomadas (id)`| Identifica se a movimentação foi causada por uma dose
+tipo | TEXT | Não | - | Obrigatório | Tipo de medicamento (ex: comprimido, cápsula, etc.)
+quantidade | INTEGER | Não | - | Obrigatório, deve ser ≥ 0 | Quantidade do medicamento na movimentação
+observacao | TEXT | Sim | - | Opcional | Observações sobre a movimentação
+deletado | INTEGER | Não | - | Valor padrão 0 | Marca de exclusão lógica
+dataCriacao | TEXT | Não | - | ISO-8601 | Data de criação do registro
 
 ---
 
@@ -148,6 +150,22 @@ Tabela onde são armazenadas as informações relacionadas à notificações da 
 | deletado        | INTEGER | Não      | -                   | Valor padrão 0                               | Exclusão lógica                         |
 | dataCriacao     | TEXT    | Não      | -                   | ISO-8601                                     | Data de criação da notificação          |
 
+---
+
+## tblAnotacoes
+
+Tabela onde são armazenadas as informações relacionadas à anotações da aplicação.
+
+| Nome            | Tipo    | Anulável | Atributos Especiais | Restrições                                   | Descrição
+|-----------------|---------|----------|---------------------|----------------------------------------------|-----------------------------------------|
+|id               | INTEGER | Não      | PK, AUTOINCREMENT   | Único                                        | Identificador único da anotação         |
+|idPerfil         | INTEGER | Não      | FK                  | Referência a `tblPerfil (id)`                | Perfil associado à anotação             |
+|anotacao         | TEXT    | Não      | -                   | Obrigatório                                  | Texto da anotação                       |
+|deletado         | INTEGER | Não      | -                   | Valor padrão 0                               | Exclusão lógica                         |
+|dataCriacao      | TEXT    | Não      | -                   | ISO-8601                                     | Data de criação da anotação             | 
+|dataAtualizacao  | TEXT    | Não      | -                   | ISO-8601                                     | Data da última atualização da anotação  |
+
+---
 
 # Diagrama Relacional
 
