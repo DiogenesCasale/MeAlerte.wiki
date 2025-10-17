@@ -174,6 +174,21 @@ Tabela onde são armazenadas as informações relacionadas à anotações da apl
 Abaixo está o exemplo do código utilizado no dbdiagram.io:
 
 ```sql
+Table tblPerfil {
+  id INTEGER [pk, increment, not null, note: "Identificador único do perfil"]
+  nome TEXT [not null, note: "Nome do perfil"]
+  dataNascimento TEXT [note: "Data de nascimento do perfil (opcional)"]
+  genero TEXT [note: "Gênero (Masculino, Feminino, Outro)"]
+  caminhoImagem TEXT [note: "Foto associada ao perfil (opcional)"]
+  deletado INTEGER [not null, default: 0, note: "Exclusão lógica (0: não deletado, 1: deletado)"]
+  dataCriacao TEXT [not null, note: "Data de criação do perfil (ISO-8601)"]
+  dataAtualizacao TEXT [not null, note: "Última atualização do perfil (ISO-8601)"]
+  perfilPadrao INTEGER [not null, default: 0, note: "Indica o principal perfil do usuário"]
+  mensagemCompartilhar TEXT [not null, default: "", note: "Mensagem padrão de compartilhamento"]
+
+  Note: "Tabela para armazenar os dados de cada perfil de usuário"
+}
+
 Table tblMedicamentos {
   id INTEGER [pk, increment, not null, note: "Identificador único do medicamento"]
   nome TEXT [not null, note: "Nome do medicamento (mínimo 1 caractere)"]
@@ -198,6 +213,7 @@ Table tblMedicamentosAgendados {
   observacao TEXT [note: "Observações adicionais (opcional)"]
   idMedicamento INTEGER [not null, ref: > tblMedicamentos.id, note: "Referência ao medicamento correspondente"]
   idPerfil INTEGER [not null, ref: > tblPerfil.id, note: "Referência ao perfil do usuário"]
+  idAgendamentoPai INTEGER [ref: > tblMedicamentosAgendados.id, note: "Se presente, indica que esse horário foi desmembrado de outro agendamento"]
   dataInicio TEXT [note: "Data de início do ciclo de doses (ISO-8601)"]
   dataFim TEXT [note: "Data de término do ciclo de doses (ISO-8601)"]
   paraSempre INTEGER [not null, default: 0, note: "Indica se o agendamento é recorrente indefinidamente (0: não, 1: sim)"]
@@ -206,21 +222,6 @@ Table tblMedicamentosAgendados {
   dataAtualizacao TEXT [note: "Última atualização do registro (ISO-8601)"]
 
   Note: "Tabela para registrar os horários/doses agendadas para cada medicamento"
-}
-
-Table tblPerfil {
-  id INTEGER [pk, increment, not null, note: "Identificador único do perfil"]
-  nome TEXT [not null, note: "Nome do perfil"]
-  dataNascimento TEXT [note: "Data de nascimento do perfil (opcional)"]
-  genero TEXT [note: "Gênero (Masculino, Feminino, Outro)"]
-  caminhoImagem TEXT [note: "Foto associada ao perfil (opcional)"]
-  deletado INTEGER [not null, default: 0, note: "Exclusão lógica (0: não deletado, 1: deletado)"]
-  dataCriacao TEXT [not null, note: "Data de criação do perfil (ISO-8601)"]
-  dataAtualizacao TEXT [not null, note: "Última atualização do perfil (ISO-8601)"]
-  perfilPadrao INTEGER [not null, default: 0, note: "Indica o principal perfil do usuário"]
-  mensagemCompartilhar TEXT [not null, default: "", note: "Mensagem de compartilhamento (se houver)"]
-
-  Note: "Tabela para armazenar os dados de cada perfil de usuário"
 }
 
 Table tblDosesTomadas {
@@ -235,7 +236,7 @@ Table tblDosesTomadas {
   dataCriacao TEXT [not null, note: "Data de criação do registro (ISO-8601)"]
   dataAtualizacao TEXT [not null, note: "Última atualização do registro (ISO-8601)"]
 
-  Note: "Tabela responsável por registrar as doses marcadas como tomadas, referenciando a tblMedicamentosAgendados e tblPerfil."
+  Note: "Tabela responsável por registrar as doses marcadas como tomadas"
 }
 
 Table tblDadosSaude {
@@ -245,7 +246,7 @@ Table tblDadosSaude {
   valor REAL [note: "Valor da medida (opcional)"]
   valorSistolica REAL [note: "Pressão sistólica (opcional)"]
   valorDiastolica REAL [note: "Pressão diastólica (opcional)"]
-  unidade TEXT [note: "Unidade de medida (opcional)"]
+  unidade TEXT [note: "Unidade de medida (ex: mmHg, mg/dL)"]
   observacao TEXT [note: "Observações adicionais (opcional)"]
   dataRegistro TEXT [not null, note: "Data em que os dados foram registrados (ISO-8601)"]
   deletado INTEGER [not null, default: 0, note: "Exclusão lógica (0: não deletado, 1: deletado)"]
@@ -259,9 +260,10 @@ Table tblEstoqueMedicamento {
   id INTEGER [pk, increment, not null, note: "Identificador único do registro"]
   idMedicamento INTEGER [not null, ref: > tblMedicamentos.id, note: "Medicamento correspondente"]
   idPerfil INTEGER [not null, ref: > tblPerfil.id, note: "Perfil correspondente"]
-  idDoseTomada INTEGER [note: "Relacionamento com doses tomadas (opcional)"]
+  idDoseTomada INTEGER [ref: > tblDosesTomadas.id, note: "Relacionamento com dose tomada (opcional)"]
   tipo TEXT [not null, note: "Tipo de remédio em estoque"]
-  quantidade INTEGER [not null, note: "Quantidade do remédio em estoque"]
+  quantidade INTEGER [not null, note: "Quantidade do remédio em estoque (deve ser ≥ 0)"]
+  observacao TEXT [note: "Observações sobre a movimentação (opcional)"]
   deletado INTEGER [not null, default: 0, note: "Exclusão lógica (0: não deletado, 1: deletado)"]
   dataCriacao TEXT [not null, note: "Data de criação do estoque (ISO-8601)"]
 
@@ -269,7 +271,7 @@ Table tblEstoqueMedicamento {
 }
 
 Table tblNotificacoes {
-  id INTEGER [pk, increment, not null, note: "Identificador único do registro"]
+  id INTEGER [pk, increment, not null, note: "Identificador único da notificação"]
   idPerfil INTEGER [not null, ref: > tblPerfil.id, note: "Perfil correspondente"]
   idAgendamento INTEGER [not null, ref: > tblMedicamentosAgendados.id, note: "Agendamento correspondente"]
   horarioAgendado TEXT [not null, note: "Horário que a notificação aparece (HH:MM)"]
@@ -279,8 +281,20 @@ Table tblNotificacoes {
   deletado INTEGER [not null, default: 0, note: "Exclusão lógica (0: não deletado, 1: deletado)"]
   dataCriacao TEXT [not null, note: "Data de criação da notificação (ISO-8601)"]
 
-  Note: "Tabela para armazenar as notificações do sistema"
+  Note: "Tabela onde são armazenadas as notificações da aplicação"
 }
+
+Table tblAnotacoes {
+  id INTEGER [pk, increment, not null, note: "Identificador único da anotação"]
+  idPerfil INTEGER [not null, ref: > tblPerfil.id, note: "Perfil associado à anotação"]
+  anotacao TEXT [not null, note: "Texto da anotação"]
+  deletado INTEGER [not null, default: 0, note: "Exclusão lógica (0: não deletado, 1: deletado)"]
+  dataCriacao TEXT [not null, note: "Data de criação da anotação (ISO-8601)"]
+  dataAtualizacao TEXT [not null, note: "Última atualização da anotação (ISO-8601)"]
+
+  Note: "Tabela onde são armazenadas as anotações da aplicação"
+}
+
 ```
 Atualmente o sistema possui sete tabelas: tblMedicamentos, tblMedicamentosAgendados, tblPerfil, tblDosesTomadas, tblEstoqueMedicamento, tblNotificacoes, tblDadosSaude.
 
