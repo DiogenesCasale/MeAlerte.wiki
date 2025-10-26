@@ -2,7 +2,7 @@ Os casos de uso descrevem o comportamento básico do sistema. A figura abaixo ex
 
 <img width="1245" height="719" alt="image" src="https://github.com/user-attachments/assets/a600cbd2-0294-4eb5-a97a-de646187e5ba" />
 
-O único ator neste sistema é o próprio usuário, que utiliza o sistema de forma irrestrita.
+Os únicos atores neste sistema é o usuário, que utiliza o sistema de forma irrestrita. E o sistema, que apresentará notificações dos agendamentos cadastrados pelo usuário.
 
 # Casos de Uso
 
@@ -105,7 +105,9 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF14. Adicionar Dados de Saúde
 
-O usuário acessando com um perfil, na tela de "Perfil", acessa a opção "Dados de Saúde", clica no botão “Adicionar Primeiro Registro” (que irá aparecer no centro da tela, somente caso não tiver nenhum registro), ou clica no botão "+" (localizado no canto inferior direito da tela). Após isso, informa o Tipo de Dado (Peso, Altura, Colesterol, etc...)  e coloca as informações de Valor, Data e Hora, e Observações (opcional). **OBS:** Somente o tipo de dado "Pressão Arterial" não terá o campo Valor, invés disso aparecerá dois campos "Sistólica" e "Diastólica", para informar o valor.
+O usuário acessando com um perfil, na tela de "Perfil", acessa a opção "Dados de Saúde", clica no botão “Adicionar Primeiro Registro” (que irá aparecer no centro da tela, somente caso não tiver nenhum registro), ou clica no botão "+" (localizado no canto inferior direito da tela). Após isso, informa o Tipo de Dado (Peso, Altura, Colesterol, etc...)  e coloca as informações de Valor, Data e Hora, e Observações (opcional). 
+
+**OBS:** Somente o tipo de dado "Pressão Arterial" não terá o campo Valor, invés disso aparecerá dois campos "Sistólica" e "Diastólica", para informar o valor.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Dados-de-Saúde).
 
