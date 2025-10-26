@@ -1,6 +1,6 @@
 Este caso de uso ocorre quando o sistema precisa informar o usuário sobre alguma ação ou evento.
 
-Para maiores informações sobre o requisito, consulte o [RF25](https://github.com/DiogenesCasale/MeAlerte/wiki/RF25).
+Para maiores informações sobre o requisito, consulte o [RF22](https://github.com/DiogenesCasale/MeAlerte/wiki/RF25).
 
 ## Autores:
 Sistema.
