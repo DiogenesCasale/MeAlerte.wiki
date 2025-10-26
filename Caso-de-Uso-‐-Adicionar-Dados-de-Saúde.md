@@ -7,7 +7,7 @@ Usuário.
 
 ## Pré-condição:
 - O usuário deve estar logado no aplicativo.
-- Deve acessar a tela "Perfil" (localizada na barra de navegação inferior) e selecionar a opção **Dados de Saúde**
+- Deve acessar a tela "Perfil" (localizada na barra de navegação inferior) e selecionar a opção **Dados de Saúde**.
 - Deve haver pelo menos um perfil ativo.
 - Os campos obrigatórios devem estar visíveis para preenchimento.
 
