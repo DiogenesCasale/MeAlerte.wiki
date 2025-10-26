@@ -1,694 +1,594 @@
 <img width="913" height="800" alt="image" src="https://github.com/user-attachments/assets/51a96b89-40d6-4664-8101-61c6cd969a3a" />
 
 [Para uma melhor visualização, clique aqui.](https://www.figma.com/board/UIuydy7kxZVZXuYVY1NYi9/DIAGRAMA-DE-CLASSES?node-id=0-1&t=34ImIT8TJ0FU88SR-1)
-# Pacotes
-
-## app_remedio
-
-Agrupa todas as classes e funcionalidades do projeto.
-
-### Classes
+## 🏠 Estrutura Principal
 
 ### MeAlerteApp
-
 Classe que representa o widget raiz da aplicação.
 
-**Descrição**
-É um `StatelessWidget` que configura o `GetMaterialApp`, que por sua vez serve como a base para toda a navegação, gerenciamento de estado e temas com o pacote GetX.
+**Descrição:**  
+É um `StatelessWidget` que configura o `GetMaterialApp`, base para toda a navegação, gerenciamento de estado e temas usando o pacote **GetX**.
 
-**Métodos**
-
-**`Widget build(BuildContext context)`**
-Constrói o widget `GetMaterialApp` e define as configurações globais do aplicativo.
-
-  * Define o título do aplicativo como 'MeAlerte'.
-  * Configura os temas claro (`theme`) e escuro (`darkTheme`), especificando as cores primárias e a família de fontes 'Inter' para ambos.
-  * Define a tela inicial a ser exibida como `SplashScreen`.
-
------
-
-### SplashScreen
-
-Classe que implementa a tela de boas-vindas (splash screen) da aplicação.
-
-**Descrição**
-É um `StatefulWidget` exibido na inicialização do app. Ele mostra o logo e o nome da aplicação com animações de fade e escala por um breve período antes de redirecionar o usuário para a tela principal.
-
-**Atributos (Estado)**
-
-  * `_animationController` (AnimationController): Controlador responsável por gerenciar a duração e o estado das animações.
-  * `_fadeAnimation` (Animation\<double\>): Animação que controla o efeito de surgimento (fade-in) dos elementos da tela.
-  * `_scaleAnimation` (Animation\<double\>): Animação que controla o efeito de crescimento (escala) dos elementos da tela.
-
-**Métodos (Estado Interno)**
-
-**`void initState()`**
-Método do ciclo de vida chamado quando o widget é criado. Ele inicializa o `AnimationController` e as animações de fade e escala. Ao final, chama `_startSplashScreen` para dar início ao processo.
-
-**`void _startSplashScreen()`**
-Inicia a execução das animações e agenda um `Timer` de 3 segundos. Após o tempo determinado, navega para a tela `MainLayout`, substituindo a `SplashScreen` na pilha de navegação para que o usuário não possa retornar a ela.
-
-**`Widget build(BuildContext context)`**
-Constrói a interface da tela de splash, que consiste no logo, nome, slogan do app e um indicador de progresso circular. Utiliza `AnimatedBuilder` com `FadeTransition` e `ScaleTransition` para aplicar os efeitos de animação aos elementos visuais.
-
-**`void dispose()`**
-Método do ciclo de vida que libera os recursos do `AnimationController` quando o widget é removido da árvore de widgets, evitando vazamentos de memória.
+**Métodos:**
+- `Widget build(BuildContext context)`: Constrói o widget principal e define o tema claro/escuro, título e tela inicial (`SplashScreen`).
 
 ---
-## Controllers
 
-Agrupa as classes responsáveis por gerenciar o estado e a lógica de negócio da aplicação.
+### SplashScreen / _SplashScreenState
+Tela inicial exibida ao abrir o aplicativo.
 
-### Classes
+**Descrição:**  
+`SplashScreen` é um `StatefulWidget` que mostra o logo e o nome do app com animações de fade e escala, redirecionando o usuário após alguns segundos para o layout principal (`MainLayout`).
+
+**Principais Métodos:**
+- `initState()`: Inicializa as animações.
+- `_startSplashScreen()`: Aguarda o tempo definido e redireciona o usuário.
+- `build(BuildContext context)`: Constrói a interface com animações.
+- `dispose()`: Libera o controlador de animação.
+
+---
+
+## 🖥️ Telas (Views / Screens)
+
+Incluem todas as telas principais do app, responsáveis pela interação do usuário.
+
+### AddScheduleScreen / _AddScheduleScreenState
+Tela para adicionar novos agendamentos de medicamentos.
+
+**Funções Principais:**
+- Permite inserir medicamento, horário e frequência.
+- Valida campos e salva no banco via `SchedulesController`.
+
+---
+
+### EditScheduleScreen / _EditScheduleScreenState
+Tela para editar agendamentos existentes.
+
+**Funções Principais:**
+- Carrega dados atuais do agendamento.
+- Permite editar e atualizar via `SchedulesController`.
+
+---
+
+### ScheduleListScreen
+Lista todos os agendamentos ativos e concluídos.
+
+**Funções:**
+- Exibe lista com filtros e opções de edição/exclusão.
+- Usa `ListView.builder` e `SchedulesController` para atualização em tempo real.
+
+---
+
+### AddMedicationScreen / _AddMedicationScreenState
+Tela para cadastrar novos medicamentos.
+
+**Funções:**
+- Campos: nome, dosagem, tipo e quantidade.
+- Salva via `MedicationController`.
+- Exibe feedback visual com SnackBars.
+
+---
+
+### EditMedicationScreen / _EditMedicationScreenState
+Tela para editar medicamentos cadastrados.
+
+**Funções:**
+- Carrega dados existentes e salva alterações.
+- Usa `MedicationController` para persistência.
+
+---
+
+### MedicationListScreen
+Exibe a lista de medicamentos cadastrados.
+
+**Funções:**
+- Mostra informações resumidas (nome, estoque, tipo).
+- Acesso rápido para editar ou excluir.
+
+---
+
+### AddProfileScreen / _AddProfileScreenState
+Tela para criar novos perfis de usuários (pacientes).
+
+**Funções:**
+- Campos: nome, idade, gênero, foto.
+- Salva via `ProfileController`.
+
+---
+
+### EditProfileScreen / _EditProfileScreenState
+Tela para editar perfis existentes.
+
+**Funções:**
+- Exibe dados atuais e permite alterações.
+- Atualiza via `ProfileController`.
+
+---
+
+### ProfileListScreen
+Lista todos os perfis cadastrados.
+
+**Funções:**
+- Exibe cartões de perfis.
+- Opções para editar ou deletar.
+
+---
+
+### HealthDataDetailScreen
+Tela para visualizar detalhes de dados de saúde registrados.
+
+**Funções:**
+- Mostra gráficos e métricas.
+- Acesso via `HealthDataController`.
+
+---
+
+### AddHealthDataScreen / _AddHealthDataScreenState
+Tela para adicionar novos dados de saúde (ex: pressão, glicose).
+
+---
+
+### EditHealthDataScreen / _EditHealthDataScreenState
+Permite editar dados de saúde existentes.
+
+---
+
+### HealthDataDashboardScreen
+Painel com resumo visual dos principais dados de saúde.
+
+---
+
+### AddEditAnnotationScreen / _AddEditAnnotationScreenState
+Tela para adicionar ou editar anotações relacionadas a medicamentos ou eventos.
+
+---
+
+### AnnotationsListScreen
+Lista de anotações salvas pelo usuário.
+
+---
+
+### NotificationListScreen
+Tela que exibe o histórico de notificações de lembretes e doses tomadas.
+
+---
+
+### SettingsScreen / _SettingsScreenState
+Tela de configurações gerais do aplicativo.
+
+**Funções:**
+- Permite alterar sons, temas e notificações.
+- Controlada por `SettingsController` e `ThemeController`.
+
+---
+
+### SoundSelectionScreen / _SoundSelectionScreenState
+Tela para escolher o som de notificação.
+
+---
+
+### MainLayout / _MainLayoutState
+Layout principal da aplicação, contendo a navegação entre as telas via `BottomNavigationBar`.
+
+---
+
+## ⚙️ Controllers
+
+Gerenciam o estado e as operações de negócio, utilizando o padrão **GetX**.
 
 ### DatabaseController
+Responsável por conectar e gerenciar o banco de dados local SQLite.
 
-Classe responsável por gerenciar a conexão com o banco de dados SQLite e encapsular todas as operações de CRUD (Criar, Ler, Atualizar, Deletar) para as tabelas de medicamentos e agendamentos. Utiliza o padrão Singleton para garantir uma única instância de conexão.
+**Métodos:**
+- `get database`: Inicializa e retorna a instância do banco.
+- `createTables()`: Cria as tabelas principais.
+- CRUD para medicamentos, agendamentos e perfis.
 
-**Atributos**
+---
 
-  - `instance` (DatabaseController): Instância estática única da classe.
-  - `_database` (Database?): Objeto da conexão com o banco de dados.
+### SchedulesController
+Gerencia todos os agendamentos de medicamentos.
 
-**Métodos de Inicialização**
+**Métodos:**
+- `addSchedule()`, `updateSchedule()`, `deleteSchedule()`
+- `getTodayDoses()`: Retorna doses do dia atual.
 
-**`Future<Database> get database`**
-Getter que retorna a instância do banco de dados. Se o banco ainda não foi inicializado, ele chama o método `_initDB` para criar e abrir a conexão.
-
-  - **Entrada**: Nenhuma
-  - **Retorno**: `Future<Database>` - A instância do banco de dados pronta para uso.
-
-**`Future _createDB(Database db, int version)`**
-Método chamado durante a criação do banco de dados. É responsável por executar os comandos SQL que criam as tabelas `tblMedicamentos` e `tblMedicamentosAgendados`.
-
-  - **Entrada**:
-      - `db` (Database): A instância do banco de dados.
-      - `version` (int): O número da versão do banco.
-  - **Retorno**: Nenhuma (operação assíncrona)
-
-**Métodos para Medicamentos**
-
-**`Future<Medication> createMedication(Medication medication)`**
-Insere um novo medicamento na tabela `tblMedicamentos`.
-
-  - **Entrada**:
-      - `medication` (Medication): O objeto do medicamento a ser salvo.
-  - **Retorno**: `Future<Medication>` - O objeto do medicamento com o `id` gerado pelo banco.
-
-**`Future<List<Medication>> getAllMedications()`**
-Retorna uma lista com todos os medicamentos cadastrados, ordenados pelo nome.
-
-  - **Entrada**: Nenhuma
-  - **Retorno**: `Future<List<Medication>>` - A lista de todos os medicamentos.
-
-**Métodos para Medicamentos Agendados**
-
-**`Future<ScheduledMedication> createScheduledMedication(ScheduledMedication scheduledMedication)`**
-Insere um novo agendamento na tabela `tblMedicamentosAgendados`.
-
-  - **Entrada**:
-      - `scheduledMedication` (ScheduledMedication): O objeto do agendamento a ser salvo.
-  - **Retorno**: `Future<ScheduledMedication>` - O objeto do agendamento com o `id` gerado.
-
-**`Future<void> updateScheduledMedication(ScheduledMedication scheduledMedication)`**
-Atualiza um agendamento existente na tabela `tblMedicamentosAgendados`.
-
-  - **Entrada**:
-      - `scheduledMedication` (ScheduledMedication): O objeto do agendamento com os dados atualizados.
-  - **Retorno**: Nenhuma (operação assíncrona)
-
-**`Future<void> deleteScheduledMedication(int id)`**
-Exclui um agendamento da tabela `tblMedicamentosAgendados` com base no seu `id`.
-
-  - **Entrada**:
-      - `id` (int): ID do agendamento a ser excluído.
-  - **Retorno**: Nenhuma (operação assíncrona)
-
-**`Future<Map<String, List<TodayDose>>> getTodayDoses()`**
-Busca todos os agendamentos ativos e calcula, com base na data e hora atuais, quais doses devem ser administradas no dia corrente. Ele processa os intervalos de cada agendamento para gerar a lista de horários.
-
-  - **Entrada**: Nenhuma
-  - **Retorno**: `Future<Map<String, List<TodayDose>>>` - Um mapa onde as chaves são os horários (ex: "08:00") e os valores são as listas de doses para aquele horário.
-
------
+---
 
 ### MedicationController
+Gerencia medicamentos e controle de estoque.
 
-Classe que gerencia o estado da interface do usuário (UI) e interage com o `DatabaseController` para realizar as operações de negócio.
+---
 
-**Atributos Observáveis**
+### NotificationController
+Gerencia notificações locais, incluindo agendamento e cancelamento.
 
-  - `groupedDoses` (Map\<String, List\<TodayDose\>\>): Lista de doses do dia, agrupadas por horário.
-  - `allMedications` (List\<Medication\>): Lista de todos os medicamentos cadastrados.
-  - `filteredMedications` (List\<Medication\>): Lista de medicamentos filtrada pela busca do usuário.
-  - `isLoading` (bool): Sinalizador que indica se uma operação de carregamento de dados está em andamento.
+---
 
-**Métodos**
+### ProfileController
+Gerencia os perfis dos usuários.
 
-**`Future<void> fetchTodayDoses()`**
-Busca as doses agendadas para o dia atual no `DatabaseController` e atualiza o estado `groupedDoses`.
+---
 
-  - **Entrada**: Nenhuma
-  - **Retorno**: Nenhuma (operação assíncrona)
+### HealthDataController
+Gerencia os dados de saúde registrados (pressão, glicose, etc.).
 
-**`Future<void> fetchAllMedications()`**
-Busca todos os medicamentos cadastrados no banco de dados e atualiza os estados `allMedications` e `filteredMedications`.
+---
 
-  - **Entrada**: Nenhuma
-  - **Retorno**: Nenhuma (operação assíncrona)
+### SettingsController
+Gerencia preferências do usuário, como tema, som e notificações.
 
-**`void searchMedications(String query)`**
-Filtra a lista `allMedications` com base em uma string de busca e atualiza o estado `filteredMedications` para a UI.
+---
 
-  - **Entrada**:
-      - `query` (String): O texto a ser usado para filtrar os nomes dos medicamentos.
-  - **Retorno**: Nenhuma
+### AnnotationController
+Gerencia as anotações criadas pelos usuários.
 
-**`Future<void> addNewMedication(String name, int stock, String? observacao)`**
-Cria um novo medicamento no banco de dados através do `DatabaseController` e, em seguida, atualiza a lista de medicamentos na UI.
+---
 
-  - **Entrada**:
-      - `name` (String): Nome do novo medicamento.
-      - `stock` (int): Quantidade inicial em estoque.
-      - `observacao` (String?): Observação opcional.
-  - **Retorno**: Nenhuma (operação assíncrona)
+### GlobalStateController
+Controla variáveis globais compartilhadas entre telas (ex: usuário ativo).
 
-**`Future<void> addScheduledMedication(ScheduledMedication scheduledMedication)`**
-Cadastra um novo tratamento no banco de dados e atualiza a lista de doses agendadas na UI.
-
-  - **Entrada**:
-      - `scheduledMedication` (ScheduledMedication): Objeto contendo os detalhes do novo tratamento.
-  - **Retorno**: Nenhuma (operação assíncrona)
-
-**`Future<void> updateScheduledMedication(ScheduledMedication scheduledMedication)`**
-Atualiza um tratamento existente no banco e atualiza a lista de doses agendadas.
-
-  - **Entrada**:
-      - `scheduledMedication` (ScheduledMedication): Objeto do tratamento com os dados atualizados.
-  - **Retorno**: Nenhuma (operação assíncrona)
-
-**`Future<void> deleteScheduledMedication(int id)`**
-Exclui um tratamento do banco de dados pelo seu ID e atualiza a lista de doses agendadas.
-
-  - **Entrada**:
-      - `id` (int): ID do tratamento a ser excluído.
-  - **Retorno**: Nenhuma (operação assíncrona)
-
------
+---
 
 ### ThemeController
-
-Classe que gerencia o estado do tema da aplicação (claro ou escuro), persistindo a escolha do usuário no armazenamento local do dispositivo.
-
-**Atributos Observáveis**
-
-  - `isDarkMode` (bool): Sinalizador que indica se o tema escuro está ativo.
-
-**Métodos**
-
-**`Future<void> _loadTheme()`**
-Método privado chamado na inicialização do controller. Carrega a preferência de tema salva no `SharedPreferences` e atualiza o estado `isDarkMode`.
-
-  - **Entrada**: Nenhuma
-  - **Retorno**: Nenhuma (operação assíncrona)
-
-**`Future<void> toggleTheme()`**
-Alterna o valor do estado `isDarkMode`, salva a nova preferência no `SharedPreferences` e força uma atualização da UI de toda a aplicação para refletir a mudança de tema.
-
-  - **Entrada**: Nenhuma
-  - **Retorno**: Nenhuma (operação assíncrona)
----
-## Models
-
-Agrupa as classes que representam as estruturas de dados (entidades) da aplicação.
-
-### Classes
-
-### ActionButtonModel
-Classe que representa o modelo de dados para um botão de ação, tipicamente usado em um menu flutuante expansível (Floating Action Button). Ela define as propriedades essenciais de cada botão.
-
-**Atributos**
-- `onPressed` (VoidCallback): A função a ser executada quando o botão é pressionado.
-- `icon` (Widget): O ícone a ser exibido no botão.
-- `label` (String?): O texto opcional de rótulo para o botão.
-- `backgroundColor` (Color?): A cor de fundo opcional do botão.
-
-**Construtores e Métodos**
-
-**`ActionButtonModel({required this.onPressed, required this.icon, this.label, this.backgroundColor})`**
-Construtor principal para criar uma instância de `ActionButtonModel`.
-- **Entrada**:
-    - `onPressed` (VoidCallback): Função de callback obrigatória.
-    - `icon` (Widget): Widget do ícone obrigatório.
-    - `label` (String?): Rótulo opcional.
-    - `backgroundColor` (Color?): Cor de fundo opcional.
-- **Retorno**: Um novo objeto `ActionButtonModel`.
+Controla o tema atual do app (claro/escuro).
 
 ---
+
+## 💾 Modelos (Models)
 
 ### Medication
-Classe que representa um medicamento no sistema. Contém as informações do catálogo de medicamentos, como nome e quantidade em estoque.
+Representa um medicamento cadastrado.
 
-**Atributos**
-- `id` (int?): Identificador único do medicamento no banco de dados.
-- `nome` (String): Nome do medicamento.
-- `quantidade` (int): Quantidade disponível em estoque.
-- `observacao` (String?): Observações adicionais sobre o medicamento.
-- `dataCriacao` (String?): Data de cadastro do medicamento, em formato ISO 8601.
-
-**Construtores e Métodos**
-
-**`static Medication fromMap(Map<String, dynamic> map)`**
-Construtor de fábrica que cria um objeto `Medication` a partir de um `Map`, geralmente utilizado para desserializar dados vindos do banco de dados.
-- **Entrada**:
-    - `map` (Map<String, dynamic>): O mapa de dados do medicamento.
-- **Retorno**: Uma nova instância de `Medication`.
-
-**`Map<String, dynamic> toMap()`**
-Converte o objeto `Medication` em um `Map`, útil para serializar os dados para salvar no banco de dados. A data de criação é preenchida automaticamente se for nula.
-- **Entrada**: Nenhuma
-- **Retorno**: `Map<String, dynamic>` representando o objeto `Medication`.
-
-**`Medication copyWith({int? id})`**
-Cria uma cópia do objeto `Medication`, permitindo substituir o `id` se necessário. É útil após a inserção no banco para obter o objeto completo com o ID gerado.
-- **Entrada**:
-    - `id` (int?): O novo ID para a cópia do objeto.
-- **Retorno**: Uma nova instância de `Medication` com o `id` atualizado.
+**Atributos:**
+- `id`, `name`, `type`, `dosage`, `quantity`
 
 ---
 
 ### ScheduledMedication
-Classe que representa as regras de um tratamento ou agendamento de um medicamento. Define a dose, o horário de início, o intervalo entre as doses e a duração do tratamento.
-
-**Atributos**
-- `id` (int?): Identificador único do agendamento.
-- `hora` (String): Hora de início do tratamento no formato "HH:MM".
-- `dose` (double): Quantidade da dose a ser administrada.
-- `intervalo` (int): Intervalo entre as doses, em horas.
-- `dias` (int): Duração total do tratamento, em dias.
-- `observacao` (String?): Observações adicionais sobre o tratamento.
-- `medicamentoId` (int): Chave estrangeira que referencia o `id` do medicamento na tabela de medicamentos.
-- `dataCriacao` (String?): Data de criação do agendamento.
-- `medicationName` (String?): Campo auxiliar para armazenar o nome do medicamento ao realizar junções (joins) no banco de dados.
-
-**Construtores e Métodos**
-
-**`Map<String, dynamic> toMap()`**
-Converte o objeto `ScheduledMedication` em um `Map` para ser salvo no banco de dados.
-- **Entrada**: Nenhuma
-- **Retorno**: `Map<String, dynamic>` representando o agendamento.
-
-**`static ScheduledMedication fromMap(Map<String, dynamic> map)`**
-Cria uma instância de `ScheduledMedication` a partir de um `Map` básico vindo do banco de dados.
-- **Entrada**:
-    - `map` (Map<String, dynamic>): O mapa de dados do agendamento.
-- **Retorno**: Uma nova instância de `ScheduledMedication`.
-
-**`static ScheduledMedication fromMapWithMedication(Map<String, dynamic> map)`**
-Cria uma instância de `ScheduledMedication` a partir de um `Map` que inclui o nome do medicamento (campo `medicationName`), resultado de uma consulta com `JOIN`.
-- **Entrada**:
-    - `map` (Map<String, dynamic>): O mapa de dados do agendamento com o nome do medicamento.
-- **Retorno**: Uma nova instância de `ScheduledMedication` com o nome do medicamento preenchido.
-
-**`ScheduledMedication copyWith({int? id})`**
-Cria uma cópia do objeto `ScheduledMedication`, permitindo substituir o `id`.
-- **Entrada**:
-    - `id` (int?): O novo ID para a cópia do objeto.
-- **Retorno**: Uma nova instância de `ScheduledMedication`.
+Representa um agendamento de medicamento com horário e frequência.
 
 ---
 
-### TodayDose
-Classe auxiliar (modelo de visualização) que representa uma dose específica a ser tomada no dia atual. É um objeto gerado dinamicamente a partir das regras de um `ScheduledMedication` e não corresponde a uma tabela no banco de dados.
-
-**Atributos**
-- `scheduledMedicationId` (int): O ID do agendamento (`ScheduledMedication`) que originou esta dose.
-- `medicationName` (String): O nome do medicamento a ser tomado.
-- `dose` (double): A quantidade da dose a ser administrada.
-- `scheduledTime` (DateTime): O horário exato agendado para esta dose específica no dia atual.
-- `observacao` (String?): As observações associadas ao tratamento.
+### TakenDose / TodayDose / ScheduledDose
+Modelos usados para representar doses tomadas e pendentes.
 
 ---
-## Views
 
-Agrupa as classes responsáveis pela construção da interface gráfica (telas).
+### Profile
+Representa um perfil de usuário/paciente.
 
-### Classes
+---
 
-### AddMedicationScreen
+### HealthData
+Armazena dados biométricos e de saúde do usuário.
 
-Classe que representa a tela de adição de um novo agendamento de medicamento. Ela permite ao usuário buscar por um medicamento existente, cadastrar um novo, e preencher os detalhes do tratamento como dose, horário, intervalo e duração.
+---
 
-**Atributos (Estado)**
+### NotificationModel
+Representa uma notificação local agendada.
 
-  - `controller` (MedicationController): Instância do controlador para interagir com a lógica de negócio.
-  - `_formKey` (GlobalKey\<FormState\>): Chave para validação do formulário.
-  - `_doseController` (TextEditingController): Controlador para o campo de texto da dose.
-  - `_intervalController` (TextEditingController): Controlador para o campo de texto do intervalo.
-  - `_durationController` (TextEditingController): Controlador para o campo de texto da duração.
-  - `_observacaoController` (TextEditingController): Controlador para o campo de texto de observações.
-  - `_medicationSearchController` (TextEditingController): Controlador para o campo de busca de medicamentos.
-  - `_selectedMedication` (Medication?): O medicamento selecionado da lista de busca.
-  - `_selectedTime` (TimeOfDay): A hora de início do tratamento selecionada.
-  - `_overlayEntry` (OverlayEntry?): Componente de sobreposição para exibir a lista de sugestões de medicamentos.
+---
 
-**Métodos Principais**
+### Annotation
+Modelo para anotações e lembretes textuais.
 
-**`Future<void> _addScheduledMedication()`**
-Valida o formulário e, se válido, cria um novo objeto `ScheduledMedication` com os dados inseridos e o envia para o `MedicationController` para ser salvo no banco de dados.
+---
 
-  - **Entrada**: Nenhuma
-  - **Retorno**: Nenhuma (operação assíncrona)
+### StockHistory
+Histórico de alterações no estoque de medicamentos.
 
-**`void _showAddMedicationDialog()`**
-Exibe um diálogo (modal) que permite ao usuário cadastrar um novo medicamento (nome, quantidade, observação) diretamente da tela de agendamento.
+---
 
-  - **Entrada**: Nenhuma
-  - **Retorno**: Nenhuma
+## 🔔 Serviços e Helpers
 
-**`void _showDropdown()`**
-Cria e exibe um `OverlayEntry` (dropdown) abaixo do campo de busca de medicamentos, mostrando os resultados filtrados fornecidos pelo `MedicationController`.
+### NotificationService
+Serviço responsável por agendar e exibir notificações locais.
 
-  - **Entrada**: Nenhuma
-  - **Retorno**: Nenhuma
+---
 
-**`void _hideDropdown()`**
-Remove o `OverlayEntry` (dropdown) da tela.
+### ProfileHelper
+Classe utilitária para manipulação e formatação de dados de perfil.
 
-  - **Entrada**: Nenhuma
-  - **Retorno**: Nenhuma
+---
 
-**`void _onMedicationSelected(Medication medication)`**
-Callback chamado quando um usuário seleciona um medicamento da lista de sugestões. Atualiza o estado da tela com o medicamento escolhido e fecha o dropdown.
 
-  - **Entrada**:
-      - `medication` (Medication): O objeto do medicamento que foi selecionado.
-  - **Retorno**: Nenhuma
+---
 
------
+## Documentação detalhada de métodos (exemplos principais)
 
-### EditMedicationScreen
+### DatabaseController
+Classe responsável por gerenciar a conexão com o banco de dados SQLite, execução de migrações e operações CRUD para as principais tabelas.
 
-Classe que representa a tela de edição de um agendamento de medicamento existente. Permite ao usuário alterar dose, horário de início, intervalo, duração e observações de um tratamento.
+**Atributos:**
+- `instance (DatabaseController)`: Instância singleton da classe.
+- `_database (Database?)`: Referência privada para a conexão SQLite.
 
-**Atributos (Estado)**
+**Principais métodos e descrições**
 
-  - `dose` (TodayDose): Objeto da dose que será editada, recebido como parâmetro.
-  - `controller` (MedicationController): Instância do controlador para interagir com a lógica de negócio.
-  - `_formKey` (GlobalKey\<FormState\>): Chave para validação do formulário.
-  - `_doseController` (TextEditingController): Controlador para o campo de texto da dose.
-  - `_intervalController` (TextEditingController): Controlador para o campo de texto do intervalo.
-  - `_durationController` (TextEditingController): Controlador para o campo de texto da duração.
-  - `_observacaoController` (TextEditingController): Controlador para o campo de texto de observações.
-  - `_selectedTime` (TimeOfDay): A hora de início do tratamento selecionada.
-  - `_scheduledMedication` (ScheduledMedication?): O objeto completo do agendamento, carregado do banco.
-  - `_isLoading` (bool): Sinalizador que indica se os dados do agendamento estão sendo carregados.
+#### Future<Database> get database
+Retorna a instância do banco de dados; inicializa e abre o banco caso não exista.
 
-**Métodos Principais**
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<Database>` - instância pronta do banco.
 
-**`Future<void> _loadScheduledMedication()`**
-Busca no banco de dados o agendamento completo (`ScheduledMedication`) com base no ID da dose recebida e preenche os campos do formulário com os dados existentes.
+#### Future<Database> _initDB(String filePath)
+Inicializa o banco de dados criando o arquivo físico e executando `_createDB` ou `_onUpgrade` conforme necessário.
 
-  - **Entrada**: Nenhuma
-  - **Retorno**: Nenhuma (operação assíncrona)
+**Entrada:**  
+- `filePath (String)`: Nome/ caminho do arquivo de banco de dados.
+**Retorno:** `Future<Database>` - objeto Database inicializado.
 
-**`void _updateMedication()`**
-Valida o formulário e, se válido, cria um novo objeto `ScheduledMedication` com os dados atualizados e o envia para o `MedicationController` para ser atualizado no banco de dados.
+#### Future<void> _onUpgrade(Database db, int oldVersion, int newVersion)
+Responsável por executar as migrações entre versões do schema do banco.
 
-  - **Entrada**: Nenhuma
-  - **Retorno**: Nenhuma (operação assíncrona)
+**Entrada:**  
+- `db (Database)`: Instância do banco.
+- `oldVersion (int)`: Versão atual do banco.  
+- `newVersion (int)`: Versão-alvo para atualização.  
+**Retorno:** `Future<void>` - operação assíncrona de migração.
 
-**`Future<void> _selectTime()`**
-Abre o seletor de tempo nativo do Flutter para permitir que o usuário escolha um novo horário de início para o tratamento e atualiza o estado da tela.
+#### Future<Medication> createMedication(Medication medication)
+Insere um novo medicamento na tabela `tblMedicamentos`.
 
-  - **Entrada**: Nenhuma
-  - **Retorno**: Nenhuma (operação assíncrona)
+**Entrada:**  
+- `medication (Medication)`: Objeto do medicamento a ser salvo.  
+**Retorno:** `Future<Medication>` - O objeto do medicamento com o `id` gerado pelo banco.
 
------
+#### Future<List<Medication>> getAllMedications()
+Retorna todos os medicamentos cadastrados, ordenados por nome.
 
-### HomeScreen
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<List<Medication>>` - Lista de medicamentos.
 
-Classe que representa a tela inicial (dashboard) do aplicativo. Exibe atalhos para as funcionalidades principais e um resumo de dados.
+#### Future<ScheduledMedication> createScheduledMedication(ScheduledMedication scheduledMedication)
+Insere um novo agendamento na tabela `tblMedicamentosAgendados`.
 
-**Atributos**
+**Entrada:**  
+- `scheduledMedication (ScheduledMedication)`: O objeto do agendamento a ser salvo.  
+**Retorno:** `Future<ScheduledMedication>` - O objeto do agendamento com o `id` gerado.
 
-  - `themeController` (ThemeController): Instância do controlador para gerenciar o tema da aplicação (claro/escuro).
+#### Future<void> updateScheduledMedication(ScheduledMedication scheduledMedication)
+Atualiza um agendamento existente na tabela `tblMedicamentosAgendados`.
 
-**Métodos Principais**
+**Entrada:**  
+- `scheduledMedication (ScheduledMedication)`: O objeto do agendamento com os dados atualizados.  
+**Retorno:** `Future<void>` - Operação assíncrona sem retorno.
 
-**`Widget build(BuildContext context)`**
-Constrói a interface da tela, que inclui um `AppBar`, uma seção de "Acesso rápido" com botões para navegação e uma seção de "Resumo" com cards informativos.
+#### Future<void> deleteScheduledMedication(int id)
+Exclui um agendamento da tabela `tblMedicamentosAgendados` com base no seu id.
 
-  - **Entrada**:
-      - `context` (BuildContext): O contexto do widget.
-  - **Retorno**: `Widget` - A interface construída da tela.
+**Entrada:**  
+- `id (int)`: ID do agendamento a ser excluído.  
+**Retorno:** `Future<void>` - Operação assíncrona sem retorno.
 
-**`Widget _buildQuickAccessCard(...)`**
-Método auxiliar que constrói os cartões de acesso rápido, como "Novo medicamento" e "Medicamentos".
+#### Future<Map<String, List<TodayDose>>> getTodayDoses()
+Busca agendamentos ativos e calcula quais doses são devidas no dia corrente, agrupando por horário (ex.: "08:00").
 
-  - **Entrada**:
-      - `context` (BuildContext): O contexto do widget.
-      - `title` (String): O título do cartão.
-      - `icon` (IconData): O ícone a ser exibido.
-      - `screen` (Widget): A tela para a qual o usuário será navegado ao tocar.
-  - **Retorno**: `Widget` - O cartão de acesso rápido.
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<Map<String, List<TodayDose>>>` - Mapa onde as chaves são horários e os valores são listas de doses.
 
------
+---
 
-### MedicationListScreen
+### SchedulesController
+Controlador que gerencia a lógica de agendamentos, interação com `DatabaseController` e `NotificationService`.
 
-Classe que representa a tela principal, exibindo a lista de doses de medicamentos agendadas para o dia selecionado. As doses são agrupadas por horário.
+**Atributos (observados):**
+- `_dbController`: Referência ao `DatabaseController.instance`.
+- `_notificationService`: Referência ao `NotificationService` para agendar notificações.
+- `selectedDate (Rx<DateTime>)`: Data atualmente selecionada.
+- `schedules (RxList<ScheduledMedication>)`: Lista reativa de agendamentos.
 
-**Atributos**
+**Principais métodos e descrições**
 
-  - `showAppBar` (bool): Flag que determina se o `AppBar` padrão deve ser exibido.
-  - `controller` (MedicationController): Instância do controlador GetX para acessar os dados das doses (`groupedDoses`).
-  - `themeController` (ThemeController): Instância do controlador de tema.
+#### Future<void> fetchSchedulesForSelectedDate()
+Busca do banco todos os agendamentos referentes à `selectedDate` e popula a lista `schedules`.
 
-**Métodos Principais**
+**Entrada:** Nenhuma (usa `selectedDate`).  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
-**`void _showDoseDetailsModal(BuildContext context, TodayDose dose)`**
-Exibe um `ModalBottomSheet` com os detalhes completos de uma dose, como nome, dose, horário e observações, além de uma opção para editar o agendamento.
+#### Future<void> addSchedule(ScheduledMedication scheduledMedication)
+Adiciona um novo agendamento ao banco e agenda notificações relacionadas.
 
-  - **Entrada**:
-      - `context` (BuildContext): O contexto do widget.
-      - `dose` (TodayDose): O objeto da dose cujos detalhes serão exibidos.
-  - **Retorno**: Nenhuma
+**Entrada:**  
+- `scheduledMedication (ScheduledMedication)`: Objeto do novo agendamento.  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
-**`void _editMedication(TodayDose dose)`**
-Navega para a tela `EditMedicationScreen`, passando a dose selecionada para edição.
+#### Future<void> updateSchedule(ScheduledMedication scheduledMedication)
+Atualiza um agendamento existente no banco e reprograma notificações se necessário.
 
-  - **Entrada**:
-      - `dose` (TodayDose): O objeto da dose a ser editada.
-  - **Retorno**: Nenhuma
+**Entrada:**  
+- `scheduledMedication (ScheduledMedication)`: Objeto com dados atualizados.  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
-**`void _deleteMedication(TodayDose dose)`**
-Exibe um diálogo de confirmação e, se confirmado, solicita ao `MedicationController` que exclua o agendamento completo associado àquela dose.
+#### Future<void> deleteSchedule(int id)
+Remove o agendamento e cancela notificações associadas.
 
-  - **Entrada**:
-      - `dose` (TodayDose): O objeto da dose cujo agendamento será excluído.
-  - **Retorno**: Nenhuma
+**Entrada:**  
+- `id (int)`: ID do agendamento.  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
------
+#### Future<void> backfillMissedNotifications()
+Método que reconstrói/agende novamente notificações que foram perdidas ou não criadas (backfill).
 
-### SettingsScreen
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
-Classe que representa a tela de configurações do aplicativo. Atualmente, permite ao usuário alternar entre o tema claro e escuro.
+---
 
-**Atributos**
+### MedicationController
+Gerencia CRUD e histórico/estoque de medicamentos.
 
-  - `showBackButton` (bool): Flag que controla a visibilidade do botão de voltar no `AppBar`.
-  - `themeController` (ThemeController): Instância do controlador para gerenciar o estado do tema.
+**Principais métodos e descrições**
 
-**Métodos Principais**
+#### Future<Medication> createMedication(Medication medication)
+Cria um novo medicamento na tabela de medicamentos através do `DatabaseController`.
 
-**`Widget build(BuildContext context)`**
-Constrói a interface da tela de configurações, que inclui seções para "Aparência" (com o switch de tema) e "Sobre" (com a versão do app).
+**Entrada:**  
+- `medication (Medication)`: Objeto com os dados do medicamento.  
+**Retorno:** `Future<Medication>` - Objeto com `id` atribuído.
 
-  - **Entrada**:
-      - `context` (BuildContext): O contexto do widget.
-  - **Retorno**: `Widget` - A interface construída da tela.
+#### Future<void> updateMedication(Medication medication)
+Atualiza os dados de um medicamento existente.
 
-**`Widget _buildSettingsTile(...)`**
-Método auxiliar que cria um item de lista padronizado para as opções de configuração, contendo ícone, título, subtítulo e um widget de ação (como um `Switch`).
+**Entrada:**  
+- `medication (Medication)`: Objeto com atualizações.  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
-  - **Entrada**:
-      - `icon` (IconData): Ícone do item.
-      - `title` (String): Título do item.
-      - `subtitle` (String?): Subtítulo opcional.
-      - `trailing` (Widget?): Widget opcional à direita (ex: Switch).
-      - `onTap` (VoidCallback?): Função a ser chamada ao tocar no item.
-  - **Retorno**: `Widget` - O item de lista de configuração.
+#### Future<void> deleteMedication(int id)
+Marca ou remove o medicamento do banco (dependendo da estratégia de soft-delete do schema).
 
------
+**Entrada:**  
+- `id (int)`: ID do medicamento.  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
-### MainLayout
+#### Future<void> restockMedication(int medicationId, double amount, {String? note})
+Adiciona quantidade ao estoque e registra um `StockHistory` com o motivo/observação.
 
-Classe que serve como a estrutura principal da interface do usuário após o login. Gerencia a navegação entre as telas principais através de uma barra de navegação inferior.
+**Entrada:**  
+- `medicationId (int)`: ID do medicamento.  
+- `amount (double)`: Quantidade a adicionar.  
+- `note (String?)`: Observação opcional.  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
-**Atributos (Estado)**
+---
 
-  - `_currentIndex` (int): O índice da tela atualmente selecionada na barra de navegação.
-  - `_screens` (List\<Widget\>): A lista de telas que podem ser exibidas (`MedicationListScreen`, `SettingsScreen`).
+### NotificationService
+Serviço responsável por interação direta com as APIs de notificações locais (ex.: flutter_local_notifications) para agendar, mostrar e cancelar notificações.
 
-**Métodos Principais**
+**Principais métodos e descrições**
 
-**`void _onTabTapped(int index)`**
-Callback chamado quando um item da barra de navegação inferior é tocado. Atualiza o `_currentIndex` para alternar a tela visível.
+#### Future<void> init()
+Inicializa o plugin de notificações, configura canais e callbacks onSelectNotification.
 
-  - **Entrada**:
-      - `index` (int): O índice do item que foi tocado.
-  - **Retorno**: Nenhuma
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
-**`Widget build(BuildContext context)`**
-Constrói a estrutura da tela, utilizando um `IndexedStack` para manter o estado das telas ao alternar entre elas e um `BottomNavigationWidget` para a navegação.
+#### Future<int> scheduleNotification({required int id, required String title, required String body, required DateTime scheduledDate, String? payload})
+Agenda uma notificação para uma data/hora específica.
 
-  - **Entrada**:
-      - `context` (BuildContext): O contexto do widget.
-  - **Retorno**: `Widget` - A estrutura principal da UI.
+**Entrada:**  
+- `id (int)`: Identificador único da notificação.  
+- `title (String)`: Título da notificação.  
+- `body (String)`: Corpo da notificação.  
+- `scheduledDate (DateTime)`: Data e hora agendada.  
+- `payload (String?)`: Dados adicionais opcionais.  
+**Retorno:** `Future<int>` - ID retornado/persistido da notificação (se aplicável).
 
-## Widgets
+#### Future<void> cancelNotification(int id)
+Cancela uma notificação agendada localmente pelo seu `id`.
 
-Agrupa widgets utilizados comumente na aplicação
+**Entrada:**  
+- `id (int)`: ID da notificação.  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
-### Classes
+---
 
-### BottomNavigationWidget
+### NotificationController
+Controller que gerencia o mapeamento entre `NotificationModel` e o `NotificationService`, além do histórico de notificações.
 
-Classe que representa a barra de navegação inferior customizada do aplicativo. É um widget sem estado (`StatelessWidget`) que exibe os ícones de navegação principais e gerencia o estado visual (ativo/inativo) de cada item.
+**Principais métodos**
 
-**Atributos**
+#### Future<void> scheduleForModel(NotificationModel model)
+Converte o `NotificationModel` para parâmetros do `NotificationService` e agenda a notificação.
 
-  - `currentIndex` (int): O índice do item de navegação que está atualmente selecionado.
-  - `onTap` (Function(int)): A função de callback que é chamada quando um item da barra de navegação é tocado, retornando o índice do item clicado.
+**Entrada:**  
+- `model (NotificationModel)`: Modelo contendo título, corpo, hora e payload.  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
-**Métodos Principais**
+#### Future<void> cancelByModel(NotificationModel model)
+Cancela notificações baseadas em dados do modelo (ex.: id armazenado).
 
-**`Widget build(BuildContext context)`**
-Constrói a interface da barra de navegação. Utiliza um `Container` com uma borda superior e um `Row` para distribuir os itens de navegação.
+**Entrada:**  
+- `model (NotificationModel)`: Modelo com referência para cancelar.  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
-  - **Entrada**:
-      - `context` (BuildContext): O contexto do widget.
-  - **Retorno**: `Widget` - A interface construída da barra de navegação.
+---
 
-**`Widget _buildNavItem({required IconData icon, ...})`**
-Método auxiliar privado que constrói cada item individual da barra de navegação (ícone e rótulo). A aparência do item muda com base no parâmetro `isActive`.
+### ProfileController
+Gerencia perfis (pacientes), seleção do perfil ativo e associação de dados (agendamentos, histórico).
 
-  - **Entrada**:
-      - `icon` (IconData): O ícone para o estado inativo.
-      - `activeIcon` (IconData): O ícone para o estado ativo.
-      - `label` (String): O texto a ser exibido abaixo do ícone.
-      - `index` (int): O índice do item.
-      - `isActive` (bool): Um booleano que indica se este item é o atualmente selecionado.
-  - **Retorno**: `Widget` - O item de navegação construído.
+**Principais métodos**
 
------
+#### Future<Profile> createProfile(Profile profile)
+Cria um novo perfil e retorna o registro com `id` gerado.
 
-### DateSelectorWidget
+**Entrada:**  
+- `profile (Profile)`: Dados do perfil a criar.  
+**Retorno:** `Future<Profile>` - Perfil criado com ID.
 
-Classe que representa o widget seletor de datas, exibido no topo da tela principal. Mostra uma barra de rolagem horizontal com os dias da semana, destacando o dia atual.
+#### Future<void> updateProfile(Profile profile)
+Atualiza os dados de um perfil existente.
 
-**Atributos**
+**Entrada:**  
+- `profile (Profile)`: Perfil com alterações.  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
-  - N/A (Este widget não possui atributos públicos configuráveis via construtor).
+#### Future<void> deleteProfile(int id)
+Exclui (ou marca como excluído) um perfil e realiza limpeza de dados relacionados se necessário.
 
-**Métodos Principais**
+**Entrada:**  
+- `id (int)`: ID do perfil.  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
-**`Widget build(BuildContext context)`**
-Constrói a interface do seletor de datas. Inclui um cabeçalho com o logo e nome do app e uma `ListView` horizontal para exibir os dias. A lógica interna calcula os 7 dias a serem exibidos com base na data atual.
+---
 
-  - **Entrada**:
-      - `context` (BuildContext): O contexto do widget.
-  - **Retorno**: `Widget` - A interface construída do seletor de datas.
+### HealthDataController
+Controlador para gerenciar leituras biométricas e métricas de saúde.
 
-**`String _getDayAbbreviation(DateTime date)`**
-Método auxiliar privado que recebe uma data e retorna a abreviação de três letras para o dia da semana correspondente em português (ex: "SEG", "TER").
+**Principais métodos**
 
-  - **Entrada**:
-      - `date` (DateTime): A data da qual o dia da semana será extraído.
-  - **Retorno**: `String` - A abreviação do dia da semana.
+#### Future<void> addHealthData(HealthData data)
+Insere um registro de dados de saúde no banco.
 
------
+**Entrada:**  
+- `data (HealthData)`: Objeto contendo tipo (pressão, glicose), valor, data/hora e observações.  
+**Retorno:** `Future<void>` - Operação assíncrona.
 
-### ExpandableFab
+#### Future<List<HealthData>> getHealthDataForProfile(int profileId, {DateTime? from, DateTime? to})
+Retorna leituras filtradas por perfil e período.
 
-Classe que representa um botão de ação flutuante (FAB) que pode se expandir para revelar um conjunto de sub-ações. É um widget com estado (`StatefulWidget`) que gerencia a animação de abertura e fechamento.
+**Entrada:**  
+- `profileId (int)`, `from (DateTime?)`, `to (DateTime?)`.  
+**Retorno:** `Future<List<HealthData>>` - Lista de leituras.
 
-**Atributos**
+---
 
-  - `initialOpen` (bool?): Define se o menu de ações deve começar já aberto. O padrão é fechado.
-  - `distance` (double): A distância em pixels que os botões de ação secundários se expandem a partir do botão principal.
-  - `children` (List\<ActionButtonModel\>): Uma lista de objetos `ActionButtonModel` que definem cada um dos botões de ação a serem exibidos quando o FAB for expandido.
+## Modelos (exemplos detalhados)
 
-**Métodos Principais**
+### ScheduledMedication
+Modelo que representa um agendamento de medicação.
 
-**`void _toggle()`**
-Método principal que controla o estado de aberto/fechado do menu. Ele inverte o estado atual (`_open`) e executa a animação correspondente (`_controller.forward()` para abrir, `_controller.reverse()` para fechar).
+**Atributos (comuns):**
+- `id (int?)`
+- `medicamentoId (int)`
+- `hora (String)` - horário no formato "HH:mm"
+- `dose (double)`
+- `intervalo (int)` - em minutos ou outra unidade conforme implementação
+- `dias (String)` - representação dos dias da semana/periodicidade
+- `dataInicio (String / DateTime?)`
+- `dataFim (String / DateTime?)`
+- `paraSempre (bool)` - se o agendamento não expira
 
-  - **Entrada**: Nenhuma
-  - **Retorno**: Nenhuma
+**Métodos utilitários**
+- `toMap()` / `fromMap(Map<String, dynamic>)` para persistência no SQLite.
 
-**`Widget build(BuildContext context)`**
-Constrói a estrutura do widget, utilizando um `Stack` para sobrepor os botões. Ele renderiza o botão de fechar, os botões de ação expansíveis e o botão principal de abrir, controlando a visibilidade e a posição de cada um com base no estado da animação.
+---
 
-  - **Entrada**:
-      - `context` (BuildContext): O contexto do widget.
-  - **Retorno**: `Widget` - A interface completa do FAB expansível.
+### Medication
+**Atributos:**
+- `id (int?)`
+- `nome (String)`
+- `estoque (double)`
+- `tipo (String)`
+- `caminhoImagem (String?)`
+- `observacao (String?)`
+- `dataCriacao (String)`
+- `dataAtualizacao (String)`
 
-**`List<Widget> _buildExpandingActionButtons()`**
-Método auxiliar que itera sobre a lista de `children` (`ActionButtonModel`) e cria um widget `_ExpandingActionButton` para cada um, calculando o ângulo e a distância para criar o efeito de leque.
+**Métodos:**
+- `toMap()` / `fromMap(Map<String, dynamic>)`
 
-  - **Entrada**: Nenhuma
-  - **Retorno**: `List<Widget>` - A lista de widgets de botões de ação secundários.
+---
 
-## Utils
 
-Agrupa diferentes utilidades gerais
-
-### Classes
-
-### ToastService
-Classe de serviço estática, responsável por exibir notificações flutuantes (toasts) no topo da tela. A classe gerencia a criação, exibição e remoção automática das notificações usando o sistema de `Overlay` do Flutter.
-
-**Enum: ToastType**
-Enumeração que define os tipos de toast disponíveis, cada um associado a uma cor e ícone específicos.
-- **Valores**: `success`, `error`, `warning`, `info`.
-
-**Métodos Estáticos**
-
-**`void showToast({required BuildContext context, ...})`**
-Método principal que constrói e insere um widget de toast na árvore de widgets da aplicação. Ele garante que qualquer toast anterior seja removido antes de exibir um novo.
-- **Entrada**:
-  - `context` (BuildContext): O contexto do widget, necessário para encontrar o `Overlay`.
-  - `message` (String): A mensagem a ser exibida no toast.
-  - `type` (ToastType): O tipo de toast (success, error, etc.), que define a cor e o ícone.
-  - `duration` (Duration): O tempo que o toast permanecerá na tela. O padrão é 3 segundos.
-- **Retorno**: Nenhuma.
-
-**`void showSuccess(BuildContext context, String message)`**
-Método de conveniência que exibe um toast do tipo `success`.
-- **Entrada**:
-  - `context` (BuildContext): O contexto do widget.
-  - `message` (String): A mensagem de sucesso.
-- **Retorno**: Nenhuma.
-
-**`void showError(BuildContext context, String message)`**
-Método de conveniência que exibe um toast do tipo `error`.
-- **Entrada**:
-  - `context` (BuildContext): O contexto do widget.
-  - `message` (String): A mensagem de erro.
-- **Retorno**: Nenhuma.
-
-**`void showWarning(BuildContext context, String message)`**
-Método de conveniência que exibe um toast do tipo `warning`.
-- **Entrada**:
-  - `context` (BuildContext): O contexto do widget.
-  - `message` (String): A mensagem de aviso.
-- **Retorno**: Nenhuma.
-
-**`void showInfo(BuildContext context, String message)`**
-Método de conveniência que exibe um toast do tipo `info`.
-- **Entrada**:
-  - `context` (BuildContext): O contexto do widget.
-  - `message` (String): A mensagem informativa.
-- **Retorno**: Nenhuma.
