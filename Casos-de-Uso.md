@@ -73,7 +73,7 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF10. Adicionar Agendamento
 
-O usuário acessando com um perfil, clica no botão "+" (localizado no canto inferior direito), e seleciona a opção de "Adicionar Agendamento", após clicar nesse item, ele informa os dados de um novo agendamento (seleciona um medicamento(caso não exista, terá a opção de adicionar um novo medicamento), Dose, Hora Início, Intervalo(em horas), Data Início, Data Fim e Observações), para assim, criar um novo lembrete de agendamento no sistema.
+O usuário acessando com um perfil, clica no botão "+" (localizado no canto inferior direito), e seleciona a opção de "Adicionar Agendamento", após clicar nesse item, ele informa os dados de um novo agendamento (seleciona um medicamento - caso não exista, terá a opção de adicionar um novo medicamento, Dose, Hora Início, Intervalo(em horas), Data Início, Data Fim e Observações), para assim, criar um novo lembrete de agendamento no sistema.
 
 Os campos Medicamento, Dose, Hora Início, Intervalo, Data Início, Data Fim são obrigatórios, somente o campo Observações é opcional.
 
@@ -132,33 +132,34 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF18. Registrar Dose Tomada
 
-O usuário, na tela inicial (Home), marca uma dose de medicamento como “Tomada”.  
-O sistema registra automaticamente a data e hora da tomada, associando o evento ao medicamento e perfil ativo.
+O usuário acessando com um perfil, na tela inicial("Home"), marca uma dose de medicamento do perfil como “Tomada", clicando em cima do ícone ao lado esquerdo do agendamento, ou selecionando o agendamento e clicando na opção "Marcar como Tomado" (localizado no canto inferior da tela).  
+
+O sistema registra automaticamente a data e hora da tomada, associando o evento ao medicamento e perfil selecionado.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Registrar-Dose-Tomada).
 
 ## RF19. Adicionar Reposição de Estoque
 
-O usuário, através do botão "+" da tela Home ou Medicamentos, consegue estar adicionando uma nova Reposição do Medicamento no estoque.
+O usuário acessando com um perfil, estando na tela Inicial("Home") ou na tela "Medicamentos" clica no botão "+", seleciona a opção "Nova Reposição/Saída", seleciona um medicamento cadastrado do perfil, e adiciona uma nova Reposição (colocando um valor positivo no campo Quantidade), ou adiciona uma Saída (colocando um valor negativo no campo Quantidade).
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Reposição-de-Estoque).
 
 
 ## RF20. Listar Histórico de Estoque
 
-O sistema apresenta ao usuário, na tela de detalhes de um medicamento, todas as alterações de estoque registradas, com data, tipo de movimentação e quantidade.
+O usuário acessando com um perfil, na tela de "Perfil", seleciona a opção "Histórico", e o sistema exibirá toda a movimentação de entrada e saída de todos os medicamentos cadastrados do perfil no mês atual. O usuário pode estar filtrando o medicamento e período desejado.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Histórico-de-Estoque).
 
 ## RF21. Alterar Tema do Aplicativo
 
-O usuário pode alternar entre os modos claro e escuro do aplicativo nas configurações de tema, e o sistema aplica imediatamente o novo estilo visual.
+O usuário acessando com um perfil, na tela de "Perfil", acessa a opção "Configurações do App", e em "Aparência", pode alternar entre os temas do aplicativo: claro, escuro e padrão do sistema operacional. O sistema aplica imediatamente o novo estilo visual.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Alterar-Tema-do-Aplicativo).
 
 
 ## RF22. Exibir Notificações
 
-O sistema exibe mensagens rápidas (toast) para informar ações realizadas com sucesso, erros ou avisos importantes durante o uso do aplicativo.
+O sistema exibe mensagens de lembretes dos agendamentos de medicamentos nas notificações do celular do usuário (caso o usuário permitir a exibição de notificações do aplicativo). As notificações terão o texto do lembrete composto pelo nome do perfil, medicamento, dose e horário respectivo do agendamento.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Exibir-Notificações).
