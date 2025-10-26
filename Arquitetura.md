@@ -16,7 +16,7 @@ O sistema é dividido em três principais camadas:
 - **Camada de Lógica de Negócio (Controladores)**  
   - Implementada em **Dart** com o padrão **MVC** e gerenciamento de estado com **GetX**.  
   - Responsável por regras de negócio, como:  
-    - Cadastro, atualização e exclusão de medicamentos e agendamentos.
+    - Cadastro, atualização e exclusão de perfis, medicamentos, agendamentos, anotações e dados de saúde.
     - Controle de lembretes e notificações.  
     - Validação de dados antes de salvar no banco.  
 
@@ -24,11 +24,14 @@ O sistema é dividido em três principais camadas:
   - Utiliza o banco **SQLite**, acessado via pacote **sqflite**.  
   - Armazena localmente todos os dados de medicamentos, horários agendados, perfis de usuários e registros de doses tomadas, garantindo funcionamento mesmo sem internet.
   - Estrutura simples: 
-    - tblPerfil → Armazena os perfis de usuários.
-    - tblMedicamentos → Armazena os medicamentos cadastrados.
-    - tblMedicamentosAgendados → Registra os agendamentos de medicamentos (relacionados a um perfil e a um medicamento).
-    - tblDosesTomadas → Registra as doses efetivamente tomadas (relacionadas a um agendamento e a um perfil).
-
+    - **tblPerfil** → Armazena os perfis de usuários, com informações como nome, data de nascimento, gênero e imagem associada.
+    - **tblMedicamentos** → Armazena os medicamentos cadastrados, incluindo nome, estoque, tipo, observações e vínculo com um perfil.
+    - **tblMedicamentosAgendados** → Registra os agendamentos de medicamentos, com horários, doses, intervalos, dias de uso e referências ao medicamento e perfil.
+    - **tblDosesTomadas** → Registra as doses tomadas, vinculadas a um agendamento e perfil, incluindo data e horário real da tomada.
+    - **tblDadosSaude** → Armazena os dados de monitoramento de saúde (como pressão arterial, glicemia, etc.), vinculados a um perfil, permitindo acompanhar métricas ao longo do tempo.
+    - **tblEstoqueMedicamento** → Controla o estoque de medicamentos, registrando movimentações (entradas/saídas), quantidade e relação com perfis e doses tomadas.
+    - **tblNotificacoes** → Armazena as notificações geradas pela aplicação, relacionadas aos agendamentos e perfis, com título, mensagem e status de leitura.
+    - **tblAnotacoes** → Guarda as anotações criadas pelo usuário, vinculadas a um perfil, permitindo registrar informações gerais ou observações pessoais.
 ---
 
 <!-- ##  Notificações
