@@ -1,6 +1,6 @@
 Este caso de uso ocorre quando o sistema precisa informar o usuário sobre alguma notificação do agendamento de medicamento de algum perfil do aplicativo.
 
-Para maiores informações sobre o requisito, consulte o [RF22](https://github.com/DiogenesCasale/MeAlerte/wiki/RF25).
+Para maiores informações sobre o requisito, consulte o [RF22](https://github.com/DiogenesCasale/MeAlerte/wiki/RF22).
 
 ## Autores:
 Sistema.
