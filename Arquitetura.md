@@ -22,7 +22,7 @@ O sistema é dividido em três principais camadas:
 
 - **Camada de Dados (Persistência)**  
   - Utiliza o banco **SQLite**, acessado via pacote **sqflite**.  
-  - Armazena localmente todos os dados de medicamentos, horários agendados, perfis de usuários e registros de doses tomadas, garantindo funcionamento mesmo sem internet.
+  - Armazena localmente todos os dados de medicamentos, horários agendados, perfis de usuários, registros de doses tomadas e entradas/saídas de estoque do medicamento, garantindo funcionamento mesmo sem internet.
   - Estrutura simples: 
     - **tblPerfil** → Armazena os perfis de usuários, com informações como nome, data de nascimento, gênero e imagem associada.
     - **tblMedicamentos** → Armazena os medicamentos cadastrados, incluindo nome, estoque, tipo, observações e vínculo com um perfil.
