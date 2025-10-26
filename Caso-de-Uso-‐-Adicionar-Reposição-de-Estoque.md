@@ -8,7 +8,7 @@ Usuário.
 ## Pré-condição:
 - O usuário deve estar logado no aplicativo.
 - Deve existir ao menos um medicamento cadastrado.
-- O usuário deve estar na tela Home ou Medicamentos.
+- O usuário deve estar na tela **Inicial**(Home) ou Medicamentos.
 
 ## Pós-condição:
 - A nova reposição é registrada no banco de dados, atualizando o estoque do medicamento.
