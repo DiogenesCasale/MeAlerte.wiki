@@ -105,7 +105,7 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF14. Adicionar Dados de Saúde
 
-O usuário acessando com um perfil, na tela de "Perfil", acessa a opção "Dados de Saúde", clica no botão “Adicionar Primeiro Registro” (que irá aparecer no centro da tela, somente caso não tiver nenhum registro), ou clica no botão "+" (localizado no canto inferior direito da tela). Após isso, informa o Tipo de Dado (Peso, Altura, Colesterol, etc...)  e coloca as informações de Valor, Data e Hora, e Observações (opcional). 
+O usuário acessando com um perfil, na tela de "Perfil", acessa a opção "Dados de Saúde", clica no botão “Adicionar Primeiro Registro” (que irá aparecer no centro da tela, somente caso não tiver nenhum registro), ou clica no botão "+" (localizado no canto inferior direito da tela). Após isso, informa o Tipo de Dado (Peso, Altura, Colesterol, etc)  e coloca as informações de Valor, Data e Hora, e Observações (opcional). 
 
 **OBS:** Somente o tipo de dado "Pressão Arterial" não terá o campo Valor, invés disso aparecerá dois campos "Sistólica" e "Diastólica", para informar o valor.
 
