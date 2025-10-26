@@ -1,4 +1,4 @@
-Este caso de uso ocorre quando o sistema precisa informar o usuário sobre alguma ação ou evento.
+Este caso de uso ocorre quando o sistema precisa informar o usuário sobre alguma notificação do agendamento de medicamento de algum perfil do aplicativo.
 
 Para maiores informações sobre o requisito, consulte o [RF22](https://github.com/DiogenesCasale/MeAlerte/wiki/RF25).
 
@@ -6,7 +6,8 @@ Para maiores informações sobre o requisito, consulte o [RF22](https://github.c
 Sistema.
 
 ## Pré-condição:
-- Deve existir uma ação executada que exija retorno visual ao usuário.
+- O usuário deve permitir que o aplicativo envie notificações.
+- Deve existir agendamentos de medicamentos criados para um ou mais perfis.
 
 ## Pós-condição:
-- O sistema exibe uma notificação visual (toast) indicando sucesso, erro ou alerta.
+- O sistema exibe uma notificação na aba de notificações do sistema operacional do celular, com informações de nome do perfil, nome do medicamento, dose e horário.
