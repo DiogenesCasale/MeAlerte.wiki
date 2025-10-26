@@ -7,7 +7,7 @@ Usuário.
 
 ## Pré-condição:
 - O usuário deve estar logado no aplicativo.
-- Deve acessar a tela "Perfil" (localizada na barra de navegação inferior) e selecionar a opção **Dados de Saúde** e selecionar um tipo de dado na tela.
+- Deve acessar a tela "Perfil" (localizada na barra de navegação inferior), selecionar a opção **Dados de Saúde** e selecionar um tipo de dado na tela.
 - Deve existir pelo menos um registro de saúde.
 - O usuário deve selecionar o registro que deseja excluir.
 
