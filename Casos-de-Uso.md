@@ -16,7 +16,7 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF02. Adicionar Medicamento
 
-O usuário cadastra um medicamento para o perfil selecionado. Ao clicar no botão "+" (localizado no canto inferior direito da tela) e selecionar a opção "Novo Medicamento", informa dados de um novo medicamento (foto, nome, tipo do medicamento, quantidade em estoque e observações). 
+O usuário cadastra um medicamento para o perfil selecionado. Ao clicar no botão "+" (localizado no canto inferior direito da tela), selecionar a opção "Novo Medicamento", e informar dados de um novo medicamento (foto, nome, tipo do medicamento, quantidade em estoque e observações). 
 
 Os campos Nome, Tipo e Estoque são obrigatórios, e os demais são opcionais.
 
@@ -24,7 +24,7 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF03. Atualizar Medicamento
  
-O usuário seleciona um medicamento existente na tela de "Medicamentos" do perfil selecionado, e altera as informações que desejar (foto, nome, tipo, estoque, observações).
+O usuário estando com um perfil selecionado, acessa a tela de "Medicamentos", clica nos 3 pontinhos ao lado do medicamento desejado, clica na opção "Editar" e altera as informações que desejar (foto, nome, tipo, estoque, observações).
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Medicamento).
 
@@ -36,7 +36,7 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF05. Excluir Medicamento
  
-O usuário na tela de "Medicamentos" seleciona um medicamento existente do perfil selecionado e opta por removê-lo permanentemente do sistema.  
+O usuário estando com um perfil selecionado, acessa a tela de "Medicamentos", clica nos 3 pontinhos ao lado do medicamento desejado, clica na opção "Excluir" e confirma a exclusão.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Medicamento).
 
