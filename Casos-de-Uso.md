@@ -8,8 +8,7 @@ O único ator neste sistema é o próprio usuário, que utiliza o sistema de for
 
 ## RF01. Iniciar Aplicativo
 
-O usuário inicia o aplicativo para visualizar a tela inicial com a listagem dos medicamentos a serem tomados no dia.
-Caso não exista nenhum perfil cadastrado, o aplicativo irá iniciar na tela de cadastro de perfil.
+O usuário inicia o aplicativo para visualizar a tela inicial com a listagem dos medicamentos a serem tomados no dia do perfil padrão (caso não exista perfil padrão, o sistema irá iniciar com o último perfil do usuário logado).
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Iniciar-Aplicativo).
 
@@ -21,7 +20,7 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF03. Atualizar Medicamento
  
-O usuário seleciona um medicamento existente na tela de Medicamentos e altera as informações que desejar (foto, nome, tipo, estoque, observações).
+O usuário seleciona um medicamento existente do na tela de Medicamentos do perfil selecionado, e altera as informações que desejar (foto, nome, tipo, estoque, observações).
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Medicamento).
 
