@@ -12,4 +12,4 @@ Usuário.
 
 ## Pós-condição:
 - O sistema exibe o histórico detalhado de entradas e saídas de estoque.
-- Um toast ou alerta confirma a operação.
+- O usuário pode filtrar o medicamento e período desejado.
