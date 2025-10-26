@@ -7,10 +7,10 @@ Usuário.
 
 ## Pré-condição:
 - O usuário deve estar logado no aplicativo.
-- Deve acessar a tela **Dados de Saúde**.
+- Deve acessar a tela "Perfil" (localizada na barra de navegação inferior) e selecionar a opção **Dados de Saúde**.
 - Deve existir pelo menos um registro de saúde.
 
 ## Pós-condição:
-- O sistema exibe todos os registros de saúde ordenados por data.
-- O usuário pode selecionar um registro para editar ou excluir.
+- O sistema exibe todos os registros de saúde.
+- O usuário pode selecionar um tipo de dado, e após isso, um registro para editar ou excluir.
 - Um toast ou alerta indica se a operação de listagem foi bem-sucedida ou se não há dados disponíveis.
