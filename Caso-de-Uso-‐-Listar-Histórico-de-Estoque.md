@@ -7,7 +7,7 @@ Usuário.
 
 ## Pré-condição:
 - O usuário deve estar logado no aplicativo.
-- Deve acessar a tela **Histórico de Estoque**.
+- Deve acessar a tela "Perfil" e clicar na opção **Histórico**.
 - Deve existir ao menos uma movimentação registrada.
 
 ## Pós-condição:
