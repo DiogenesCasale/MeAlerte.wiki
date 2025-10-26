@@ -7,7 +7,7 @@ Usuário.
 
 ## Pré-condição:
 - O usuário deve estar logado no aplicativo.
-- Deve acessar a tela **Agendamentos** ou **Detalhes do Medicamento**.
+- Deve acessar a tela **Inicial**(Home).
 - Deve existir um agendamento ativo para o medicamento.
 
 ## Pós-condição:
