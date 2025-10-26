@@ -2,44 +2,93 @@
 Descrevem funcionalidades do sistema.
 
 ## RF01 - Iniciar Aplicativo
-Realiza a listagem na tela inicial do aplicativo dos medicamentos a serem tomados na data atual, cadastrados pelo perfil do usuário. Caso não exista nenhum perfil cadastrado, o aplicativo irá iniciar na tela de cadastro de perfil.
+
+Realiza a listagem na tela inicial dos medicamentos agendados a serem tomados na data atual, de acordo com o perfil padrão do usuário. Caso não exista perfil cadastrado, o aplicativo inicia com uma mensagem de boas-vindas e direciona para a tela de criação de perfil. 
 Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Iniciar-Aplicativo) para mais detalhes.
 
 ## RF02 - Adicionar Medicamento
-Realiza o cadastro do medicamento no banco de dados com as informações fornecidas pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Medicamento) para mais detalhes.
+
+Permite o cadastro de um novo medicamento vinculado ao perfil selecionado, com informações como nome, tipo, estoque e observações. O sistema registra os dados no banco e exibe mensagem de sucesso ou falha. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Medicamento) para mais detalhes.
 
 ## RF03 - Atualizar Medicamento
-Realiza a alteração no banco de dados das informações do medicamento selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Medicamento) para mais detalhes.
+
+Permite a alteração dos dados de um medicamento existente vinculado ao perfil selecionado, atualizando as informações no banco de dados e exibindo mensagem de sucesso ou falha. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Medicamento) para mais detalhes.
 
 ## RF04 - Listar Medicamentos
-Realiza a listagem dos medicamentos já cadastrados no sistema quando o usuário entra na tela de Medicamentos. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Medicamentos) para mais detalhes.
+
+Realiza a listagem de todos os medicamentos cadastrados para o perfil selecionado, exibindo-os organizados por nome e data de criação. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Medicamentos) para mais detalhes.
 
 ## RF05 - Excluir Medicamento
-Realiza a exclusão no banco de dados do medicamento selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Medicamento) para mais detalhes.
+
+Permite a exclusão lógica de um medicamento vinculado ao perfil selecionado, removendo-o da listagem e exibindo mensagem de sucesso ou falha. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Medicamento) para mais detalhes.
 
 ## RF06 - Adicionar Perfil
-Realiza o cadastro de um novo perfil no banco de dados com as informações fornecidas pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Perfil) para mais detalhes.
+
+Permite o cadastro de um novo perfil no sistema, com informações como nome, data de nascimento, gênero e imagem. O sistema grava os dados no banco e exibe mensagem de sucesso ou falha. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Perfil) para mais detalhes.
 
 ## RF07 - Atualizar Perfil
-Realiza a alteração no banco de dados das informações do perfil selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Perfil) para mais detalhes.
+
+Permite a edição das informações do perfil selecionado, como nome, gênero, data de nascimento e imagem, atualizando os dados no banco e exibindo mensagem de sucesso ou falha. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Perfil) para mais detalhes.
 
 ## RF08 - Listar Perfis
-Realiza a listagem dos perfis já cadastrados no sistema quando o usuário entra na tela de Gerenciar Perfis. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Perfis) para mais detalhes.
+
+Realiza a listagem de todos os perfis cadastrados no sistema, exibindo-os em ordem alfabética e por data de criação, permitindo ao usuário selecionar qual perfil deseja utilizar. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Perfis) para mais detalhes.
 
 ## RF09 - Excluir Perfil
-Realiza a exclusão no banco de dados do perfil selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Perfil) para mais detalhes.
+
+Permite a exclusão de um perfil selecionado, desde que exista mais de um perfil cadastrado. O sistema remove o registro do banco e exibe mensagem de sucesso ou falha. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Perfil) para mais detalhes.
 
 ## RF10 - Adicionar Agendamento
-Realiza o cadastro de um novo agendamento no banco de dados com as informações fornecidas pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Agendamento) para mais detalhes.
+
+Permite o cadastro de um novo agendamento de medicamento para o perfil selecionado, com informações como medicamento, dose, horário, intervalo, datas e observações. O sistema grava o agendamento no banco e exibe mensagem de sucesso ou falha. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Agendamento) para mais detalhes.
 
 ## RF11 - Atualizar Agendamento
-Realiza a alteração no banco de dados das informações do agendamento selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Agendamento) para mais detalhes.
+
+Permite a atualização das informações de um agendamento existente vinculado ao perfil selecionado, possibilitando editar dose, horário, intervalo, data de fim e observações. O sistema atualiza o registro no banco e exibe mensagem de sucesso ou falha. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Agendamento) para mais detalhes.
 
 ## RF12 - Listar Agendamentos
-Realiza a listagem dos agendamentos cadastrados no sistema, exibidos na tela inicial do aplicativo de acordo com a data selecionada no calendário. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Agendamentos) para mais detalhes.
+
+Realiza a listagem dos agendamentos de medicamentos cadastrados para o perfil selecionado, exibindo-os na tela inicial conforme a data escolhida no calendário. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Agendamentos) para mais detalhes.
 
 ## RF13 - Excluir Agendamento
-Realiza a exclusão no banco de dados do agendamento selecionado pelo usuário, exibindo uma mensagem de falha ou sucesso. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento) para mais detalhes.
+
+Permite a exclusão de um agendamento vinculado ao perfil selecionado, podendo optar por remover apenas um horário ou todo o agendamento. O sistema atualiza o banco e exibe mensagem de sucesso ou falha. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento) para mais detalhes.
+
+## RF14 - Adicionar Dados de Saúde
+
+Permite o registro de novos dados de saúde (ex: peso, altura, glicemia, etc) vinculados ao perfil selecionado. O sistema grava as informações no banco e exibe mensagem de sucesso ou falha. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento) para mais detalhes.
+
+## RF15 - Atualizar Dados de Saúde
+
+Permite a edição de um registro de dado de saúde existente vinculado ao perfil selecionado, atualizando os valores e observações no banco e exibindo mensagem de sucesso ou falha. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento) para mais detalhes.
+
+## RF16 - Listar Dados de Saúde
+
+Realiza a listagem dos dados de saúde registrados para o perfil selecionado, exibindo-os na tela de “Dados de Saúde” e apresentando gráficos para acompanhamento histórico, quando aplicável. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento) para mais detalhes.
+
+## RF17 - Excluir Dados de Saúde
+
+Permite a exclusão de um registro de dado de saúde associado ao perfil selecionado, removendo-o do histórico e exibindo mensagem de sucesso ou falha. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento) para mais detalhes.
+
+## RF18 - Registrar Dose Tomada
+
+Permite ao usuário marcar uma dose de medicamento como “Tomada” para o perfil selecionado. O sistema registra automaticamente a data e hora da tomada, armazenando no banco e exibindo mensagem de sucesso ou falha. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento) para mais detalhes.
+
+## RF19 - Adicionar Reposição de Estoque
+
+Permite registrar movimentações de estoque (reposição ou saída) de medicamentos vinculados ao perfil selecionado, atualizando a quantidade disponível e exibindo mensagem de sucesso ou falha. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento) para mais detalhes.
+
+## RF20 - Listar Histórico de Estoque
+
+Realiza a listagem do histórico de movimentações de entrada e saída de medicamentos vinculados ao perfil selecionado, permitindo filtros por medicamento e período. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento) para mais detalhes.
+
+## RF21 - Alterar Tema do Aplicativo
+
+Permite ao perfil selecionado alterar o tema visual do aplicativo (claro, escuro ou padrão do sistema), aplicando a mudança imediatamente. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento) para mais detalhes.
+
+## RF22 - Exibir Notificações
+
+Realiza o envio de notificações de lembretes de agendamentos vinculados a um perfil, apresentando informações como nome do perfil, nome do medicamento, dose e horário. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento) para mais detalhes.
 
 # Requisitos Não Funcionais
 
