@@ -105,28 +105,27 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF14. Adicionar Dados de Saúde
 
-O usuário acessando com um perfil, na tela de "Perfil", acessa a opção "Dados de Saúde", clica no botão “Adicionar Primeiro Registro” (que irá aparecer no centro da tela, somente caso não tiver nenhum registro), ou clica no botão "+" (localizado no canto inferior direito da tela). Após isso, informa o Tipo de Dado (Peso, Altura, Colesterol, etc...)  e coloca as informações de Valor, Data e Hora, e Observações (opcional).  OBS: Somente o tipo de dado "Pressão Arterial" não terá o campo Valor, invés disso aparecerá dois campos "Sistólica" e "Diastólica", para acrescentar o valor.
-
+O usuário acessando com um perfil, na tela de "Perfil", acessa a opção "Dados de Saúde", clica no botão “Adicionar Primeiro Registro” (que irá aparecer no centro da tela, somente caso não tiver nenhum registro), ou clica no botão "+" (localizado no canto inferior direito da tela). Após isso, informa o Tipo de Dado (Peso, Altura, Colesterol, etc...)  e coloca as informações de Valor, Data e Hora, e Observações (opcional). **OBS:** Somente o tipo de dado "Pressão Arterial" não terá o campo Valor, invés disso aparecerá dois campos "Sistólica" e "Diastólica", para informar o valor.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Dados-de-Saúde).
 
 
 ## RF15. Atualizar Dados de Saúde
 
-O usuário acessa a opção "Dados de Saúde", seleciona um registro de algum Tipo de Dado existente do perfil selecionado e altera os campos desejados.
+O usuário acessando com um perfil, na tela de "Perfil", clica na opção "Dados de Saúde", seleciona o tipo de dado desejado,  e na listagem do "Histórico de Registros", clica nos 3 pontinhos do registro, seleciona a opção "Editar" e altera os campos desejados.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Dados-de-Saúde).
 
 ## RF16. Listar Dados de Saúde
 
-O sistema apresenta ao usuário todos os registros de dados de saúde cadastrados, organizados por data de registro (mais recentes primeiro).
+O sistema apresenta ao usuário na tela de "Dados de Saúde"(Dashboard de Saúde), todos os tipos de dados de saúde  cadastrados do perfil selecionado. Além disso, caso o usuário selecionar algum tipo de dado que contenha mais de um registro, o sistema exibirá um gráfico de linhas para o usuário visualizar as mudanças dos dados ao longo do período.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Dados-de-Saúde).
 
 
 ## RF17. Excluir Dados de Saúde
 
-O usuário seleciona um registro de dados de saúde existente e opta por removê-lo permanentemente do sistema.
+O usuário acessando com um perfil, na tela de "Perfil", clica na opção "Dados de Saúde", seleciona o tipo de dado desejado,  e na listagem do "Histórico de Registros", clica nos 3 pontinhos do registro, seleciona a opção "Excluir" e confirma a exclusão.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Dados-de-Saúde).
 
