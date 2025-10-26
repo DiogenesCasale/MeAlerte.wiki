@@ -8,93 +8,105 @@ O único ator neste sistema é o próprio usuário, que utiliza o sistema de for
 
 ## RF01. Iniciar Aplicativo
 
-O usuário inicia o aplicativo para visualizar a tela inicial com a listagem dos medicamentos a serem tomados no dia do perfil padrão (caso não exista perfil padrão, o sistema irá iniciar com o último perfil do usuário logado).
+O usuário inicia o aplicativo para visualizar a tela inicial("Home") com a listagem dos medicamentos a serem tomados no dia do perfil padrão (caso não exista perfil padrão, iniciará com o último logado no aplicativo).
+
+Se não existir perfil criado, o sistema irá exibir uma mensagem de boas vindas, com uma breve explicação do sistema. Após isso, irá exibir a tela de criação de um perfil.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Iniciar-Aplicativo).
 
 ## RF02. Adicionar Medicamento
 
-O usuário ao clicar no botão "+" (localizado no canto inferior direito da tela) e selecionar a opção "Novo Medicamento", informa dados de um novo medicamento (foto, nome, tipo do medicamento, quantidade em estoque e observações). Os campos Nome, Tipo e Estoque são obrigatórios, e os demais são opcionais.
+O usuário cadastra um medicamento para o perfil selecionado. Ao clicar no botão "+" (localizado no canto inferior direito da tela) e selecionar a opção "Novo Medicamento", informa dados de um novo medicamento (foto, nome, tipo do medicamento, quantidade em estoque e observações). 
+
+Os campos Nome, Tipo e Estoque são obrigatórios, e os demais são opcionais.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Medicamento).
 
 ## RF03. Atualizar Medicamento
  
-O usuário seleciona um medicamento existente do na tela de Medicamentos do perfil selecionado, e altera as informações que desejar (foto, nome, tipo, estoque, observações).
+O usuário seleciona um medicamento existente na tela de "Medicamentos" do perfil selecionado, e altera as informações que desejar (foto, nome, tipo, estoque, observações).
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Medicamento).
 
 ## RF04. Listar Medicamentos
  
-O sistema na tela de Medicamentos, apresenta ao usuário todos os medicamentos cadastrados, organizados primeiramente por nome, e depois por data e horário de sua criação.
+O sistema na tela de "Medicamentos", apresenta ao usuário todos os medicamentos cadastrados do perfil selecionado, organizados primeiramente por nome, e depois por data e horário de sua criação.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Medicamentos).
 
 ## RF05. Excluir Medicamento
  
-O usuário na tela de Medicamentos seleciona um medicamento existente e opta por removê-lo permanentemente do sistema.  
+O usuário na tela de "Medicamentos" seleciona um medicamento existente do perfil selecionado e opta por removê-lo permanentemente do sistema.  
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Medicamento).
 
 ## RF06. Adicionar Perfil
 
-O usuário na tela de Gerenciar Perfis, só clicar no botão "+" no canto inferior direito da tela, informa os dados de um novo perfil (foto, nome, data de nascimento e gênero) para cria-lo no sistema. O campo Nome é obrigatório, e os demais são opcionais.
+O usuário estando com um perfil selecionado, acessa a tela de "Gerenciar Perfis", e ao clicar no botão "+" (localizado no canto inferior direito da tela), informa os dados de um novo perfil (foto, nome, data de nascimento e gênero) para cria-lo no sistema. 
+
+O campo Nome é obrigatório, e os demais são opcionais.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Perfil).
 
 ## RF07. Atualizar Perfil
 
-O usuário na tela de Perfil tem como clicar na opção "Editar Perfil" para editar o próprio perfil logado, ou acessar a opção "Gerenciar Perfis" e então selecionar um perfil existente para alterar informações como foto, nome, data de nascimento e gênero.
+O usuário estando com um perfil selecionado, na tela de "Perfil", clica na opção "Editar Perfil" para editar o próprio perfil logado, ou acessa a opção "Gerenciar Perfis" e então seleciona um perfil existente para alterar informações como foto, nome, data de nascimento e gênero.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Perfil).
 
 
 ## RF08. Listar Perfis
 
-O sistema na tela de "Gerenciar Perfis" apresenta ao usuário todos os perfis cadastrados, listando-os em ordem alfabética e de criação.
+O sistema na tela de "Gerenciar Perfis", apresenta ao perfil logado todos os perfis cadastrados no aplicativo, listando-os primeiramente em ordem alfabética, e depois, em data de criação.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Perfis).
 
 
 ## RF09. Excluir Perfil
 
-O usuário na tela de Gerenciar Perfis seleciona um perfil existente e opta por removê-lo permanentemente do sistema.
+O usuário estando com um perfil selecionado, na tela de "Gerenciar Perfis", seleciona um perfil existente e opta por removê-lo permanentemente do sistema.
+
+Caso só exista um perfil criado no aplicativo, essa opção ficará desabilitada.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Perfil).
 
 
 ## RF10. Adicionar Agendamento
 
-O usuário ao clicar no "+" localizado no canto inferior direito, terá a opção de "Adicionar Agendamento", após clicar ele irá informar os dados de um novo agendamento (selecionar um medicamento, Dose, Hora Início, Intervalo(em horas), Data Início, Data Fim e Observações) para criar um novo lembrete de medicamento no sistema. Os campos Medicamento, Dose, Hora Início, Intervalo, Data Início, Data Fim são obrigatórios, somente o campo Observações é opcional.
+O usuário acessando com um perfil, clica no botão "+" (localizado no canto inferior direito), e seleciona a opção de "Adicionar Agendamento", após clicar nesse item, ele informa os dados de um novo agendamento (seleciona um medicamento(caso não exista, terá a opção de adicionar um novo medicamento), Dose, Hora Início, Intervalo(em horas), Data Início, Data Fim e Observações), para assim, criar um novo lembrete de agendamento no sistema.
+
+Os campos Medicamento, Dose, Hora Início, Intervalo, Data Início, Data Fim são obrigatórios, somente o campo Observações é opcional.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Agendamento).
 
 
 ## RF11. Atualizar Agendamento
 
-O usuário na tela Início (Home), seleciona um agendamento existente, pode marcar como tomado, ou desmarcar (se for o caso). Além disso, pode clicar na opção "Editar Agendamento" e altera informações como Dose, Hora Início, Intervalo, Data Fim ou Observações.
+O usuário acessando com um perfil, na tela "Início" (Home), seleciona um agendamento existente, marca como tomado, ou desmarca como tomado (se for o caso). Além disso, pode clicar em cima do agendamento desejado, clicar na opção "Editar Agendamento" (localizada no canto inferior da tela) e alterar informações como Dose, Hora Início, Intervalo, Data Fim ou Observaçõs.
+
+Caso o usuário for alterar informações do agendamento clicando na opção "Editar Agendamento", ao salvar, pode optar por editar somente o horário selecionado, ou todos os horários do agendamento.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Atualizar-Agendamento).
 
 
 ## RF12. Listar Agendamentos
 
-O sistema apresenta ao usuário na tela inicial (Home) todos os agendamentos cadastrados organizando-os por data e horário. Essa listagem será realizada toda vez que o usuário mudar de dia no Calendário da tela.
+O sistema apresenta ao usuário na tela inicial (Home) todos os agendamentos cadastrados para o perfil selecionado, organizando-os por data e horário. Essa listagem será realizada toda vez que o usuário mudar de dia no Calendário da tela.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Agendamentos).
 
 
 ## RF13. Excluir Agendamento
 
-O usuário na tela Início (Home), seleciona um agendamento existente, clica na opção "Deletar Agendamento" e opta por remover todo o agendamento permanentemente do sistema.
+O usuário acessando com um perfil, na tela "Início" (Home), seleciona um agendamento existente, clica na opção "Deletar Agendamento" (localizada no canto inferior da tela) e opta por remover somente o horário do agendamento, ou todo o agendamento do sistema.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Excluir-Agendamento).
 
 
 ## RF14. Adicionar Dados de Saúde
 
-O usuário acessa a tela “Dados de Saúde” e clica no botão “Adicionar”. Ele informa dados como peso, altura, pressão arterial, frequência cardíaca e observações.  
-Os campos Peso e Altura são obrigatórios.
+O usuário acessando com um perfil, na tela de "Perfil", acessa a opção "Dados de Saúde", clica no botão “Adicionar Primeiro Registro” (que irá aparecer no centro da tela caso não tiver dados de saúde cadastrado), ou clica no botão "+" (localizado no canto inferior direito da tela). Após isso, informa o Tipo de Dado (Peso, Altura, Colesterol, etc...)  e coloca as informações de Valor, Data e Hora, e Observações.  OBS: Somente o tipo de dado "Pressão Arterial" não terá o campo Valor, invés disso aparecerá dois campos "Sistólica" e "Diastólica", para acrescentar o valor.
+
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Adicionar-Dados-de-Saúde).
 
