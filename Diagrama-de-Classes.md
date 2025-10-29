@@ -12,41 +12,246 @@ Classe que representa o widget raiz da aplicação.
 **Métodos:**
 - `Widget build(BuildContext context)`: Constrói o widget principal e define o tema claro/escuro, título e tela inicial (`SplashScreen`).
 
----
-
-### SplashScreen / _SplashScreenState
-Tela inicial exibida ao abrir o aplicativo.
-
-**Descrição:**  
-`SplashScreen` é um `StatefulWidget` que mostra o logo e o nome do app com animações de fade e escala, redirecionando o usuário após alguns segundos para o layout principal (`MainLayout`).
-
-**Principais Métodos:**
-- `initState()`: Inicializa as animações.
-- `_startSplashScreen()`: Aguarda o tempo definido e redireciona o usuário.
-- `build(BuildContext context)`: Constrói a interface com animações.
-- `dispose()`: Libera o controlador de animação.
-
----
 
 ## 🖥️ Telas (Views / Screens)
 
 Incluem todas as telas principais do app, responsáveis pela interação do usuário.
 
-### AddScheduleScreen / _AddScheduleScreenState
-Tela para adicionar novos agendamentos de medicamentos.
+### SplashScreen / _SplashScreenState
+Tela inicial exibida ao abrir o aplicativo.
 
-**Funções Principais:**
-- Permite inserir medicamento, horário e frequência.
-- Valida campos e salva no banco via `SchedulesController`.
+**Descrição:**  
+`SplashScreen` é um `StatefulWidget` responsável por exibir o logotipo e o nome do aplicativo com animações de **fade** e **escala**, proporcionando uma introdução suave antes do redirecionamento.  
+Durante a exibição, o widget utiliza o `ProfileController` para verificar se existem perfis de usuário salvos.  
+Com base nessa verificação, o app redireciona automaticamente para a tela de **onboarding** (caso não haja perfis) ou para o **layout principal** (`MainLayout`).
+
+**Principais Métodos:**
+- `initState()`:  
+  Inicializa os controladores e define as animações de entrada (`fade` e `scale`).  
+  Em seguida, chama o método `_navigateToNextScreen()` para iniciar o processo de exibição e navegação.
+
+- `_navigateToNextScreen()`:  
+  Executa a animação da splash, aguarda o tempo mínimo de exibição (3 segundos) e determina o destino do usuário:  
+  - Se não houver perfis cadastrados no `ProfileController`, redireciona para `OnboardingScreen`.  
+  - Caso contrário, redireciona para `MainLayout`.  
+  A transição entre telas utiliza **efeito de fade** com duração de 500ms.
+
+- `build(BuildContext context)`:  
+  Constrói a interface da tela inicial com `AnimatedBuilder`, integrando as animações de fade e escala.  
+  O layout centraliza o logotipo e os textos com sombras e estilos adaptados ao tema claro/escuro do sistema.
+
+- `dispose()`:  
+  Libera os recursos do `AnimationController` ao destruir o estado, prevenindo vazamento de memória.
+
+**Animações Utilizadas:**
+- **Fade (0.0 → 1.0)**: Entrada gradual do conteúdo.  
+- **Escala (0.5 → 1.0)**: Efeito elástico de crescimento do logotipo.  
+- Controladas por `AnimationController` com duração total de **1500ms** e curvas de transição (`easeIn` e `elasticOut`).
+---
+
+### AddScheduleScreen / _AddScheduleScreenState
+Tela responsável por criar novos agendamentos de medicamentos, permitindo definir dose, horário, intervalo, duração do tratamento e observações adicionais.
+
+**Principais métodos e descrições**
+
+#### void initState()
+Inicializa os listeners e comportamentos da tela, incluindo o foco do campo de medicamento, contagem de caracteres de observação e fechamento automático do dropdown ao mudar o foco.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `void`
+
+#### void dispose()
+Libera todos os controladores (`TextEditingController`, `FocusNode`, `ScrollController`) e remove o overlay ativo para evitar vazamentos de memória.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `void`
+
+#### void _showDropdown()
+Cria e exibe um dropdown flutuante (`OverlayEntry`) com a lista de medicamentos filtrados. Permite selecionar, editar ou adicionar novos medicamentos.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `void`
+
+#### void _hideDropdown()
+Remove o dropdown da tela caso esteja visível.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `void`
+
+#### Future<void> _addScheduledMedication()
+Valida os campos do formulário e cria um novo objeto `ScheduledMedication`.  
+Verifica seleção de medicamento, datas, dose e intervalo, exibindo mensagens de erro ou sucesso via `ToastService`.  
+Redireciona para `MainLayout` após sucesso.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<void>`
+
+#### void _onMedicationSelected(Medication medication)
+Atualiza o campo de busca com o medicamento selecionado e remove o dropdown.
+
+**Entrada:**  
+- `medication (Medication)`: Objeto do medicamento selecionado.  
+**Retorno:** `void`
+
+#### void _onSearchChanged(String query)
+Atualiza a lista de medicamentos filtrados conforme o texto digitado. Reseta o medicamento selecionado se o campo estiver vazio.
+
+**Entrada:**  
+- `query (String)`: Texto digitado pelo usuário.  
+**Retorno:** `void`
+
+#### Future<void> _selectTime()
+Exibe o seletor de horário (`showTimePicker`) com tema adaptado e atualiza `_selectedTime`.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<void>`
+
+#### Future<void> _selectStartDate()
+Exibe o seletor de data para o início do tratamento e atualiza `_dataInicio`.  
+Se a data final estiver definida e for anterior à nova data início, reseta `_dataFim`.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<void>`
+
+#### Future<void> _selectEndDate()
+Exibe o seletor de data para o fim do tratamento e atualiza `_dataFim`.  
+É desabilitado quando a opção **Para Sempre** está marcada.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<void>`
+
+#### Widget _buildDoseAndTimeRow()
+Renderiza os campos **Dose** e **Hora de Início** lado a lado, incluindo validação da dose.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
+
+#### Widget _buildTimePicker(String label, String value, VoidCallback onTap)
+Renderiza um campo customizado de seleção de horário.
+
+**Entrada:**  
+- `label (String)`: Texto do label do campo.  
+- `value (String)`: Valor exibido no campo.  
+- `onTap (VoidCallback)`: Callback acionado ao tocar no campo.  
+**Retorno:** `Widget`
+
+#### Widget _buildResponsiveIntervalFields()
+Renderiza o campo de entrada do intervalo entre doses com validação.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
+
+#### Widget _buildDurationSelector()
+Renderiza os campos de **Data Início**, **Data Fim** e checkbox **Para Sempre**, com validação dinâmica.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
+
+#### Widget _buildObservationField()
+Renderiza o campo de observações opcionais com contador de caracteres.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
 
 ---
 
 ### EditScheduleScreen / _EditScheduleScreenState
-Tela para editar agendamentos existentes.
+Tela responsável por editar agendamentos de medicamentos existentes, permitindo alterar dose, horário, observações e, dependendo do tipo de edição, aplicar mudanças em apenas um horário ou em todo o cronograma.
 
-**Funções Principais:**
-- Carrega dados atuais do agendamento.
-- Permite editar e atualizar via `SchedulesController`.
+**Principais métodos e descrições**
+
+#### void initState()
+Inicializa o carregamento do medicamento agendado a partir do `SchedulesController`. Preenche campos do formulário com os valores existentes e adiciona listener para contar caracteres das observações.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `void`
+
+#### Future<void> _loadScheduledMedication()
+Carrega os dados do medicamento agendado (`ScheduledMedication`) usando o `scheduledMedicationId` do objeto `TodayDose`. Preenche campos do formulário, data de início/fim, observações e estado de edição única (`isEditedSingle`).
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<void>`
+
+#### void dispose()
+Libera os controladores (`TextEditingController`) usados pelo formulário para evitar vazamentos de memória.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `void`
+
+#### void _updateMedication()
+Valida os campos do formulário (dose, intervalo, datas) e exibe o diálogo de confirmação para escolher se a alteração será aplicada em apenas um horário ou em todo o agendamento.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `void`
+
+#### void _showEditConfirmationDialog()
+Exibe um `AlertDialog` perguntando ao usuário se deseja aplicar as alterações apenas para este horário ou para todos os horários futuros do medicamento.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `void`
+
+#### void _confirmEditSingle()
+Confirma a edição apenas para o horário específico selecionado. Chama `updateSpecificDose` do `SchedulesController` e exibe mensagens de sucesso ou erro.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `void`
+
+#### void _confirmEditAll()
+Confirma a edição para todos os horários futuros do medicamento. Chama `_performActualUpdate` para atualizar o `ScheduledMedication` completo.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `void`
+
+#### Future<void> _performActualUpdate()
+Atualiza o `ScheduledMedication` com os novos valores de dose, intervalo, observações e datas, aplicando alterações em todo o agendamento.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<void>`
+
+#### Future<void> _selectTime()
+Exibe o seletor de horário (`showTimePicker`) e atualiza `_selectedTime` com o valor selecionado.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<void>`
+
+#### Future<void> _selectEndDate()
+Exibe o seletor de data para a data de fim do tratamento e atualiza `_dataFim`.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<void>`
+
+#### Widget _buildDoseAndTimeRow()
+Renderiza os campos **Dose** e **Hora de Início** lado a lado, com validação da dose.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
+
+#### Widget _buildTimePicker(String label, String value, VoidCallback onTap)
+Renderiza um campo de seleção de horário com estilo customizado.
+
+**Entrada:**  
+- `label (String)`: Texto do label do campo.  
+- `value (String)`: Valor exibido no campo.  
+- `onTap (VoidCallback)`: Callback ao tocar no campo.  
+**Retorno:** `Widget`
+
+#### Widget _buildDurationSelector()
+Renderiza os campos de **Data Início**, **Data Fim** e checkbox **Para Sempre**, considerando se a edição é única ou geral.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
+
+#### Widget _buildObservationField()
+Renderiza o campo de observações com contador de caracteres e validação de limite máximo.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
+
+#### Widget _buildWarningBanner()
+Exibe um banner de aviso quando o horário está marcado como edição única (`isEditedSingle`), informando que alterações não podem afetar intervalo ou duração.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
 
 ---
 
@@ -60,12 +265,78 @@ Lista todos os agendamentos ativos e concluídos.
 ---
 
 ### AddMedicationScreen / _AddMedicationScreenState
-Tela para cadastrar novos medicamentos.
+Tela responsável por adicionar um novo medicamento ao sistema, permitindo definir nome, tipo, estoque, observações e imagem do medicamento.
 
-**Funções:**
-- Campos: nome, dosagem, tipo e quantidade.
-- Salva via `MedicationController`.
-- Exibe feedback visual com SnackBars.
+**Principais métodos e descrições**
+
+#### void initState()
+Adiciona listener ao campo de observações para atualizar a contagem de caracteres em tempo real.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `void`
+
+#### void dispose()
+Libera os controladores (`TextEditingController`) do formulário para evitar vazamentos de memória.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `void`
+
+#### Future<void> _pickImage(ImageSource source)
+Abre o seletor de imagem (`ImagePicker`) a partir da câmera ou galeria, salva a imagem no diretório seguro do app e atualiza `_imageFile` e `_savedImagePath`.
+
+**Entrada:**  
+- `source (ImageSource)`: Fonte da imagem (câmera ou galeria).  
+**Retorno:** `Future<void>`
+
+#### void _showImageSourceActionSheet()
+Exibe um modal (`BottomSheet`) permitindo que o usuário escolha entre abrir a galeria ou câmera para selecionar uma imagem.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `void`
+
+#### Future<void> _saveMedication()
+Valida os campos do formulário e cria um objeto `Medication`. Chama `addNewMedication` do `MedicationController`. Mostra mensagens de sucesso ou erro e navega de acordo com `showMedicationListScreen`.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<void>`
+
+#### Widget _buildImagePicker()
+Renderiza o componente para adicionar ou exibir a foto do medicamento. Exibe ícone e instrução caso nenhuma imagem esteja selecionada.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
+
+#### Widget _buildTypeAndStockFields()
+Renderiza os campos **Tipo do Medicamento** (Dropdown) e **Estoque** (TextField) lado a lado com validação.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
+
+#### Widget _buildObservationField()
+Renderiza o campo de observações do medicamento com contador de caracteres e validação de limite máximo.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
+
+#### Widget _buildTextField({required TextEditingController controller, required String label, required String hint, String? suffixText, TextInputType keyboardType, String? Function(String?)? validator})
+Cria um `TextFormField` customizado com estilo consistente para os formulários do app.
+
+**Entrada:**  
+- `controller (TextEditingController)`: Controlador do campo.  
+- `label (String)`: Label do campo.  
+- `hint (String)`: Placeholder do campo.  
+- `suffixText (String?)`: Texto opcional exibido à direita do campo.  
+- `keyboardType (TextInputType)`: Tipo de teclado a ser exibido.  
+- `validator (String? Function(String?)?)`: Função de validação do campo.  
+**Retorno:** `Widget`
+
+#### InputDecoration _inputDecoration({String? hint, String? suffixText})
+Retorna um `InputDecoration` padrão com cores, bordas e preenchimento consistentes com o tema do app.
+
+**Entrada:**  
+- `hint (String?)`: Texto de dica para o campo.  
+- `suffixText (String?)`: Texto opcional à direita do campo.  
+**Retorno:** `InputDecoration`
 
 ---
 
