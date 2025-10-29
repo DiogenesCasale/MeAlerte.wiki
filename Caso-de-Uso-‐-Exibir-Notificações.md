@@ -10,4 +10,4 @@ Sistema.
 - Deve existir agendamentos de medicamentos criados para um ou mais perfis.
 
 ## Pós-condição:
-- O sistema exibe uma notificação na aba de notificações do sistema operacional do celular, com informações de nome do perfil, nome do medicamento, dose e horário.
+- O sistema exibe uma notificação na aba de notificações do sistema operacional do celular, com informações de nome do perfil, nome do medicamento, dose e horário. 
