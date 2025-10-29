@@ -300,7 +300,7 @@ Atualmente o sistema possui sete tabelas: tblMedicamentos, tblMedicamentosAgenda
 
 Abaixo está exemplificado o Diagrama Relacional com as tabelas existentes no sistema: 
 
-<img width="1300" height="1000" alt="DiagramaRelacional" src="https://github.com/user-attachments/assets/4daa0b18-84e0-4b4d-b78f-d3c41f332e81" />
+<img width="1213" height="1158" alt="Diagrama_Relacional" src="https://github.com/user-attachments/assets/6f77478f-7c67-4c30-83b0-fb1a52536615" />
 
 **OBS:** A letra N foi representada pelo asterisco(*) na imagem.
 
