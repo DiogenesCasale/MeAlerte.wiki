@@ -120,7 +120,7 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF16. Listar Dados de Saúde
 
-O sistema apresenta ao usuário na tela de "Dados de Saúde"(Dashboard de Saúde), todos os tipos de dados de saúde  cadastrados do perfil selecionado. Além disso, caso o usuário selecionar algum tipo de dado que contenha mais de um registro, o sistema exibirá um gráfico de linhas para o usuário visualizar as mudanças dos dados ao longo do período.
+O sistema apresenta ao usuário na tela de "Dados de Saúde"(Dashboard de Saúde), todos os tipos de dados de saúde  cadastrados do perfil selecionado. Além disso, caso o usuário selecione algum tipo de dado que contenha mais de um registro, o sistema exibirá um gráfico de linhas para o usuário visualizar as mudanças dos dados ao longo do período.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Listar-Dados-de-Saúde).
 
@@ -155,13 +155,13 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 
 ## RF21. Alterar Tema do Aplicativo
 
-O usuário acessando com um perfil, na tela de "Perfil", acessa a opção "Configurações do App", e em "Aparência", pode alternar entre os temas do aplicativo: claro, escuro e padrão do sistema operacional. O sistema aplica imediatamente o novo estilo visual.
+O usuário acessando com um perfil, na tela "Perfil", acessa a opção "Configurações do App", e em "Aparência", pode alternar entre os temas do aplicativo: claro, escuro e padrão do sistema operacional. O sistema aplica imediatamente o novo estilo visual.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Alterar-Tema-do-Aplicativo).
 
 
 ## RF22. Exibir Notificações
 
-O sistema exibe mensagens de lembretes dos agendamentos de medicamentos nas notificações do celular do usuário (caso o usuário permitir a exibição de notificações do aplicativo). As notificações terão o texto do lembrete composto pelo nome do perfil, medicamento, dose e horário respectivo do agendamento.
+O sistema exibe mensagens de lembretes dos agendamentos de medicamentos nas notificações do celular do usuário (caso o usuário permita a exibição de notificações do aplicativo). As notificações terão o texto do lembrete composto pelo nome do perfil, medicamento, dose e horário respectivo do agendamento.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Exibir-Notificações).
