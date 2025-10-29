@@ -86,14 +86,14 @@ sequenceDiagram
         TelaInicial->>+MedicationController: 4. deleteMedication(id)
         
         MedicationController->>+DatabaseController: 5. Obtém instância do banco
-        DatabaseController->>+BancoDeDados: 6. Executa exclusão (UPDATE/DELETE)
+        DatabaseController->>+BancoDeDados: 6. Executa exclusão
         BancoDeDados-->>-DatabaseController: 7. Retorna sucesso
         DatabaseController-->>-MedicationController: 8. Confirmação da exclusão
 
         MedicationController->>MedicationController: 9. fetchAllMedications()
         
         MedicationController->>+DatabaseController: 10. Solicita lista atualizada
-        DatabaseController->>+BancoDeDados: 11. Executa consulta (SELECT *)
+        DatabaseController->>+BancoDeDados: 11. Executa consulta
         BancoDeDados-->>-DatabaseController: 12. Retorna nova lista de medicamentos
         DatabaseController-->>-MedicationController: 13. Entrega lista atualizada
         
