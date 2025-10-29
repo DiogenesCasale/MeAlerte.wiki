@@ -341,29 +341,283 @@ Retorna um `InputDecoration` padrão com cores, bordas e preenchimento consisten
 ---
 
 ### EditMedicationScreen / _EditMedicationScreenState
-Tela para editar medicamentos cadastrados.
 
-**Funções:**
-- Carrega dados existentes e salva alterações.
-- Usa `MedicationController` para persistência.
+Tela responsável por editar um medicamento existente no sistema, permitindo alterar nome, tipo, estoque, observações e imagem do medicamento. Pode redirecionar para a lista de medicamentos após salvar alterações, dependendo do parâmetro `showMedicationListScreen`.
+
+**Principais métodos e descrições**
+
+#### void initState()
+
+Preenche os campos do formulário com os dados existentes do medicamento, carrega a imagem caso exista e adiciona listener ao campo de observações para atualizar a contagem de caracteres em tempo real.
+
+**Entrada:** Nenhuma.
+**Retorno:** `void`
+
+#### void dispose()
+
+Libera os controladores (`TextEditingController`) do formulário para evitar vazamentos de memória.
+
+**Entrada:** Nenhuma.
+**Retorno:** `void`
+
+#### Future<void> _pickImage(ImageSource source)
+
+Abre o seletor de imagem (`ImagePicker`) a partir da câmera ou galeria, copia a imagem para o diretório seguro do app e atualiza `_imageFile` e `_savedImagePath`.
+
+**Entrada:**
+
+* `source (ImageSource)`: Fonte da imagem (câmera ou galeria).
+  **Retorno:** `Future<void>`
+
+#### void _showImageSourceActionSheet()
+
+Exibe um modal (`BottomSheet`) permitindo que o usuário escolha entre abrir a galeria, câmera ou remover a imagem existente.
+
+**Entrada:** Nenhuma.
+**Retorno:** `void`
+
+#### Future<void> _updateMedication()
+
+Valida os campos do formulário e atualiza o objeto `Medication` com os novos valores. Chama `updateMedication` do `MedicationController`, exibe mensagens de sucesso ou erro e navega de acordo com `showMedicationListScreen`.
+
+**Entrada:** Nenhuma.
+**Retorno:** `Future<void>`
+
+#### Widget _buildImagePicker()
+
+Renderiza o componente para adicionar, exibir ou remover a foto do medicamento. Exibe ícone e instrução caso nenhuma imagem esteja selecionada.
+
+**Entrada:** Nenhuma.
+**Retorno:** `Widget`
+
+#### Widget _buildTypeAndStockFields()
+
+Renderiza os campos **Tipo do Medicamento** (Dropdown) e **Estoque** (TextField) lado a lado com validação.
+
+**Entrada:** Nenhuma.
+**Retorno:** `Widget`
+
+#### Widget _buildObservationField()
+
+Renderiza o campo de observações do medicamento com contador de caracteres e validação de limite máximo de 250 caracteres.
+
+**Entrada:** Nenhuma.
+**Retorno:** `Widget`
+
+#### Widget _buildTextField({required TextEditingController controller, required String label, required String hint, String? suffixText, TextInputType keyboardType, String? Function(String?)? validator})
+
+Cria um `TextFormField` customizado com estilo consistente para os formulários do app.
+
+**Entrada:**
+
+* `controller (TextEditingController)`: Controlador do campo.
+* `label (String)`: Label do campo.
+* `hint (String)`: Placeholder do campo.
+* `suffixText (String?)`: Texto opcional exibido à direita do campo.
+* `keyboardType (TextInputType)`: Tipo de teclado a ser exibido.
+* `validator (String? Function(String?)?)`: Função de validação do campo.
+  **Retorno:** `Widget`
+
+#### InputDecoration _inputDecoration({String? hint, String? suffixText})
+
+Retorna um `InputDecoration` padrão com cores, bordas e preenchimento consistentes com o tema do app.
+
+**Entrada:**
+
+* `hint (String?)`: Texto de dica para o campo.
+* `suffixText (String?)`: Texto opcional à direita do campo.
+  **Retorno:** `InputDecoration`
 
 ---
 
 ### MedicationListScreen
-Exibe a lista de medicamentos cadastrados.
 
-**Funções:**
-- Mostra informações resumidas (nome, estoque, tipo).
-- Acesso rápido para editar ou excluir.
+Tela responsável por exibir a lista de medicamentos cadastrados no sistema. Permite pesquisar, adicionar, editar e excluir medicamentos, além de acessar ações rápidas para agendamentos e reposições.
+
+**Principais métodos e descrições**
+
+#### Widget build(BuildContext context)
+
+Constrói a tela principal, incluindo AppBar (opcional), campo de pesquisa, lista de medicamentos agrupados por letra inicial, e FloatingActionButton com ações rápidas.
+
+**Entrada:** `BuildContext context`
+**Retorno:** `Widget`
+
+#### Widget _buildMedicationGroup(String letter, List<Medication> medications)
+
+Renderiza um grupo de medicamentos agrupados pela primeira letra do nome, com header e lista de itens.
+
+**Entrada:**
+
+* `letter (String)`: Letra inicial do grupo.
+* `medications (List<Medication>)`: Lista de medicamentos pertencentes ao grupo.
+  **Retorno:** `Widget`
+
+#### Widget _buildMedicationItemCard(Medication medication)
+
+Renderiza o card individual de cada medicamento, exibindo imagem ou ícone, nome, estoque, observações e opções de editar ou excluir.
+
+**Entrada:**
+
+* `medication (Medication)`: Objeto medicamento a ser exibido.
+  **Retorno:** `Widget`
+
+#### IconData _getMedicationIcon(MedicationType type)
+
+Retorna o ícone padrão para o tipo de medicamento caso não haja imagem.
+
+**Entrada:**
+
+* `type (MedicationType)`: Tipo do medicamento.
+  **Retorno:** `IconData`
+
+#### void _clearSearch()
+
+Limpa o campo de pesquisa e reinicia a lista de medicamentos exibida.
+
+**Entrada:** Nenhuma.
+**Retorno:** `void`
+
+#### void _confirmDelete(Medication medication)
+
+Exibe um diálogo de confirmação para excluir um medicamento e lida com diferentes resultados de exclusão, exibindo mensagens apropriadas.
+
+**Entrada:**
+
+* `medication (Medication)`: Objeto medicamento a ser excluído.
+  **Retorno:** `void`
 
 ---
 
 ### AddProfileScreen / _AddProfileScreenState
-Tela para criar novos perfis de usuários (pacientes).
 
-**Funções:**
-- Campos: nome, idade, gênero, foto.
-- Salva via `ProfileController`.
+Tela responsável por criar um novo perfil de usuário no aplicativo, permitindo definir nome, data de nascimento, gênero, foto, mensagem de compartilhamento e marcar o perfil como padrão.
+
+**Principais métodos e descrições**
+
+#### void dispose()
+
+Libera os controladores (`TextEditingController`) utilizados no formulário para evitar vazamentos de memória.
+
+**Entrada:** Nenhuma.
+**Retorno:** `void`
+
+#### Widget build(BuildContext context)
+
+Constrói a interface da tela incluindo AppBar, formulário com foto do perfil, campos (nome, data de nascimento, gênero, mensagem de compartilhamento), botões de ação e integração com o `ProfileController` via `Get.find()`.
+
+**Entrada:**
+
+* `context (BuildContext)`: Contexto atual do widget.
+  **Retorno:** `Widget`
+
+#### Widget _buildPhotoSection(ProfileController controller)
+
+Renderiza a seção de foto do perfil com `ProfileImageWidget` e botão para adicionar/alterar a imagem. Abre o modal de seleção de imagem ao tocar.
+
+**Entrada:**
+
+* `controller (ProfileController)`: Instância do controller de perfis obtida via `Get.find()`.
+  **Retorno:** `Widget`
+
+#### Widget _buildFormFields()
+
+Renderiza os campos do formulário: Nome (obrigatório), Data de Nascimento (opcional), Switch de Perfil Padrão, Gênero (Dropdown), Mensagem de Compartilhamento (obrigatória) e botões de inserção de variáveis para a mensagem.
+
+**Entrada:** Nenhuma.
+**Retorno:** `Widget`
+
+#### void _inserirVariavel(String variavel)
+
+Insere uma variável (placeholder) na posição atual do cursor dentro do campo de mensagem de compartilhamento, preservando a seleção do texto e posicionando o cursor após a variável inserida.
+
+**Entrada:**
+
+* `variavel (String)`: Texto da variável a ser inserida.
+  **Retorno:** `void`
+
+#### Widget _buildActionButtons(ProfileController controller)
+
+Renderiza os botões de ação para salvar o perfil e cancelar. O botão de salvar é reativo ao estado `isLoading` do controller e exibe um `CircularProgressIndicator` quando em carregamento.
+
+**Entrada:**
+
+* `controller (ProfileController)`: Instância do controller de perfis.
+  **Retorno:** `Widget`
+
+#### Future<void> _selectImage(ProfileController controller)
+
+Exibe um `ModalBottomSheet` com opções para escolher imagem da galeria ou câmera. Chama `_pickImage` conforme a escolha.
+
+**Entrada:**
+
+* `controller (ProfileController)`: Instância do controller de perfis (não obrigatório para a lógica de seleção, mas passado para consistência com a UI).
+  **Retorno:** `Future<void>`
+
+#### Future<void> _pickImage(ImageSource source)
+
+Abre o `ImagePicker` para selecionar imagem da câmera ou galeria, comprime e redimensiona a imagem, copia o arquivo para o diretório seguro do app e atualiza `_imagePath` com o caminho salvo.
+
+**Entrada:**
+
+* `source (ImageSource)`: Fonte da imagem (câmera ou galeria).
+  **Retorno:** `Future<void>`
+
+#### Future<void> _selectDate()
+
+Abre um `showDatePicker` configurado para o locale pt-BR para selecionar a data de nascimento. Valida limites (1900 até hoje) e atualiza `_dataNascimento` com a data escolhida.
+
+**Entrada:** Nenhuma.
+**Retorno:** `Future<void>`
+
+#### Future<void> _saveProfile(ProfileController controller)
+
+Valida o formulário, converte a data de nascimento para ISO se presente, cria um objeto `Profile` com os dados preenchidos (`nome`, `dataNascimento`, `genero`, `caminhoImagem`, `perfilPadrao`, `mensagemCompartilhar`) e chama `controller.createProfile(profile)`. Se a criação for bem-sucedida, fecha a tela atual com `Get.back()`.
+
+**Entrada:**
+
+* `controller (ProfileController)`: Instância do controller responsável por criar o perfil.
+  **Retorno:** `Future<void>`
+
+---
+
+**Campos/variáveis de estado importantes**
+
+* `_formKey (GlobalKey<FormState>)`: Chave do formulário para validação.
+* `_nomeController (TextEditingController)`: Controlador do campo Nome.
+* `_mensagemCompartilharController (TextEditingController)`: Controlador do campo Mensagem de Compartilhamento, inicializado com `defaultMessageTemplate`.
+* `_dataNascimento (DateTime?)`: Data de nascimento selecionada (opcional).
+* `_selectedGenero (String?)`: Gênero selecionado (opcional).
+* `_imagePath (String?)`: Caminho local da imagem do perfil salva.
+* `_perfilPadrao (bool)`: Indica se o perfil será definido como padrão.
+* `_generos (List<String>)`: Lista de opções de gênero (`['Masculino', 'Feminino', 'Outro']`).
+
+---
+
+**Validações e comportamentos relevantes**
+
+* Nome: obrigatório, mínimo de 2 caracteres.
+* Data de Nascimento: opcional, não pode ser uma data futura.
+* Gênero: opcional (select).
+* Mensagem de Compartilhamento: obrigatória (não pode ficar vazia).
+* Seleção de imagem: imagem é salva no diretório de documentos do app com compressão/limite de largura.
+* Ao salvar, a data é convertida para ISO (`toIso8601String`) quando presente.
+
+---
+
+**Observações de implementação**
+
+* Usa `Get` para navegação e acesso ao `ProfileController`.
+* `ProfileImageWidget` é utilizado para exibir/editar a foto do perfil.
+* `WidgetsDefault` provê helpers reutilizáveis para construção de campos (text, date, etc.).
+* `variaveis` contém placeholders que podem ser inseridos na mensagem de compartilhamento via `ActionChip`.
+
+---
+
+**Retornos/respostas de métodos externos esperadas**
+
+* `controller.createProfile(profile)` deve retornar um `bool` indicando sucesso (`true`) ou falha (`false`).
+* `WidgetsDefault.buildTextField` / `buildDateField` devem seguir as convenções de validação e receber `validator` quando necessário.
 
 ---
 
@@ -377,69 +631,777 @@ Tela para editar perfis existentes.
 ---
 
 ### ProfileListScreen
-Lista todos os perfis cadastrados.
 
-**Funções:**
-- Exibe cartões de perfis.
-- Opções para editar ou deletar.
+Tela responsável por **listar e gerenciar os perfis de usuário** do aplicativo.  
+Permite visualizar o perfil atual, alternar entre perfis existentes, criar novos, editar ou excluir perfis.  
+É acessível via **GetX** e utiliza o `ProfileController` para controle de estado reativo.
+
+
+**Principais métodos e descrições**
+
+#### Widget build(BuildContext context)
+
+Constrói toda a interface da tela, incluindo a AppBar, o corpo com o cabeçalho e a lista de perfis, além do botão flutuante para adicionar novos perfis.  
+Utiliza `Obx` para atualizar automaticamente a interface sempre que os dados do controlador (`ProfileController`) mudam.
+
+**Entrada:**
+- `context (BuildContext)`: Contexto atual da árvore de widgets.
+
+**Retorno:** `Widget`
+
+
+#### Widget _buildCurrentProfileHeader(ProfileController controller)
+
+Renderiza o **cabeçalho da tela**, mostrando o perfil atualmente selecionado.  
+Exibe nome, idade e imagem do perfil ativo, ou uma mensagem caso nenhum perfil esteja selecionado.  
+Inclui também ícone de confirmação para o perfil atual.
+
+**Entrada:**
+- `controller (ProfileController)`: Controlador responsável por gerenciar o perfil ativo.
+
+**Retorno:** `Widget`
+
+
+#### Widget _buildProfilesList(ProfileController controller)
+
+Gera a **lista de todos os perfis** cadastrados no sistema.  
+Caso não existam perfis, exibe o estado vazio (`_buildEmptyState()`).  
+Utiliza `ListView.separated` para renderizar cada item com espaçamento uniforme.
+
+**Entrada:**
+- `controller (ProfileController)`: Controlador responsável por prover a lista de perfis.
+
+**Retorno:** `Widget`
+
+
+#### Widget _buildProfileCard(dynamic profile, bool isCurrentProfile, ProfileController controller)
+
+Cria um **cartão individual de perfil**, exibindo nome, idade, imagem e status (atual ou padrão).  
+Inclui menu de opções (`PopupMenuButton`) para **selecionar**, **editar** ou **excluir** perfis, com restrições quando há apenas um perfil.
+
+**Entrada:**
+- `profile (dynamic)`: Objeto representando o perfil.
+- `isCurrentProfile (bool)`: Indica se o perfil exibido é o atualmente ativo.
+- `controller (ProfileController)`: Controlador usado para manipular seleção e exclusão.
+
+**Retorno:** `Widget`
+
+
+#### Widget _buildEmptyState()
+
+Renderiza a tela exibida quando **não há perfis cadastrados**.  
+Inclui ícone ilustrativo, mensagem explicativa e botão para criar o primeiro perfil.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
 
 ---
 
 ### HealthDataDetailScreen
-Tela para visualizar detalhes de dados de saúde registrados.
 
-**Funções:**
-- Mostra gráficos e métricas.
-- Acesso via `HealthDataController`.
+Tela responsável por exibir **detalhes de dados de saúde** de um tipo específico (`HealthDataType`).  
+Apresenta um gráfico de linha com os últimos registros, lista histórica dos dados e permite **editar ou excluir** cada registro individualmente.  
+Utiliza **GetX** para controle de estado e reatividade através do `HealthDataController`.
+
+**Principais métodos e descrições**
+
+#### Widget build(BuildContext context)
+
+Constrói a interface principal da tela, incluindo AppBar, gráfico de linha com últimos registros, cabeçalho de histórico e lista de registros.  
+Filtra os dados pelo `dataType` fornecido e ordena do mais recente para o mais antigo.  
+
+**Entrada:**
+- `context (BuildContext)`: Contexto atual da árvore de widgets.
+
+**Retorno:** `Widget`
+
+#### Widget _buildLineChart(List<HealthData> data)
+
+Renderiza o **gráfico de linha** usando `LineChart`.  
+Mostra os últimos 30 registros do tipo de dado selecionado. Para `pressaoArterial`, exibe também a linha diastólica.  
+Caso haja menos de 2 pontos de dados, exibe uma mensagem de dados insuficientes.
+
+**Entrada:**
+- `data (List<HealthData>)`: Lista de registros de saúde filtrados pelo tipo.
+
+**Retorno:** `Widget`
+
+#### LineChartBarData _createLineBar(List<FlSpot> spots, Color color)
+
+Cria e configura uma **linha do gráfico** (`LineChartBarData`) com cor, espessura, curvas e área preenchida abaixo da linha.
+
+**Entrada:**
+- `spots (List<FlSpot>)`: Pontos que formarão a linha.
+- `color (Color)`: Cor da linha e da área abaixo dela.
+
+**Retorno:** `LineChartBarData`
+
+#### Widget leftTitleWidgets(double value, TitleMeta meta)
+
+Renderiza os **rótulos do eixo Y** do gráfico, convertendo valores para inteiro e aplicando estilo consistente com o tema.
+
+**Entrada:**
+- `value (double)`: Valor do eixo Y a ser exibido.
+- `meta (TitleMeta)`: Meta informações fornecidas pelo gráfico.
+
+**Retorno:** `Widget`
+
+#### Widget _buildHealthDataItem(HealthData data, BuildContext context)
+
+Renderiza cada item da **lista de registros de saúde**, exibindo valor, data e opções de menu (`PopupMenuButton`) para editar ou excluir o registro.
+
+**Entrada:**
+- `data (HealthData)`: Objeto com os dados do registro.
+- `context (BuildContext)`: Contexto atual da árvore de widgets.
+
+**Retorno:** `Widget`
+
+#### void _showDeleteDialog(HealthData data, BuildContext context)
+
+Exibe um **diálogo de confirmação** antes de excluir um registro.  
+Chama `deleteHealthData` do `HealthDataController` se o usuário confirmar a exclusão.
+
+**Entrada:**
+- `data (HealthData)`: Registro de saúde a ser excluído.
+- `context (BuildContext)`: Contexto atual da árvore de widgets.
+
+**Retorno:** `void`
+
+**Comportamentos adicionais:**
+- O botão de voltar (`IconButton`) retorna à tela anterior via `Get.back()`.
+- O gráfico exibe tooltip ao tocar nos pontos, mostrando valor e data do registro.
+- A lista histórica mostra até todos os registros do tipo, permitindo edição e exclusão individuais.
+- Cores, fontes e estilos seguem o tema do aplicativo (`textColor`, `primaryColor`, `scaffoldBackgroundColor`).
 
 ---
 
 ### AddHealthDataScreen / _AddHealthDataScreenState
-Tela para adicionar novos dados de saúde (ex: pressão, glicose).
+
+Tela responsável por **adicionar novos registros de dados de saúde** para o perfil ativo.  
+Permite selecionar o tipo de dado, informar valores, data e hora da medição, adicionar observações e salvar no sistema.  
+Suporta diferentes tipos de dados, incluindo **pressão arterial**, que possui campos sistólica e diastólica separados.
+
+**Principais métodos e descrições**
+
+#### Widget build(BuildContext context)
+
+Constrói a interface principal da tela, incluindo AppBar, formulário com campos dinâmicos e botão de salvar.  
+Exibe os campos corretos dependendo do tipo de dado selecionado e utiliza `SingleChildScrollView` para compatibilidade com telas menores.
+
+**Entrada:**
+- `context (BuildContext)`: Contexto atual da árvore de widgets.
+
+**Retorno:** `Widget`
+
+#### Widget _buildTypeSelector()
+
+Renderiza o **seletor de tipo de dado** (`DropdownButtonFormField`).  
+Ao alterar o tipo, limpa os campos de valor correspondentes.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
+
+#### Widget _buildValueInputs()
+
+Renderiza os **campos de entrada de valor** dependendo do tipo selecionado:  
+- Para **pressão arterial**, exibe campos para sistólica e diastólica.  
+- Para outros tipos, exibe um único campo com unidade e ícone apropriado.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
+
+#### Widget _buildDateTimeSelector()
+
+Renderiza os campos de **data e hora** da medição.  
+Permite escolher data via `showDatePicker` e hora via `showTimePicker`.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
+
+#### Widget _buildObservationField()
+
+Renderiza o campo de **observações opcionais** com limite de 200 caracteres.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
+
+#### Widget _buildSaveButton()
+
+Renderiza o **botão de salvar** com feedback visual de carregamento (`_isLoading`).  
+Chama `_saveHealthData` ao ser pressionado.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Widget`
+
+#### IconData _getIconForType(HealthDataType type)
+
+Retorna o **ícone apropriado** para cada tipo de dado de saúde.
+
+**Entrada:**
+- `type (HealthDataType)`: Tipo de dado selecionado.
+
+**Retorno:** `IconData`
+
+#### Future<void> _selectDate()
+
+Abre um **seletor de data** (`showDatePicker`) e atualiza `_selectedDate` com a data escolhida.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<void>`
+
+#### Future<void> _selectTime()
+
+Abre um **seletor de hora** (`showTimePicker`) e atualiza `_selectedTime` com a hora escolhida.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<void>`
+
+#### Future<void> _saveHealthData()
+
+Valida o formulário, cria um objeto `HealthData` com os valores informados e chama `addHealthData` do `HealthDataController`.  
+Exibe mensagens de sucesso ou erro usando `ToastService`.  
+Suporta campos específicos para pressão arterial e outros tipos de dados.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `Future<void>`
+
+#### void dispose()
+
+Libera todos os controladores de texto (`TextEditingController`) para evitar vazamento de memória.
+
+**Entrada:** Nenhuma.  
+**Retorno:** `void`
+
+**Comportamentos adicionais:**
+- O botão de voltar (`IconButton`) retorna à tela anterior via `Get.back()`.
+- Todos os campos seguem estilo consistente com o tema do app (`textColor`, `primaryColor`, `surfaceColor`).
+- O formulário valida entradas numéricas e campos obrigatórios.
+- Campos de data e hora inicializam com valores atuais (`DateTime.now()`, `TimeOfDay.now()`).
 
 ---
 
 ### EditHealthDataScreen / _EditHealthDataScreenState
-Permite editar dados de saúde existentes.
+
+Tela responsável por **editar um registro existente de dados de saúde**.  
+Permite atualizar valores, data, hora e observações de um registro selecionado. Suporta todos os tipos de dados, incluindo **pressão arterial** com campos sistólica e diastólica.
+
+**Principais métodos e descrições**
+
+#### Widget build(BuildContext context)
+
+Constrói a interface principal da tela, incluindo AppBar, formulário com campos preenchidos com os dados atuais e botão de salvar alterações.  
+Exibe campos corretos dependendo do tipo de dado selecionado e usa `SingleChildScrollView` para compatibilidade com telas menores.
+
+**Entrada:**
+- `context (BuildContext)`: Contexto atual da árvore de widgets.
+
+**Retorno:** `Widget`
+
+#### void _initializeData()
+
+Inicializa os controladores e variáveis de estado com os valores do `HealthData` passado.  
+Configura:
+- Tipo de dado selecionado (`_selectedType`)
+- Data e hora do registro
+- Valores dos campos (sistólica, diastólica ou único valor)
+- Observações
+
+**Entrada:** Nenhuma  
+**Retorno:** `void`
+
+#### Widget _buildTypeInfo()
+
+Exibe um **resumo do tipo de dado** selecionado, com ícone e label.  
+Este campo é apenas informativo e não é editável.
+
+**Entrada:** Nenhuma  
+**Retorno:** `Widget`
+
+#### Widget _buildValueInputs()
+
+Renderiza os **campos de valor** para edição.  
+- Para **pressão arterial**, exibe campos sistólica e diastólica.  
+- Para outros tipos, exibe um único campo com unidade e ícone.
+
+**Entrada:** Nenhuma  
+**Retorno:** `Widget`
+
+#### Widget _buildDateTimeSelector()
+
+Renderiza os campos de **data e hora** da medição, permitindo alteração via `showDatePicker` e `showTimePicker`.
+
+**Entrada:** Nenhuma  
+**Retorno:** `Widget`
+
+#### Widget _buildObservationField()
+
+Renderiza o campo de **observações opcionais** com limite de 200 caracteres.
+
+**Entrada:** Nenhuma  
+**Retorno:** `Widget`
+
+#### Widget _buildSaveButton()
+
+Renderiza o **botão de salvar alterações** com feedback visual de carregamento (`_isLoading`).  
+Chama `_updateHealthData` ao ser pressionado.
+
+**Entrada:** Nenhuma  
+**Retorno:** `Widget`
+
+#### IconData _getIconForType(HealthDataType type)
+
+Retorna o **ícone apropriado** para cada tipo de dado de saúde.
+
+**Entrada:**
+- `type (HealthDataType)`: Tipo de dado selecionado
+
+**Retorno:** `IconData`
+
+#### Future<void> _selectDate()
+
+Abre um **seletor de data** (`showDatePicker`) e atualiza `_selectedDate` com a data escolhida.
+
+**Entrada:** Nenhuma  
+**Retorno:** `Future<void>`
+
+#### Future<void> _selectTime()
+
+Abre um **seletor de hora** (`showTimePicker`) e atualiza `_selectedTime` com a hora escolhida.
+
+**Entrada:** Nenhuma  
+**Retorno:** `Future<void>`
+
+#### Future<void> _updateHealthData()
+
+Valida o formulário, atualiza o objeto `HealthData` com os valores informados e chama `updateHealthData` do `HealthDataController`.  
+Exibe mensagens de sucesso ou erro usando `ToastService`.  
+Suporta campos específicos para **pressão arterial** e outros tipos de dados.
+
+**Entrada:** Nenhuma  
+**Retorno:** `Future<void>`
+
+#### void dispose()
+
+Libera todos os controladores de texto (`TextEditingController`) para evitar vazamento de memória.
+
+**Entrada:** Nenhuma  
+**Retorno:** `void`
+
+**Comportamentos adicionais:**
+- Botão de voltar (`IconButton`) retorna à tela anterior via `Get.back()`.
+- Campos de formulário iniciam preenchidos com os dados existentes do registro.
+- O formulário valida entradas numéricas e campos obrigatórios.
+- Campos de data e hora inicializam com valores do registro original.
+- Todos os campos seguem o estilo do app (`textColor`, `primaryColor`, `surfaceColor`).
 
 ---
 
 ### HealthDataDashboardScreen
-Painel com resumo visual dos principais dados de saúde.
+
+Tela principal de **dashboard de saúde**, exibindo um resumo dos registros de dados de saúde do usuário.  
+Permite visualizar os últimos valores de cada tipo de dado, gráficos de evolução e navegar para detalhes ou adicionar novos registros.
+
+**Herança:** `GetView<HealthDataController>`
+
+#### Widget build(BuildContext context)
+
+Constrói a interface principal da tela.  
+- Chama `controller.loadHealthData()` após a construção da tela para garantir que os dados sejam carregados.
+- Exibe:
+  - Um `AppBar` com título, botão de voltar e estilo transparente.
+  - Corpo (`body`) que reage às mudanças no `controller.healthDataList` usando `Obx`.
+  - Um `FloatingActionButton` para adicionar um novo registro.
+
+**Entrada:**
+- `context (BuildContext)`: Contexto atual da árvore de widgets.
+
+**Retorno:** `Widget`
+
+#### Widget _buildDashboardBody()
+
+Constrói a lista de **cards de cada tipo de dado de saúde**.  
+- Para cada `HealthDataType`, filtra os registros correspondentes e ordena do mais recente para o mais antigo.
+- Chama `_buildHealthCategoryCard` para renderizar cada card.
+
+**Entrada:** Nenhuma  
+**Retorno:** `Widget`
+
+#### Widget _buildHealthCategoryCard(HealthDataType type, List<HealthData> data)
+
+Renderiza um **card resumido de um tipo de dado de saúde**.  
+- Mostra o último valor registrado e data/hora do registro.
+- Se houver dados, exibe também um gráfico de evolução (sparkline) com os últimos 7 registros.
+- Se não houver dados, exibe mensagem de estado vazio e instrução para adicionar o primeiro registro.
+- Ao tocar no card:
+  - Se houver dados, navega para `HealthDataDetailScreen`.
+  - Se não houver dados, navega para `AddHealthDataScreen`.
+
+**Entrada:**
+- `type (HealthDataType)`: Tipo de dado a ser exibido.
+- `data (List<HealthData>)`: Lista de registros do tipo.
+
+**Retorno:** `Widget`
+
+#### Widget _buildSparklineChart(List<HealthData> data)
+
+Gera um **gráfico de linha simples** usando `fl_chart` para mostrar a evolução dos últimos 7 registros.  
+- Para pressão arterial, utiliza o valor sistólico.
+- Para outros tipos, utiliza o valor único do registro.
+- Retorna `SizedBox.shrink()` se houver menos de 2 pontos para o gráfico.
+
+**Entrada:**
+- `data (List<HealthData>)`: Lista de registros para o gráfico.
+
+**Retorno:** `Widget`
+
+#### IconData _getIconForType(HealthDataType type)
+
+Retorna o **ícone apropriado** para cada tipo de dado de saúde.
+
+**Entrada:**
+- `type (HealthDataType)`: Tipo de dado a ser exibido.
+
+**Retorno:** `IconData`
+
+#### Widget _buildEmptyState()
+
+Exibe um **estado vazio** quando não há registros de saúde.  
+- Mostra ícone, mensagem explicativa e botão para adicionar o primeiro registro.
+
+**Entrada:** Nenhuma  
+**Retorno:** `Widget`
+
 
 ---
 
 ### AddEditAnnotationScreen / _AddEditAnnotationScreenState
-Tela para adicionar ou editar anotações relacionadas a medicamentos ou eventos.
+
+Tela responsável por adicionar ou editar uma anotação do usuário no sistema. Permite criar uma nova anotação ou editar uma existente, validando o conteúdo e salvando através do AnnotationController. Após salvar, exibe mensagens de sucesso ou erro usando o ToastService.
+
+**Principais métodos e descrições**
+
+#### void initState()
+Preenche o campo de texto com a anotação existente caso a tela esteja em modo edição.
+
+**Entrada:** Nenhuma.  
+**Retorno:** void
+
+#### void dispose()
+Libera o controlador de texto (_textController) para evitar vazamentos de memória.
+
+**Entrada:** Nenhuma.  
+**Retorno:** void
+
+#### Future<void> _saveAnnotation()
+Valida o formulário e adiciona ou atualiza a anotação dependendo do modo (_isEditing). Mostra feedback ao usuário com mensagens de sucesso ou erro.
+
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void
+
+#### Widget build(BuildContext context)
+Constrói a interface da tela, incluindo AppBar com título e botão de salvar, e o campo de texto para a anotação dentro de um formulário com validação.
+
+**Entrada:** * context (BuildContext): Contexto atual da tela.  
+**Retorno:** Widget
+
+#### TextFormField _textController
+Campo de texto expansível para digitar a anotação, com validação para não permitir valor vazio e estilo consistente com o tema do app.
+
+**Entrada:** Controlador de texto (_textController).  
+**Retorno:** Widget
 
 ---
 
-### AnnotationsListScreen
-Lista de anotações salvas pelo usuário.
+### AnnotationsListScreen / _AnnotationsListScreenState
+
+Tela responsável por exibir a lista de anotações do usuário, permitindo filtrar por datas, criar novas anotações e editar ou excluir as existentes. Utiliza o AnnotationController para gerenciar os dados e ToastService para exibir feedbacks ao usuário.
+
+**Principais métodos e descrições**
+
+#### void initState()
+Define o período inicial de filtro de datas e carrega as anotações aplicando o filtro padrão (mês atual).
+
+**Entrada:** Nenhuma.  
+**Retorno:** void
+
+#### void _applyDateFilterPreset(DateFilterPreset preset)
+Aplica um filtro de datas pré-definido (hoje, mês atual, últimos 3/6 meses ou ano atual), atualiza o estado e notifica o controller para filtrar as anotações.
+
+**Entrada:** * preset (DateFilterPreset): Preset de filtro de datas a ser aplicado.  
+**Retorno:** void
+
+#### Future<void> _pickDate({required bool isStartDate})
+Abre o seletor de data (DatePicker) para selecionar data inicial ou final do filtro. Ajusta as datas para manter a consistência e atualiza o controller.
+
+**Entrada:** * isStartDate (bool): Define se o seletor é para a data inicial ou final.  
+**Retorno:** Future<void>
+
+#### Widget build(BuildContext context)
+Constrói a interface da tela, incluindo AppBar, filtros de datas, lista de anotações, estado vazio e botão flutuante para criar nova anotação.
+
+**Entrada:** * context (BuildContext): Contexto atual da tela.  
+**Retorno:** Widget
+
+#### Widget _buildPresetFilters()
+Renderiza os filtros de datas pré-definidos como ChoiceChips horizontais para seleção rápida.
+
+**Entrada:** Nenhuma.  
+**Retorno:** Widget
+
+#### Widget _buildPresetChip(String label, DateFilterPreset preset)
+Renderiza um ChoiceChip individual para um filtro de data preset, mostrando se está selecionado ou não.
+
+**Entrada:** * label (String): Texto exibido no chip.  
+* preset (DateFilterPreset): Preset de filtro associado ao chip.  
+**Retorno:** Widget
+
+#### Widget _buildDateFilterSelectors()
+Renderiza os botões de seleção manual de data de início e fim, permitindo ao usuário escolher datas específicas.
+
+**Entrada:** Nenhuma.  
+**Retorno:** Widget
+
+#### Widget _buildDateButton({required String label, required DateTime? date, required VoidCallback onPressed})
+Cria um botão estilizado que exibe uma data e abre o DatePicker ao ser pressionado.
+
+**Entrada:** * label (String): Texto do botão.  
+* date (DateTime?): Data a ser exibida.  
+* onPressed (VoidCallback): Função chamada ao pressionar o botão.  
+**Retorno:** Widget
+
+#### Widget _buildAnnotationCard(Annotation annotation, AnnotationController controller, BuildContext context)
+Renderiza um card individual para cada anotação, mostrando texto, data de criação e opção de excluir. Ao tocar, abre a tela de edição da anotação.
+
+**Entrada:** * annotation (Annotation): Objeto de anotação a ser exibido.  
+* controller (AnnotationController): Controller responsável pelas operações da anotação.  
+* context (BuildContext): Contexto atual da tela.  
+**Retorno:** Widget
+
+#### void _showDeleteDialog(Annotation annotation, AnnotationController controller, BuildContext context)
+Exibe um diálogo de confirmação para excluir a anotação, chamando o controller e mostrando feedback via ToastService.
+
+**Entrada:** * annotation (Annotation): Anotação a ser excluída.  
+* controller (AnnotationController): Controller responsável pela exclusão.  
+* context (BuildContext): Contexto atual da tela.  
+**Retorno:** void
+
+#### Widget _buildEmptyState()
+Renderiza a interface para o estado vazio da lista de anotações, exibindo ícone, título e instruções.
+
+**Entrada:** Nenhuma.  
+**Retorno:** Widget
 
 ---
 
 ### NotificationListScreen
-Tela que exibe o histórico de notificações de lembretes e doses tomadas.
+
+Tela responsável por exibir a lista de notificações do usuário, permitindo marcar como lidas, não lidas ou excluir notificações individuais ou todas de uma vez. Utiliza o NotificationController para gerenciar os dados e ToastService para exibir feedbacks ao usuário.
+
+**Principais métodos e descrições**
+
+#### Widget build(BuildContext context)
+Constrói a interface da tela, incluindo AppBar com ações, lista de notificações com RefreshIndicator e estado de carregamento ou vazio.
+
+**Entrada:** * context (BuildContext): Contexto atual da tela.  
+**Retorno:** Widget
+
+#### Widget _buildEmptyState()
+Renderiza a interface de estado vazio, exibindo ícone, título e mensagem quando não há notificações.
+
+**Entrada:** Nenhuma.  
+**Retorno:** Widget
+
+#### Widget _buildNotificationCard(NotificationModel notification, NotificationController controller)
+Renderiza um card individual para cada notificação, mostrando título, mensagem, data e status de leitura. Permite interações como marcar como lida/não lida e abrir menu de opções.
+
+**Entrada:** * notification (NotificationModel): Objeto de notificação a ser exibido.  
+* controller (NotificationController): Controller responsável pelas operações da notificação.  
+**Retorno:** Widget
+
+#### void _handleMenuAction(String action, NotificationModel notification, NotificationController controller)
+Gerencia as ações do menu popup da notificação, permitindo marcar como lida, não lida ou excluir.
+
+**Entrada:** * action (String): Ação selecionada no menu.  
+* notification (NotificationModel): Notificação alvo da ação.  
+* controller (NotificationController): Controller responsável pelas operações da notificação.  
+**Retorno:** void
+
+#### void _showDeleteDialog(NotificationModel notification, NotificationController controller)
+Exibe um diálogo de confirmação para excluir a notificação, chamando o controller e mostrando feedback via ToastService.
+
+**Entrada:** * notification (NotificationModel): Notificação a ser excluída.  
+* controller (NotificationController): Controller responsável pela exclusão.  
+**Retorno:** void
+
+#### void _showMarkAllAsReadDialog(BuildContext context, NotificationController controller)
+Exibe um diálogo de confirmação para marcar todas as notificações como lidas, atualizando o estado e mostrando feedback via ToastService.
+
+**Entrada:** * context (BuildContext): Contexto atual da tela.  
+* controller (NotificationController): Controller responsável pela ação.  
+**Retorno:** void
+
+#### void _showCleanOldDialog(BuildContext context, NotificationController controller)
+Exibe um diálogo de confirmação para limpar todas as notificações, chamando o controller para realizar a ação.
+
+**Entrada:** * context (BuildContext): Contexto atual da tela.  
+* controller (NotificationController): Controller responsável pela ação.  
+**Retorno:** void
 
 ---
 
 ### SettingsScreen / _SettingsScreenState
-Tela de configurações gerais do aplicativo.
 
-**Funções:**
-- Permite alterar sons, temas e notificações.
-- Controlada por `SettingsController` e `ThemeController`.
+Tela de configurações do aplicativo, permitindo ao usuário gerenciar notificações, aparência (tema) e informações sobre o app, como a versão atual. Utiliza SettingsController e ThemeController para gerenciar os estados e ToastService para feedbacks.
+
+**Principais métodos e descrições**
+
+#### Widget build(BuildContext context)
+Constrói a interface principal da tela, incluindo AppBar, seções de notificações, aparência e sobre, com cards e opções interativas.
+
+**Entrada:** * context (BuildContext): Contexto atual da tela.  
+**Retorno:** Widget
+
+#### Future<void> _loadVersionInfo()
+Carrega a versão atual do aplicativo usando PackageInfo e atualiza a interface.
+
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### Widget _buildSettingsRow({required IconData icon, required String title, String? subtitle, required Widget trailing, VoidCallback? onTap})
+Constrói uma linha de configuração personalizada com ícone, título, subtítulo opcional e widget final (Switch, Dropdown, etc.). Permite ação ao tocar.
+
+**Entrada:**  
+* icon (IconData): Ícone da linha.  
+* title (String): Título da configuração.  
+* subtitle (String?): Subtítulo opcional.  
+* trailing (Widget): Widget final (obrigatório).  
+* onTap (VoidCallback?): Ação ao tocar na linha.  
+**Retorno:** Widget
+
+#### Widget _buildNotificationsCard()
+Constrói o card de notificações, permitindo habilitar/desabilitar notificações, configurar som, tempo antes/depois e enviar notificação de teste.
+
+**Entrada:** Nenhuma.  
+**Retorno:** Widget
+
+#### void _testNotification()
+Envia uma notificação de teste usando NotificationService e exibe feedback via ToastService.
+
+**Entrada:** Nenhuma.  
+**Retorno:** void
+
+#### Widget _buildSectionHeader(String title)
+Cria um cabeçalho de seção estilizado para agrupar opções de configuração.
+
+**Entrada:** * title (String): Título da seção.  
+**Retorno:** Widget
+
+#### Widget _buildSettingsTile({required IconData icon, required String title, String? subtitle, Widget? trailing, VoidCallback? onTap})
+Constrói uma linha de configuração padrão usando ListTile, exibindo ícone, título, subtítulo opcional e ação ao tocar.
+
+**Entrada:**  
+* icon (IconData): Ícone da configuração.  
+* title (String): Título da configuração.  
+* subtitle (String?): Subtítulo opcional.  
+* trailing (Widget?): Widget final opcional.  
+* onTap (VoidCallback?): Ação ao tocar na linha.  
+**Retorno:** Widget
+
+#### Future<void> _pickSound()
+Abre a interface de seleção de som de notificação. No Android, navega para SoundSelectionScreen; no iOS, mostra diálogo de opções padrão ou silencioso. Atualiza o SettingsController com a seleção.
+
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### Widget _buildThemeOption(AppThemeMode mode, bool isSelected, VoidCallback onTap)
+Constrói uma opção de tema para seleção (claro, escuro ou sistema), exibindo ícone, nome, descrição e seleção atual.
+
+**Entrada:**  
+* mode (AppThemeMode): Modo de tema.  
+* isSelected (bool): Indica se está selecionado.  
+* onTap (VoidCallback): Ação ao selecionar.  
+**Retorno:** Widget
+
+#### String _getThemeDisplayName(AppThemeMode mode)
+Retorna o nome de exibição de cada modo de tema.
+
+**Entrada:** * mode (AppThemeMode): Modo de tema.  
+**Retorno:** String
+
+#### IconData _getThemeIcon(AppThemeMode mode)
+Retorna o ícone representativo de cada modo de tema.
+
+**Entrada:** * mode (AppThemeMode): Modo de tema.  
+**Retorno:** IconData
+
+#### String _getThemeDescription(AppThemeMode mode)
+Retorna uma descrição de cada modo de tema.
+
+**Entrada:** * mode (AppThemeMode): Modo de tema.  
+**Retorno:** String
 
 ---
 
 ### SoundSelectionScreen / _SoundSelectionScreenState
-Tela para escolher o som de notificação.
+
+Tela para seleção de sons de notificação do aplicativo. Permite tocar, parar e selecionar um som, retornando o som selecionado para a tela anterior. Utiliza JbhRingtone para manipulação dos ringtones e ToastService para feedback de erros.
+
+**Principais métodos e descrições**
+
+#### Widget build(BuildContext context)
+Constrói a interface principal da tela, incluindo AppBar, lista de sons e indicadores de carregamento.
+
+**Entrada:** * context (BuildContext): Contexto atual da tela.  
+**Retorno:** Widget
+
+#### Future<void> _fetchNotificationSounds()
+Busca os sons de notificação disponíveis no dispositivo usando o plugin JbhRingtone. Atualiza o estado da tela com os sons encontrados ou exibe erro caso falhe.
+
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### void _togglePlay(JbhRingtoneModel sound)
+Toca ou para o som selecionado. Se o som já está tocando, ele é interrompido; caso contrário, inicia a reprodução.
+
+**Entrada:** * sound (JbhRingtoneModel): Objeto representando o som de notificação.  
+**Retorno:** void
+
+#### void dispose()
+Método do ciclo de vida que interrompe qualquer som tocando quando a tela é fechada.
+
+**Entrada:** Nenhuma.  
+**Retorno:** void
 
 ---
 
 ### MainLayout / _MainLayoutState
-Layout principal da aplicação, contendo a navegação entre as telas via `BottomNavigationBar`.
+Layout principal do aplicativo com navegação por abas. Utiliza IndexedStack para manter o estado das telas e BottomNavigationWidget para trocar entre as seções: agenda, medicamentos e perfil. Redireciona automaticamente para a tela de perfil se nenhum perfil estiver selecionado.
+
+**Principais métodos e descrições**
+
+#### Widget build(BuildContext context)
+Constrói a interface principal, exibindo a tela atual do IndexedStack e a barra de navegação inferior se houver perfil ativo. Observa mudanças no perfil usando Obx.
+
+**Entrada:** * context (BuildContext): Contexto atual da tela.  
+**Retorno:** Widget
+
+#### void _onTabTapped(int index)
+Atualiza a aba selecionada e verifica se há perfil ativo.
+
+**Entrada:** * index (int): Índice da aba selecionada.  
+**Retorno:** void
+
+#### void _checkProfile()
+Verifica se há perfil selecionado no ProfileController. Se não houver, redireciona para a tela de perfil.
+
+**Entrada:** Nenhuma.  
+**Retorno:** void
+
+#### void initState()
+Inicializa o índice da aba e faz a verificação inicial do perfil após o primeiro frame renderizado.
+
+**Entrada:** Nenhuma.  
+**Retorno:** void
 
 ---
 
@@ -448,418 +1410,1110 @@ Layout principal da aplicação, contendo a navegação entre as telas via `Bott
 Gerenciam o estado e as operações de negócio, utilizando o padrão **GetX**.
 
 ### DatabaseController
-Responsável por conectar e gerenciar o banco de dados local SQLite.
 
-**Métodos:**
-- `get database`: Inicializa e retorna a instância do banco.
-- `createTables()`: Cria as tabelas principais.
-- CRUD para medicamentos, agendamentos e perfis.
+Responsável pelo gerenciamento do banco de dados local SQLite do aplicativo.  
+Implementa o padrão Singleton, garantindo apenas uma instância ativa do banco durante a execução.  
+Gerencia criação de tabelas, migrações de versões e inicialização de esquemas.
+
+**Principais métodos e descrições**
+
+#### Future<Database> get database
+Getter principal que retorna a instância do banco de dados.  
+Se o banco ainda não estiver aberto, inicializa chamando `_initDB()`.
+
+**Entrada:** Nenhuma.  
+**Retorno:** Future<Database>
+
+#### Future<Database> _initDB(String filePath)
+Inicializa o banco de dados SQLite com o nome fornecido.  
+Define a versão atual e executa o método de criação ou migração conforme necessário.
+
+**Entrada:**  
+* filePath (String): Nome do arquivo do banco de dados.  
+
+**Retorno:** Future<Database>
+
+#### Future<void> _createDBSchemaV1(Database db)
+Cria as tabelas iniciais da versão 1 do banco (`tblMedicamentos` e `tblMedicamentosAgendados`).
+
+**Entrada:**  
+* db (Database): Instância atual do banco de dados.  
+
+**Retorno:** Future<void>
+
+#### Future<void> _onUpgrade(Database db, int oldVersion, int newVersion)
+Controla o processo de migração entre versões do banco.  
+Executa as funções de migração (_migrateToV2, _migrateToV3, etc.) em sequência conforme a versão anterior e a nova.
+
+**Entrada:**  
+* db (Database): Instância atual do banco de dados.  
+* oldVersion (int): Versão anterior do banco.  
+* newVersion (int): Nova versão a ser aplicada.  
+
+**Retorno:** Future<void>
+
+#### Future<void> _migrateToV2(Database db)
+Migração da **v1 para v2**.  
+Reestrutura tabelas de medicamentos e agendamentos, adicionando novos campos e triggers de atualização.
+
+**Entrada:**  
+* db (Database): Instância atual do banco.  
+
+**Retorno:** Future<void>
+
+#### Future<void> _migrateToV3(Database db)
+Migração da **v2 para v3**.  
+Adiciona novas tabelas (`tblPerfil`, `tblDadosSaude`) e relacionamentos com medicamentos e agendamentos.
+
+**Entrada:**  
+* db (Database): Instância atual do banco.  
+
+**Retorno:** Future<void>
+
+#### Future<void> _migrateToV4(Database db)
+Migração da **v3 para v4**.  
+Cria a tabela `tblDosesTomadas` e adiciona triggers para atualização automática da coluna `dataAtualizacao`.
+
+**Entrada:**  
+* db (Database): Instância atual do banco.  
+
+**Retorno:** Future<void>
+
+
+#### Future<void> _migrateToV5(Database db)
+Migração da **v4 para v5**.  
+Adiciona novas colunas à `tblPerfil`, cria tabelas (`tblEstoqueMedicamento`, `tblNotificacoes`, `tblAnotacoes`) e triggers correspondentes.
+
+**Entrada:**  
+* db (Database): Instância atual do banco.  
+
+**Retorno:** Future<void>
 
 ---
 
 ### SchedulesController
-Gerencia todos os agendamentos de medicamentos.
 
-**Métodos:**
-- `addSchedule()`, `updateSchedule()`, `deleteSchedule()`
-- `getTodayDoses()`: Retorna doses do dia atual.
+Controlador responsável por gerenciar todos os agendamentos de medicamentos, incluindo carregamento de dados do banco, marcação e desmarcação de doses, atualização de estoque e reagendamento de notificações. Ele depende de outros controladores como ProfileController, MedicationController e NotificationController para realizar suas operações.
+
+**Principais métodos e descrições**
+
+#### void onInit()
+Inicializa o controlador, aguardando o ProfileController estar disponível antes de carregar os dados do dia selecionado.
+**Entrada:** Nenhuma.  
+**Retorno:** void
+
+#### Future<void> _waitForProfileAndInitialize()
+Aguarda até que o perfil do usuário esteja carregado e disponível para uso, então chama _initializeData().
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### Future<void> _initializeData()
+Inicializa os dados de agendamentos e notificações, chamando backfillMissedNotifications e fetchSchedulesForSelectedDate.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### Future<void> reloadSchedules()
+Recarrega os agendamentos da data selecionada.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### Future<void> selectDate(DateTime date)
+Atualiza a data selecionada e recarrega os agendamentos correspondentes.
+**Entrada:** date (DateTime): Data a ser selecionada.  
+**Retorno:** Future<void>
+
+#### Future<void> addNewScheduled(ScheduledMedication scheduledMedication)
+Adiciona um novo agendamento no banco e atualiza as doses do dia, reagendando notificações.
+**Entrada:** scheduledMedication (ScheduledMedication): Novo agendamento.  
+**Retorno:** Future<void>
+
+#### Future<void> updateScheduled(ScheduledMedication scheduledMedication)
+Atualiza um agendamento existente e refaz as notificações.
+**Entrada:** scheduledMedication (ScheduledMedication): Agendamento atualizado.  
+**Retorno:** Future<void>
+
+#### Future<void> deleteScheduled(int id)
+Marca um agendamento como deletado e atualiza a lista de doses do dia, reagendando notificações.
+**Entrada:** id (int): ID do agendamento.  
+**Retorno:** Future<void>
+
+#### Future<void> markDoseAsTaken(TodayDose dose, {String? observacao})
+Marca uma dose como tomada, registra no banco, reduz o estoque e cancela as notificações já enviadas para essa dose.
+**Entrada:** 
+- dose (TodayDose): Dose a ser marcada.  
+- observacao (String?): Observação opcional.  
+**Retorno:** Future<void>
+
+#### Future<void> unmarkDoseAsTaken(int takenDoseId)
+Desmarca uma dose tomada, restaura o estoque e atualiza a lista de doses do dia.
+**Entrada:** takenDoseId (int): ID da dose tomada.  
+**Retorno:** Future<void>
+
+#### MedicationStatus _calculateDoseStatus(DateTime scheduledTime, bool hasTakenDose)
+Calcula o status de uma dose baseada no horário atual e se ela já foi tomada.
+**Entrada:** 
+- scheduledTime (DateTime): Horário agendado da dose.  
+- hasTakenDose (bool): Indica se a dose foi tomada.  
+**Retorno:** MedicationStatus
+
+#### Future<List<ScheduledMedication>> getAllScheduledFromDB()
+Retorna todos os agendamentos ativos do perfil atual.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<List<ScheduledMedication>>
+
+#### Future<void> fetchSchedulesForSelectedDate()
+Carrega e agrupa as doses do dia selecionado, calculando status e aplicando exceções de doses individuais.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### Future<void> deleteSpecificDose(int scheduledMedicationId, DateTime doseDateTime)
+Exclui uma dose específica de um dia, marcando-a como “pulada” no banco.
+**Entrada:** 
+- scheduledMedicationId (int): ID do agendamento.  
+- doseDateTime (DateTime): Data e hora da dose.  
+**Retorno:** Future<void>
+
+#### Future<void> updateSpecificDose(TodayDose originalDose, {required double newDose, required String? newObservacao, required DateTime newDateTime})
+Atualiza uma dose específica criando uma exceção no banco.
+**Entrada:** 
+- originalDose (TodayDose): Dose original a ser alterada.  
+- newDose (double): Novo valor da dose.  
+- newObservacao (String?): Observação opcional.  
+- newDateTime (DateTime): Novo horário da dose.  
+**Retorno:** Future<void>
+
+#### Future<ScheduledMedication?> getScheduledMedicationById(int id)
+Obtém os detalhes de um agendamento específico.
+**Entrada:** id (int): ID do agendamento.  
+**Retorno:** Future<ScheduledMedication?>
+
+#### Future<void> rescheduleAllNotifications()
+Cancela todas as notificações pendentes e recria com base nos agendamentos ativos.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### Future<void> rescheduleNotificationsTaken(TodayDose dose)
+Cancela notificações de uma dose já tomada e garante consistência com o restante.
+**Entrada:** dose (TodayDose): Dose já tomada.  
+**Retorno:** Future<void>
+
+#### Future<void> backfillMissedNotifications()
+Verifica notificações que não foram registradas e salva no banco para corrigir perdas.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
 
 ---
 
 ### MedicationController
-Gerencia medicamentos e controle de estoque.
+
+Controlador responsável por gerenciar os medicamentos do perfil do usuário, incluindo carregamento do banco de dados, busca, filtro, agrupamento, adição, atualização, exclusão e controle de estoque. Trabalha em conjunto com ProfileController e DatabaseController.
+
+**Principais métodos e descrições**
+
+#### void onInit()
+Inicializa o controlador, criando o searchController, adicionando listener para monitorar texto da busca e aguardando ProfileController para inicializar dados.
+**Entrada:** Nenhuma.  
+**Retorno:** void
+
+#### Future<void> _waitForProfileAndInitialize()
+Aguarda até que o ProfileController esteja disponível e carregado, então chama _initializeData().
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### Future<void> _initializeData()
+Carrega todos os medicamentos do perfil atual chamando fetchAllMedications().
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### void onClose()
+Descarta o searchController para evitar memory leaks.
+**Entrada:** Nenhuma.  
+**Retorno:** void
+
+#### Future<void> reloadMedications()
+Recarrega a lista de medicamentos do banco.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### void clearSearch()
+Limpa o campo de busca e atualiza a lista de medicamentos exibidos.
+**Entrada:** Nenhuma.  
+**Retorno:** void
+
+#### void searchMedications(String query)
+Filtra os medicamentos pelo texto informado e atualiza groupedMedications.
+**Entrada:** query (String): Texto da busca.  
+**Retorno:** void
+
+#### Future<void> fetchAllMedications()
+Busca todos os medicamentos do perfil atual no banco, aplica filtros de busca e atualiza listas observáveis.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### void _groupMedications(List<Medication> meds)
+Agrupa medicamentos pela primeira letra do nome.
+**Entrada:** meds (List<Medication>): Lista de medicamentos a serem agrupados.  
+**Retorno:** void
+
+#### Future<void> addNewMedication(Medication newMedication)
+Adiciona um novo medicamento no banco e atualiza a lista.
+**Entrada:** newMedication (Medication): Medicamento a ser adicionado.  
+**Retorno:** Future<void>
+
+#### Future<void> updateMedication(Medication updatedMedication)
+Atualiza os dados de um medicamento existente.
+**Entrada:** updatedMedication (Medication): Medicamento atualizado.  
+**Retorno:** Future<void>
+
+#### Future<int> deleteMedication(int id)
+Marca um medicamento como deletado se não houver agendamentos ativos. Retorna 1 se houver agendamentos, 0 se deletado com sucesso.
+**Entrada:** id (int): ID do medicamento.  
+**Retorno:** Future<int>
+
+#### Future<Medication?> getMedicationById(int id)
+Retorna os dados de um medicamento específico.
+**Entrada:** id (int): ID do medicamento.  
+**Retorno:** Future<Medication?>
+
+#### Future<void> addStock(int medicationId, double amountToAdd, {String? observacao})
+Adiciona ou remove estoque de um medicamento e registra no histórico.
+**Entrada:** 
+- medicationId (int): ID do medicamento.  
+- amountToAdd (double): Quantidade a adicionar (ou negativa para saída).  
+- observacao (String?): Observação opcional.  
+**Retorno:** Future<void>
+
+#### Future<void> reduceStock(int medicationId, double doseAmount, int takenDoseId)
+Reduz o estoque do medicamento quando uma dose é tomada, atualiza histórico e verifica alerta de estoque baixo.
+**Entrada:** 
+- medicationId (int): ID do medicamento.  
+- doseAmount (double): Quantidade da dose.  
+- takenDoseId (int): ID da dose tomada.  
+**Retorno:** Future<void>
+
+#### Future<List<StockHistory>> getStockHistory({int? medicationId, DateTime? startDate, DateTime? endDate})
+Retorna o histórico de movimentações de estoque com filtros opcionais.
+**Entrada:** 
+- medicationId (int?): Filtra por medicamento.  
+- startDate (DateTime?): Data inicial.  
+- endDate (DateTime?): Data final.  
+**Retorno:** Future<List<StockHistory>>
+
+#### Future<void> restoreStock(int medicationId, double doseAmount, int takenDoseId)
+Restaura o estoque de um medicamento quando uma dose é desmarcada como tomada.
+**Entrada:** 
+- medicationId (int): ID do medicamento.  
+- doseAmount (double): Quantidade da dose.  
+- takenDoseId (int): ID da dose tomada.  
+**Retorno:** Future<void>
+
+#### Future<bool> isLowStock(int medicationId, {int daysThreshold = 7})
+Verifica se o medicamento está com estoque baixo considerando os agendamentos ativos.
+**Entrada:** 
+- medicationId (int): ID do medicamento.  
+- daysThreshold (int): Quantidade mínima de dias de estoque para considerar como baixo.  
+**Retorno:** Future<bool>
+
+#### Future<double> getDaysRemaining(int medicationId)
+Calcula quantos dias de medicamento ainda restam com base nos agendamentos ativos.
+**Entrada:** medicationId (int): ID do medicamento.  
+**Retorno:** Future<double>
 
 ---
 
 ### NotificationController
-Gerencia notificações locais, incluindo agendamento e cancelamento.
+
+Controlador responsável por gerenciar as notificações do perfil do usuário, incluindo carregamento, marcação como lida/não lida, exclusão, limpeza de antigas e adição de novas notificações. Utiliza DatabaseController para operações no banco de dados e ProfileController para identificar o perfil atual.
+
+**Principais métodos e descrições**
+
+#### void onInit()
+Inicializa o controlador, escuta mudanças no perfil usando `ever` e carrega as notificações inicialmente.
+**Entrada:** Nenhuma.  
+**Retorno:** void
+
+#### Future<void> loadNotifications()
+Carrega todas as notificações do perfil atual e atualiza `notifications` e `unreadCount`.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### Future<int?> saveNotificationToDatabase({required int? idAgendamento, required String? horarioAgendado, required String titulo, required String mensagem, int? idPerfil})
+Salva uma notificação no banco de dados e atualiza a lista exibida.
+**Entrada:**  
+- idAgendamento (int?): ID do agendamento vinculado (opcional).  
+- horarioAgendado (String?): Horário do agendamento (opcional).  
+- titulo (String): Título da notificação.  
+- mensagem (String): Conteúdo da notificação.  
+- idPerfil (int?): ID do perfil.  
+**Retorno:** Future<int?> (ID da nova notificação ou null)
+
+#### Future<void> markAsRead(int notificationId)
+Marca uma notificação como lida e atualiza a UI instantaneamente.
+**Entrada:** notificationId (int): ID da notificação.  
+**Retorno:** Future<void>
+
+#### Future<void> markAsUnread(int notificationId)
+Marca uma notificação como não lida e atualiza a UI instantaneamente.
+**Entrada:** notificationId (int): ID da notificação.  
+**Retorno:** Future<void>
+
+#### Future<void> deleteNotification(int notificationId)
+Marca uma notificação como deletada (soft delete) e atualiza a UI.
+**Entrada:** notificationId (int): ID da notificação.  
+**Retorno:** Future<void>
+
+#### Future<void> markAllAsRead()
+Marca todas as notificações do perfil atual como lidas e atualiza a UI.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### Future<void> cleanOldNotifications()
+Marca notificações com mais de 30 dias como deletadas e atualiza a UI. Mostra toast informativo.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### Future<void> clearAllNotifications()
+Marca todas as notificações do perfil atual como deletadas (soft delete). Útil para testes. Atualiza a UI e mostra toast.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
 
 ---
 
 ### ProfileController
-Gerencia os perfis dos usuários.
+
+Controlador responsável pelo gerenciamento de perfis de usuário, incluindo criação, atualização, exclusão, seleção do perfil atual, gerenciamento de imagens, autenticação e cache.
+
+**Principais métodos e descrições**
+
+#### void onInit()
+Inicializa o controlador carregando todos os perfis e definindo o perfil atual.
+**Entrada:** Nenhuma.  
+**Retorno:** void
+
+#### Future<void> _initializeProfiles()
+Carrega todos os perfis e define o perfil atual.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### Future<void> _loadProfiles()
+Carrega todos os perfis não deletados do banco de dados e atualiza `profiles`.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### Future<void> _loadCurrentProfile()
+Carrega o perfil atual das preferências ou define o perfil padrão. Atualiza `currentProfile`.
+**Entrada:** Nenhuma.  
+**Retorno:** Future<void>
+
+#### Future<void> setCurrentProfile(Profile profile)
+Define o perfil atual, salva nas preferências e notifica outros controllers.
+**Entrada:** profile (Profile): Perfil a ser definido como atual.  
+**Retorno:** Future<void>
+
+#### Future<void> _saveCurrentProfileId(int profileId)
+Salva o ID do perfil atual nas preferências.
+**Entrada:** profileId (int)  
+**Retorno:** Future<void>
+
+#### Future<bool> createProfile(Profile profile)
+Cria um novo perfil, adiciona à lista e define como atual se for o primeiro perfil. Atualiza o perfil padrão e mostra toast de sucesso/erro.
+**Entrada:** profile (Profile)  
+**Retorno:** Future<bool>
+
+#### Future<bool> updateProfile(Profile profile)
+Atualiza um perfil existente no banco e na lista local, recarrega perfil atual se necessário, e atualiza a UI.
+**Entrada:** profile (Profile)  
+**Retorno:** Future<bool>
+
+#### Future<bool> deleteProfile(Profile profile)
+Exclui um perfil (soft delete) após confirmação com autenticação biométrica ou manual. Atualiza a UI.
+**Entrada:** profile (Profile)  
+**Retorno:** Future<bool>
+
+#### Future<String?> pickImageFromGallery()
+Seleciona uma imagem da galeria, salva no diretório do app e retorna o caminho.
+**Entrada:** Nenhuma  
+**Retorno:** Future<String?>
+
+#### Future<String?> takePhotoFromCamera()
+Captura uma imagem usando a câmera, salva no diretório do app e retorna o caminho.
+**Entrada:** Nenhuma  
+**Retorno:** Future<String?>
+
+#### Future<String> _saveImageToAppDir(String imagePath)
+Salva a imagem em um diretório específico do app.
+**Entrada:** imagePath (String)  
+**Retorno:** Future<String>
+
+#### Future<void> deleteImage(String imagePath)
+Remove uma imagem do armazenamento.
+**Entrada:** imagePath (String)  
+**Retorno:** Future<void>
+
+#### Future<Profile?> getProfileById(int? id)
+Retorna um perfil pelo ID, se existir.
+**Entrada:** id (int?)  
+**Retorno:** Future<Profile?>
+
+#### void _clearImageCache()
+Limpa o cache de imagens e força rebuilds dos widgets dependentes.
+**Entrada:** Nenhuma  
+**Retorno:** void
+
+#### Future<void> _reloadCurrentProfile(int profileId)
+Recarrega o perfil atual do banco de dados e força rebuilds.
+**Entrada:** profileId (int)  
+**Retorno:** Future<void>
+
+#### Future<bool> _confirmDeleteWithAuth()
+Confirma a exclusão de um perfil usando autenticação biométrica ou manual.
+**Entrada:** Nenhuma  
+**Retorno:** Future<bool>
+
+#### Future<bool> _authenticateWithBiometrics()
+Autenticação biométrica para exclusão de perfil.
+**Entrada:** Nenhuma  
+**Retorno:** Future<bool>
+
+#### Future<bool> _showAuthFailedDialog()
+Mostra diálogo quando a autenticação biométrica falha, oferecendo fallback.
+**Entrada:** Nenhuma  
+**Retorno:** Future<bool>
+
+#### Future<bool> _authenticateWithManualConfirmation()
+Autenticação manual (digitar "EXCLUIR") como fallback.
+**Entrada:** Nenhuma  
+**Retorno:** Future<bool>
+
+#### String get defaultImagePath
+Retorna o caminho da imagem padrão do perfil.
+**Entrada:** Nenhuma  
+**Retorno:** String
+
+#### String? validateProfile({required String nome, String? dataNascimento, String? genero, double? peso})
+Valida os dados do perfil e retorna mensagem de erro se algum dado for inválido.
+**Entrada:**  
+- nome (String)  
+- dataNascimento (String?)  
+- genero (String?)  
+- peso (double?)  
+**Retorno:** String? (mensagem de erro ou null se válido)
+
+#### Future<void> refresh()
+Recarrega todos os perfis e o perfil atual.
+**Entrada:** Nenhuma  
+**Retorno:** Future<void>
 
 ---
 
 ### HealthDataController
-Gerencia os dados de saúde registrados (pressão, glicose, etc.).
+
+Controlador responsável pelo gerenciamento de dados de saúde do usuário, incluindo carregamento, adição, atualização, exclusão, filtragem, estatísticas e agrupamento.
+
+**Principais métodos e descrições**
+
+#### void onInit()
+Inicializa o controlador aguardando que o `ProfileController` esteja disponível e carregando os dados de saúde.
+**Entrada:** Nenhuma  
+**Retorno:** void
+
+#### void onClose()
+Chamado quando o controller é descartado.
+**Entrada:** Nenhuma  
+**Retorno:** void
+
+#### Future<void> _waitForProfileAndInitialize()
+Aguarda a disponibilidade do `ProfileController` e inicializa os dados do perfil atual.
+**Entrada:** Nenhuma  
+**Retorno:** Future<void>
+
+#### Future<void> _initializeData()
+Carrega os dados de saúde do perfil atual chamando `loadHealthData()`.
+**Entrada:** Nenhuma  
+**Retorno:** Future<void>
+
+#### Future<void> loadHealthData()
+Carrega todos os dados de saúde do perfil atual do banco de dados e atualiza `healthDataList`.
+**Entrada:** Nenhuma  
+**Retorno:** Future<void>
+
+#### Future<bool> addHealthData(HealthData healthData)
+Adiciona um novo dado de saúde ao banco e atualiza a lista local.
+**Entrada:** healthData (HealthData)  
+**Retorno:** Future<bool> indicando sucesso ou falha
+
+#### Future<bool> updateHealthData(HealthData healthData)
+Atualiza um dado de saúde existente no banco e na lista local.
+**Entrada:** healthData (HealthData)  
+**Retorno:** Future<bool> indicando sucesso ou falha
+
+#### Future<bool> deleteHealthData(int id)
+Marca um dado de saúde como deletado (soft delete) e atualiza a lista local.
+**Entrada:** id (int)  
+**Retorno:** Future<bool> indicando sucesso ou falha
+
+#### List<HealthData> getHealthDataByType(String tipo)
+Retorna a lista de dados de saúde filtrada por tipo.
+**Entrada:** tipo (String)  
+**Retorno:** List<HealthData>
+
+#### HealthData? getLatestHealthDataByType(String tipo)
+Retorna o último registro de um tipo específico.
+**Entrada:** tipo (String)  
+**Retorno:** HealthData? (null se não houver registros)
+
+#### List<HealthData> getHealthDataByDateRange(DateTime inicio, DateTime fim)
+Retorna dados de saúde dentro de um intervalo de datas.
+**Entrada:**  
+- inicio (DateTime)  
+- fim (DateTime)  
+**Retorno:** List<HealthData>
+
+#### Map<HealthDataType, List<HealthData>> getGroupedData()
+Agrupa os dados de saúde por tipo (`HealthDataType`) e ordena cada grupo por data (mais recente primeiro).
+**Entrada:** Nenhuma  
+**Retorno:** Map<HealthDataType, List<HealthData>>
+
+#### Map<String, dynamic> getHealthDataStats(String tipo)
+Calcula estatísticas para um tipo específico de dado de saúde (total, último registro, média, mínimo, máximo).
+**Entrada:** tipo (String)  
+**Retorno:** Map<String, dynamic>
+
+#### List<String> getRegisteredDataTypes()
+Retorna todos os tipos de dados de saúde únicos registrados, ordenados.
+**Entrada:** Nenhuma  
+**Retorno:** List<String>
+
+#### void clearData()
+Limpa todos os dados de saúde carregados na memória.
+**Entrada:** Nenhuma  
+**Retorno:** void
 
 ---
 
 ### SettingsController
-Gerencia preferências do usuário, como tema, som e notificações.
+
+Controlador responsável pelo gerenciamento das configurações do aplicativo, utilizando `SharedPreferences` e observables para atualizar a UI automaticamente.
+
+**Principais métodos e descrições**
+
+#### void onInit()
+Carrega as configurações salvas ao iniciar o controller.  
+**Entrada:** Nenhuma  
+**Retorno:** void
+
+#### Future<void> _loadSettings()
+Carrega as configurações armazenadas no `SharedPreferences` para os observables.  
+**Entrada:** Nenhuma  
+**Retorno:** Future<void>
+
+#### void setNotificationsEnabled(bool value)
+Ativa ou desativa as notificações e salva a configuração.  
+**Entrada:** value (bool) — true para ativar, false para desativar  
+**Retorno:** void
+
+#### void setVibrate(bool value)
+Ativa ou desativa a vibração das notificações e salva a configuração.  
+**Entrada:** value (bool)  
+**Retorno:** void
+
+#### void setTimeBefore(int minutes)
+Define o tempo em minutos antes do horário do medicamento para exibir a notificação e salva a configuração.  
+**Entrada:** minutes (int)  
+**Retorno:** void
+
+#### void setTimeAfter(int minutes)
+Define o tempo em minutos após o horário do medicamento para exibir a notificação e salva a configuração.  
+**Entrada:** minutes (int)  
+**Retorno:** void
+
+#### void setReminderText(String text)
+Define o texto da notificação e salva a configuração.  
+**Entrada:** text (String)  
+**Retorno:** void
+
+#### Future<void> setNotificationSound(String? uri, String? title)
+Define o som da notificação e salva a configuração. Caso o URI contenha parâmetros, eles são removidos. Comanda a recriação do canal de notificação para aplicar o novo som.  
+**Entrada:**  
+- uri (String?) — URI do som (pode ser nulo para som padrão)  
+- title (String?) — Nome do som a ser exibido na UI (padrão: 'Padrão')  
+**Retorno:** Future<void>
 
 ---
 
 ### AnnotationController
-Gerencia as anotações criadas pelos usuários.
+
+Controlador responsável pelo gerenciamento das anotações do usuário, incluindo criação, atualização, exclusão e filtros por data. Observa mudanças no perfil atual para atualizar automaticamente as anotações exibidas.
+
+**Principais métodos e descrições**
+
+#### void onInit()
+Inicia o controller, configurando a reação a mudanças no perfil e carregando as anotações.  
+**Entrada:** Nenhuma  
+**Retorno:** void
+
+#### void setDateFilter(DateTime newStartDate, DateTime newEndDate)
+Define o filtro de período para as anotações e recarrega os dados.  
+**Entrada:**  
+- newStartDate (DateTime) — Data inicial do filtro  
+- newEndDate (DateTime) — Data final do filtro  
+**Retorno:** void
+
+#### Future<void> loadAnnotations()
+Carrega todas as anotações do perfil atual do banco de dados, aplicando filtros de data se definidos.  
+**Entrada:** Nenhuma  
+**Retorno:** Future<void>
+
+#### Future<bool> addAnnotation(String textoAnotacao)
+Adiciona uma nova anotação ao banco de dados e recarrega a lista.  
+**Entrada:** textoAnotacao (String) — Conteúdo da anotação  
+**Retorno:** Future<bool> — true se a operação for bem-sucedida, false caso contrário
+
+#### Future<bool> updateAnnotation(Annotation anotacao)
+Atualiza uma anotação existente no banco de dados e recarrega a lista.  
+**Entrada:** anotacao (Annotation) — Objeto anotação com ID e novo conteúdo  
+**Retorno:** Future<bool> — true se a operação for bem-sucedida, false caso contrário
+
+#### Future<bool> deleteAnnotation(int id)
+Marca uma anotação como deletada (soft delete) e recarrega a lista.  
+**Entrada:** id (int) — ID da anotação a ser excluída  
+**Retorno:** Future<bool> — true se a operação for bem-sucedida, false caso contrário
 
 ---
 
 ### GlobalStateController
-Controla variáveis globais compartilhadas entre telas (ex: usuário ativo).
+
+Controlador responsável por gerenciar o estado global da aplicação, permitindo forçar rebuilds de toda a interface, notificar atualizações de perfil e tema, e limpar caches.
+
+**Principais métodos e descrições**
+
+#### void forceGlobalRebuild()
+Força o rebuild global de toda a aplicação, notificando widgets que dependem da tag `'global_rebuild'`.  
+**Entrada:** Nenhuma  
+**Retorno:** void
+
+#### void notifyProfileUpdate()
+Notifica que o perfil foi atualizado, incrementando o contador interno e forçando rebuilds dos widgets relacionados.  
+**Entrada:** Nenhuma  
+**Retorno:** void
+
+#### void notifyThemeUpdate()
+Notifica que o tema foi atualizado, incrementando o contador interno e forçando rebuilds dos widgets relacionados.  
+**Entrada:** Nenhuma  
+**Retorno:** void
+
+#### void clearAllCaches()
+Força a limpeza completa de todos os caches internos da aplicação, acionando rebuilds múltiplos para garantir propagação.  
+**Entrada:** Nenhuma  
+**Retorno:** void
+
+**Observables**
+- `_forceRebuildCounter` — contador de rebuilds globais
+- `_profileUpdateCounter` — contador de atualizações de perfil
+- `_themeUpdateCounter` — contador de atualizações de tema
+
+**Getters**
+- `forceRebuildCounter` — retorna o valor atual do contador de rebuilds globais
+- `profileUpdateCounter` — retorna o valor atual do contador de updates de perfil
+- `themeUpdateCounter` — retorna o valor atual do contador de updates de tema
 
 ---
 
 ### ThemeController
-Controla o tema atual do app (claro/escuro).
+
+Controlador responsável por gerenciar o tema visual do aplicativo, incluindo suporte a tema claro, escuro e padrão do sistema, além de notificar mudanças de tema para toda a aplicação.
+
+**Principais métodos e descrições**
+
+#### bool get isDarkMode
+Retorna `true` se o tema escuro está ativo, considerando a escolha do usuário ou o tema do sistema.  
+**Entrada:** Nenhuma  
+**Retorno:** `bool`
+
+#### Future<void> setThemeMode(AppThemeMode mode)
+Define o modo de tema (claro, escuro ou sistema) e salva a preferência no dispositivo. Também aplica o tema imediatamente.  
+**Entrada:** `AppThemeMode mode`  
+**Retorno:** `Future<void>`
+
+#### Future<void> toggleTheme()
+Alterna ciclicamente entre os modos de tema: Claro → Escuro → Sistema → Claro…  
+**Entrada:** Nenhuma  
+**Retorno:** `Future<void>`
+
+#### String get currentThemeName
+Retorna o nome do tema atual em formato amigável para exibição na interface.  
+**Entrada:** Nenhuma  
+**Retorno:** `String`
+
+**Funcionalidades internas**
+
+- `_loadThemeFromPrefs()` — carrega a preferência de tema salva no dispositivo.
+- `_applyTheme()` — aplica o tema visual no aplicativo usando GetX, notifica o `GlobalStateController`, ajusta a status bar e força rebuilds múltiplos para garantir propagação imediata.
+- Observa mudanças no tema do sistema e aplica automaticamente caso o usuário esteja no modo "Padrão do Sistema".
+
+**Observable**
+- `themeMode` — modo de tema atual (`AppThemeMode`) como `Rx` para reatividade.
+
+**Integração**
+- Notifica mudanças para `GlobalStateController` usando `notifyThemeUpdate()`.
+- Atualiza dinamicamente a status bar (`SystemChrome.setSystemUIOverlayStyle`) ao mudar o tema.
 
 ---
 
 ## 💾 Modelos (Models)
 
 ### Medication
-Representa um medicamento cadastrado.
 
-**Atributos:**
-- `id`, `name`, `type`, `dosage`, `quantity`
+Modelo que representa um medicamento no sistema, incluindo informações de estoque, tipo, perfil associado, imagem e observações.
+
+**Atributos**
+
+- `int? id` — Identificador único do medicamento (pode ser nulo para novos registros).  
+- `String nome` — Nome do medicamento.  
+- `double estoque` — Quantidade disponível em estoque.  
+- `MedicationType tipo` — Tipo do medicamento (`comprimido`, `liquido`, `injecao`, `po`, `inalador`, `gotas`, `outros`). Padrão: `comprimido`.  
+- `bool deletado` — Indica se o medicamento foi marcado como deletado. Padrão: `false`.  
+- `int idPerfil` — ID do perfil associado ao medicamento.  
+- `String? caminhoImagem` — Caminho para a imagem do medicamento (opcional).  
+- `String? observacao` — Observações adicionais (opcional).  
+- `String? dataCriacao` — Data de criação do registro (opcional).  
+- `String? dataAtualizacao` — Data da última atualização do registro (opcional).
+
+**Construtores**
+
+- `Medication({...})` — Construtor principal.  
+- `static Medication fromMap(Map<String, dynamic> map)` — Cria uma instância a partir de um mapa, útil para carregar dados do banco.  
+- `Map<String, dynamic> toMap()` — Converte a instância em um mapa para salvar no banco.  
+- `Medication copyWith({int? id})` — Cria uma cópia do medicamento, podendo alterar o ID.
+
+**Métodos auxiliares**
+
+- `static MedicationType _getMedicationTypeFromString(String type)` — Converte uma string em `MedicationType`.  
+- `operator ==` e `hashCode` — Considera dois medicamentos iguais se tiverem o mesmo `id`.
 
 ---
 
 ### ScheduledMedication
-Representa um agendamento de medicamento com horário e frequência.
+
+Modelo que representa um agendamento de medicação, incluindo horário, dose, intervalo, datas de início/fim, medicamento associado e informações adicionais.
+
+**Atributos**
+
+- `int? id` — Identificador único do agendamento (pode ser nulo para novos registros).  
+- `int idPerfil` — ID do perfil associado ao agendamento.  
+- `String hora` — Hora do agendamento (formato `HH:MM`).  
+- `double dose` — Quantidade numérica da dose.  
+- `int intervalo` — Intervalo em horas entre doses.  
+- `int dias` — Mantido para compatibilidade, padrão `0`.  
+- `String? dataInicio` — Data de início do tratamento.  
+- `String? dataFim` — Data de fim do tratamento.  
+- `bool paraSempre` — Indica se o tratamento é contínuo.  
+- `String? observacao` — Observações adicionais.  
+- `int idMedicamento` — ID do medicamento associado.  
+- `String? dataCriacao` — Data de criação do registro.  
+- `String? dataAtualizacao` — Data da última atualização do registro.  
+- `bool deletado` — Indica se o agendamento foi marcado como deletado (soft delete).  
+- `String? medicationName` — Nome do medicamento (para joins).  
+- `String? caminhoImagem` — Caminho da imagem do medicamento (para joins).  
+- `int? idAgendamentoPai` — ID do agendamento pai (para tratamentos derivados).  
+
+**Getters**
+
+- `bool get isEditedSingle` — Retorna `true` se o agendamento tem um `idAgendamentoPai`, indicando que é um agendamento único derivado.
+
+**Construtores**
+
+- `ScheduledMedication({...})` — Construtor principal.  
+- `static ScheduledMedication fromMap(Map<String, dynamic> map)` — Cria uma instância a partir de um mapa (banco de dados).  
+- `static ScheduledMedication fromMapWithMedication(Map<String, dynamic> map)` — Cria uma instância com informações do medicamento (joins).  
+- `Map<String, dynamic> toMap()` — Converte a instância em um mapa para salvar no banco.  
+- `ScheduledMedication copyWith({...})` — Cria uma cópia do agendamento, permitindo substituir campos específicos.
 
 ---
 
-### TakenDose / TodayDose / ScheduledDose
-Modelos usados para representar doses tomadas e pendentes.
+### TakenDose
+
+Modelo que representa uma dose que foi tomada por um perfil, incluindo informações de horário agendado, horário real da tomada e observações.
+
+**Atributos**
+
+- `int? id` — Identificador único da dose tomada (pode ser nulo para novos registros).  
+- `int idAgendamento` — ID do agendamento associado (`ScheduledMedication`).  
+- `String dataTomada` — Data em que a dose foi tomada (formato ISO).  
+- `String horarioTomada` — Horário real em que a dose foi tomada (`HH:MM`).  
+- `String horarioAgendado` — Horário que estava originalmente agendado (`HH:MM`).  
+- `int idPerfil` — ID do perfil que tomou a dose.  
+- `String? observacao` — Observações adicionais.  
+- `bool deletado` — Indica se a dose foi marcada como deletada (soft delete).  
+- `String? dataCriacao` — Data de criação do registro.  
+- `String? dataAtualizacao` — Data da última atualização do registro.  
+
+**Construtores**
+
+- `TakenDose({...})` — Construtor principal.  
+- `static TakenDose fromMap(Map<String, dynamic> map)` — Cria uma instância a partir de um mapa (banco de dados).  
+- `Map<String, dynamic> toMap()` — Converte a instância em um mapa para salvar no banco.  
+- `TakenDose copyWith({...})` — Cria uma cópia da dose tomada, permitindo substituir campos específicos.
+
+---
+
+### TodayDose
+
+Modelo que representa uma dose programada para hoje, incluindo informações sobre o medicamento, horário agendado, status e referência à dose tomada (se houver).
+
+**Atributos**
+
+- `int scheduledMedicationId` — ID do agendamento associado (`ScheduledMedication`).  
+- `int idMedicamento` — ID do medicamento (para controle de estoque).  
+- `String medicationName` — Nome do medicamento.  
+- `double dose` — Quantidade da dose.  
+- `DateTime scheduledTime` — Horário programado da dose.  
+- `String? observacao` — Observações adicionais sobre a dose.  
+- `int idPerfil` — ID do perfil que deve tomar a dose.  
+- `String? caminhoImagem` — Caminho da imagem do medicamento (opcional).  
+- `MedicationStatus status` — Status da dose (`notTaken`, `taken`, `late`, `upcoming`, `missed`).  
+- `int? takenDoseId` — ID da dose tomada, se já houver sido registrada.  
+
+**Construtores**
+
+- `TodayDose({...})` — Construtor principal.  
+- `TodayDose copyWith({...})` — Cria uma cópia da dose, permitindo substituir campos específicos.
 
 ---
 
 ### Profile
-Representa um perfil de usuário/paciente.
+
+Modelo que representa um perfil de usuário no sistema, contendo informações pessoais, preferências e status.
+
+**Atributos**
+
+- `int? id` — Identificador único do perfil.  
+- `String nome` — Nome do usuário.  
+- `String? dataNascimento` — Data de nascimento no formato ISO (`YYYY-MM-DD`).  
+- `String? genero` — Gênero do usuário (opcional).  
+- `String? caminhoImagem` — Caminho da imagem do perfil (opcional).  
+- `bool deletado` — Indica se o perfil foi deletado (soft delete).  
+- `String? dataCriacao` — Data de criação do perfil.  
+- `String? dataAtualizacao` — Data da última atualização do perfil.  
+- `bool perfilPadrao` — Indica se é o perfil padrão do usuário.  
+- `String? mensagemCompartilhar` — Mensagem personalizada para compartilhamento (opcional).  
+
+**Construtores**
+
+- `Profile({...})` — Construtor principal.  
+- `Profile.fromMap(Map<String, dynamic> map)` — Cria uma instância a partir de um `Map` (como dados do banco).  
+- `toMap()` — Converte a instância para um `Map` (para salvar no banco).  
+- `copyWith({...})` — Cria uma cópia do perfil, permitindo substituir campos específicos.
+
+**Getters úteis**
+
+- `bool hasImage` — Retorna `true` se o perfil possui uma imagem válida.  
+- `int? idade` — Calcula a idade baseada na `dataNascimento`. Retorna `null` se a data não estiver disponível ou for inválida.
 
 ---
 
 ### HealthData
-Armazena dados biométricos e de saúde do usuário.
+
+Modelo que representa um registro de dados de saúde de um perfil, incluindo valores simples ou de pressão arterial.
+
+**Atributos**
+
+- `int? id` — Identificador único do registro.  
+- `int idPerfil` — ID do perfil ao qual o dado pertence.  
+- `String tipo` — Tipo de dado de saúde (ex: peso, glicemia, pressão arterial).  
+- `double? valor` — Valor do dado (quando aplicável).  
+- `double? valorSistolica` — Valor sistólico (para pressão arterial).  
+- `double? valorDiastolica` — Valor diastólico (para pressão arterial).  
+- `String? unidade` — Unidade de medida (ex: kg, mg/dL).  
+- `String? observacao` — Observações opcionais sobre o registro.  
+- `String dataRegistro` — Data do registro no formato ISO (`YYYY-MM-DD`).  
+- `bool deletado` — Indica se o registro foi deletado (soft delete).  
+- `String? dataCriacao` — Data de criação do registro.  
+- `String? dataAtualizacao` — Data da última atualização do registro.  
+
+**Construtores**
+
+- `HealthData({...})` — Construtor principal.  
+- `HealthData.fromMap(Map<String, dynamic> map)` — Cria uma instância a partir de um `Map`.  
+- `toMap()` — Converte a instância para um `Map` (para salvar no banco).  
+- `copyWith({...})` — Cria uma cópia do registro, permitindo substituir campos específicos.
+
+**Getters úteis**
+
+- `String pressaoArterialFormatada` — Retorna a pressão arterial no formato `sistólica/diastólica mmHg`.  
+- `String valorFormatado` — Retorna o valor formatado com a unidade, se existir.  
+- `DateTime dataRegistroDateTime` — Retorna a data do registro como `DateTime`.
 
 ---
 
 ### NotificationModel
-Representa uma notificação local agendada.
+
+Modelo que representa uma notificação de um perfil, podendo estar associada a um agendamento.
+
+**Atributos**
+
+- `int id` — Identificador único da notificação.  
+- `int idPerfil` — ID do perfil ao qual a notificação pertence.  
+- `int? idAgendamento` — ID do agendamento relacionado, se existir.  
+- `String? horarioAgendado` — Horário agendado referente à notificação (formato HH:MM).  
+- `String titulo` — Título da notificação.  
+- `String mensagem` — Conteúdo da notificação.  
+- `bool lida` — Indica se a notificação foi lida.  
+- `bool deletado` — Indica se a notificação foi deletada (soft delete).  
+- `DateTime dataCriacao` — Data de criação da notificação.
+
+**Construtores**
+
+- `NotificationModel({...})` — Construtor principal.  
+- `NotificationModel.fromMap(Map<String, dynamic> map)` — Cria uma instância a partir de um `Map` do banco, convertendo corretamente inteiros em booleanos e strings ISO em `DateTime`.  
+- `copyWith({...})` — Cria uma cópia da notificação, permitindo substituir campos específicos.
 
 ---
 
 ### Annotation
-Modelo para anotações e lembretes textuais.
+
+Modelo que representa uma anotação de um perfil.
+
+**Atributos**
+
+- `int? id` — Identificador único da anotação.  
+- `int idPerfil` — ID do perfil ao qual a anotação pertence.  
+- `String anotacao` — Conteúdo da anotação.  
+- `bool deletado` — Indica se a anotação foi deletada (soft delete).  
+- `String dataCriacao` — Data de criação da anotação (ISO 8601).  
+- `String dataAtualizacao` — Data da última atualização da anotação (ISO 8601).
+
+**Construtores**
+
+- `Annotation({...})` — Construtor principal.  
+- `Annotation.fromMap(Map<String, dynamic> map)` — Cria uma instância a partir de um `Map` do banco, convertendo corretamente o campo `deletado` para booleano.  
+- `toMap()` — Converte o objeto `Annotation` para um `Map` para persistência no banco.  
+
+**Getters**
+
+- `dataCriacaoDateTime` — Converte `dataCriacao` para um objeto `DateTime`.
 
 ---
 
 ### StockHistory
-Histórico de alterações no estoque de medicamentos.
+
+Modelo que representa o histórico de movimentação de estoque de um medicamento.
+
+**Atributos**
+
+- `int? id` — Identificador único do registro.  
+- `int medicationId` — ID do medicamento relacionado.  
+- `int profileId` — ID do perfil que realizou a movimentação.  
+- `int? takenDoseId` — ID da dose tomada, se aplicável.  
+- `StockMovementType type` — Tipo de movimentação (`entrada`, `saida`, etc.).  
+- `double quantity` — Quantidade movimentada.  
+- `DateTime creationDate` — Data de criação do registro.  
+- `bool deletado` — Indica se o registro foi deletado (soft delete).  
+- `String? observacao` — Observações adicionais sobre a movimentação.  
+- `String? medicationName` — Nome do medicamento, útil para exibição (geralmente obtido via JOIN).
+
+**Construtores**
+
+- `StockHistory({...})` — Construtor principal.  
+- `StockHistory.fromMap(Map<String, dynamic> map)` — Cria uma instância a partir de um `Map` do banco, convertendo corretamente `deletado` para booleano e `creationDate` para `DateTime`.  
+- `toMap()` — Converte o objeto `StockHistory` para um `Map` para persistência no banco.
 
 ---
 
 ## 🔔 Serviços e Helpers
 
 ### NotificationService
-Serviço responsável por agendar e exibir notificações locais.
+
+Serviço singleton responsável por gerenciar notificações locais de medicamentos.  
+Integra-se com `FlutterLocalNotificationsPlugin` e utiliza controllers para salvar notificações no banco e gerenciar perfis.
+
+**Atributos principais**
+
+- `_notificationsPlugin` — Instância do `FlutterLocalNotificationsPlugin`.  
+- `_notificationController` — Controller responsável por manipular notificações no banco.  
+- `_channelName` — Nome padrão do canal de notificações (Android).  
+- `_channelDescription` — Descrição do canal de notificações (Android).  
+
+**Singleton**
+
+- `NotificationService._internal()` — Construtor interno privado.  
+- `factory NotificationService()` — Retorna a instância única da classe.
+
+**Métodos principais**
+
+- `Future<void> init()` — Inicializa o serviço de notificações:
+  - Solicita permissões de notificação e de alarme exato.
+  - Inicializa os settings do plugin (Android e iOS).
+  - Cria o canal de notificações para Android.
+  - Inicializa timezones (`tz`).
+
+- `Future<void> scheduleMedicationNotifications(TodayDose dose)` — Agenda notificações de medicamento considerando:
+  - Lembrete antes do horário (`settings.timeBefore`).
+  - Notificação de atraso (`settings.timeAfter`).
+  - Som personalizado, vibrar, e payload com informações da dose.
+
+- `Future<void> cancelMedicationNotifications(TodayDose dose)` — Cancela notificações agendadas para uma dose específica.
+
+- `Future<void> _scheduleSingleNotification({...})` — Agendamento interno de uma única notificação, configurando som, canal e payload.
+
+- `Future<void> recreateNotificationChannel({String? oldSoundUri, String? newSoundUri})` — Recria canal de notificações com novo som e reagenda todas as notificações.
+
+- `Future<void> testNotification()` — Envia uma notificação de teste com payload e som configurado.
+
+- `Future<bool> areNotificationsEnabled()` — Retorna se as permissões de notificação estão concedidas.
+
+- `Future<void> cancelAllNotifications()` — Cancela todas as notificações agendadas.
+
+**Privados importantes**
+
+- `_onNotificationTapped(NotificationResponse response)` — Executado quando o usuário toca na notificação:
+  - Salva a notificação no banco.
+  - Marca como lida.
+  - Atualiza o perfil ativo.
+
+- `_requestNotificationPermissions()` — Solicita permissões necessárias para notificações e áudio/armazenamento.  
+- `_createNotificationChannel({String? soundUri})` — Cria canal de notificações com som personalizado.  
+- `_getChannelIdForSound(String? soundUri)` — Gera ID único de canal baseado no som selecionado.  
+- `_generateNotificationId(int scheduledId, DateTime time, bool isReminderBefore)` — Gera um ID único para cada notificação.
 
 ---
 
 ### ProfileHelper
-Classe utilitária para manipulação e formatação de dados de perfil.
+
+Helper estático para gerenciar e facilitar o acesso ao **perfil ativo** no aplicativo.  
+Integra-se diretamente com o `ProfileController` e permite notificar outros controllers sobre mudanças de perfil.
+
+**Atributos principais**
+
+- `_profileController` — Instância do `ProfileController` obtida via `Get.find()`.
+
+**Getters**
+
+- `currentProfileId` — Retorna o ID do perfil atualmente ativo.  
+  - Lança uma exceção se nenhum perfil estiver selecionado.
+
+- `hasActiveProfile` — Retorna `true` se houver um perfil ativo, `false` caso contrário.
+
+- `currentProfile` — Retorna o objeto `Profile` atualmente ativo ou `null` se nenhum perfil estiver ativo.
+
+**Métodos principais**
+
+- `notifyProfileChanged()` — Notifica outros controllers sobre a mudança de perfil:
+  - `MedicationController` → atualiza lista de medicamentos.
+  - `SchedulesController` → atualiza agenda de doses.
+  - `GlobalStateController` → atualiza estado global do app.
+
+- `executeWithProfile<T>(T Function() action)` — Executa uma ação **somente se houver um perfil ativo**.  
+  - Exibe um snackbar de erro caso nenhum perfil esteja selecionado.
+
+- `createWithProfile<T>(Future<T> Function(int profileId) createFunction)` — Wrapper para criar objetos (ex.: medicamentos) vinculados ao perfil ativo.  
+  - Garante que a função receba o `profileId` correto.  
+  - Exibe snackbar de erro caso nenhum perfil esteja selecionado.
+
+**Privados importantes**
+
+- `_notifyMedicationController()` — Chama `reloadMedications()` no `MedicationController`.
+- `_notifySchedulesController()` — Chama `reloadSchedules()` no `SchedulesController`.
+- `_notifyGlobalStateController()` — Chama `notifyProfileUpdate()` no `GlobalStateController`.
 
 ---
-
-
----
-
-## Documentação detalhada de métodos (exemplos principais)
-
-### DatabaseController
-Classe responsável por gerenciar a conexão com o banco de dados SQLite, execução de migrações e operações CRUD para as principais tabelas.
-
-**Atributos:**
-- `instance (DatabaseController)`: Instância singleton da classe.
-- `_database (Database?)`: Referência privada para a conexão SQLite.
-
-**Principais métodos e descrições**
-
-#### Future<Database> get database
-Retorna a instância do banco de dados; inicializa e abre o banco caso não exista.
-
-**Entrada:** Nenhuma.  
-**Retorno:** `Future<Database>` - instância pronta do banco.
-
-#### Future<Database> _initDB(String filePath)
-Inicializa o banco de dados criando o arquivo físico e executando `_createDB` ou `_onUpgrade` conforme necessário.
-
-**Entrada:**  
-- `filePath (String)`: Nome/ caminho do arquivo de banco de dados.
-**Retorno:** `Future<Database>` - objeto Database inicializado.
-
-#### Future<void> _onUpgrade(Database db, int oldVersion, int newVersion)
-Responsável por executar as migrações entre versões do schema do banco.
-
-**Entrada:**  
-- `db (Database)`: Instância do banco.
-- `oldVersion (int)`: Versão atual do banco.  
-- `newVersion (int)`: Versão-alvo para atualização.  
-**Retorno:** `Future<void>` - operação assíncrona de migração.
-
-#### Future<Medication> createMedication(Medication medication)
-Insere um novo medicamento na tabela `tblMedicamentos`.
-
-**Entrada:**  
-- `medication (Medication)`: Objeto do medicamento a ser salvo.  
-**Retorno:** `Future<Medication>` - O objeto do medicamento com o `id` gerado pelo banco.
-
-#### Future<List<Medication>> getAllMedications()
-Retorna todos os medicamentos cadastrados, ordenados por nome.
-
-**Entrada:** Nenhuma.  
-**Retorno:** `Future<List<Medication>>` - Lista de medicamentos.
-
-#### Future<ScheduledMedication> createScheduledMedication(ScheduledMedication scheduledMedication)
-Insere um novo agendamento na tabela `tblMedicamentosAgendados`.
-
-**Entrada:**  
-- `scheduledMedication (ScheduledMedication)`: O objeto do agendamento a ser salvo.  
-**Retorno:** `Future<ScheduledMedication>` - O objeto do agendamento com o `id` gerado.
-
-#### Future<void> updateScheduledMedication(ScheduledMedication scheduledMedication)
-Atualiza um agendamento existente na tabela `tblMedicamentosAgendados`.
-
-**Entrada:**  
-- `scheduledMedication (ScheduledMedication)`: O objeto do agendamento com os dados atualizados.  
-**Retorno:** `Future<void>` - Operação assíncrona sem retorno.
-
-#### Future<void> deleteScheduledMedication(int id)
-Exclui um agendamento da tabela `tblMedicamentosAgendados` com base no seu id.
-
-**Entrada:**  
-- `id (int)`: ID do agendamento a ser excluído.  
-**Retorno:** `Future<void>` - Operação assíncrona sem retorno.
-
-#### Future<Map<String, List<TodayDose>>> getTodayDoses()
-Busca agendamentos ativos e calcula quais doses são devidas no dia corrente, agrupando por horário (ex.: "08:00").
-
-**Entrada:** Nenhuma.  
-**Retorno:** `Future<Map<String, List<TodayDose>>>` - Mapa onde as chaves são horários e os valores são listas de doses.
-
----
-
-### SchedulesController
-Controlador que gerencia a lógica de agendamentos, interação com `DatabaseController` e `NotificationService`.
-
-**Atributos (observados):**
-- `_dbController`: Referência ao `DatabaseController.instance`.
-- `_notificationService`: Referência ao `NotificationService` para agendar notificações.
-- `selectedDate (Rx<DateTime>)`: Data atualmente selecionada.
-- `schedules (RxList<ScheduledMedication>)`: Lista reativa de agendamentos.
-
-**Principais métodos e descrições**
-
-#### Future<void> fetchSchedulesForSelectedDate()
-Busca do banco todos os agendamentos referentes à `selectedDate` e popula a lista `schedules`.
-
-**Entrada:** Nenhuma (usa `selectedDate`).  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
-#### Future<void> addSchedule(ScheduledMedication scheduledMedication)
-Adiciona um novo agendamento ao banco e agenda notificações relacionadas.
-
-**Entrada:**  
-- `scheduledMedication (ScheduledMedication)`: Objeto do novo agendamento.  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
-#### Future<void> updateSchedule(ScheduledMedication scheduledMedication)
-Atualiza um agendamento existente no banco e reprograma notificações se necessário.
-
-**Entrada:**  
-- `scheduledMedication (ScheduledMedication)`: Objeto com dados atualizados.  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
-#### Future<void> deleteSchedule(int id)
-Remove o agendamento e cancela notificações associadas.
-
-**Entrada:**  
-- `id (int)`: ID do agendamento.  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
-#### Future<void> backfillMissedNotifications()
-Método que reconstrói/agende novamente notificações que foram perdidas ou não criadas (backfill).
-
-**Entrada:** Nenhuma.  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
----
-
-### MedicationController
-Gerencia CRUD e histórico/estoque de medicamentos.
-
-**Principais métodos e descrições**
-
-#### Future<Medication> createMedication(Medication medication)
-Cria um novo medicamento na tabela de medicamentos através do `DatabaseController`.
-
-**Entrada:**  
-- `medication (Medication)`: Objeto com os dados do medicamento.  
-**Retorno:** `Future<Medication>` - Objeto com `id` atribuído.
-
-#### Future<void> updateMedication(Medication medication)
-Atualiza os dados de um medicamento existente.
-
-**Entrada:**  
-- `medication (Medication)`: Objeto com atualizações.  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
-#### Future<void> deleteMedication(int id)
-Marca ou remove o medicamento do banco (dependendo da estratégia de soft-delete do schema).
-
-**Entrada:**  
-- `id (int)`: ID do medicamento.  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
-#### Future<void> restockMedication(int medicationId, double amount, {String? note})
-Adiciona quantidade ao estoque e registra um `StockHistory` com o motivo/observação.
-
-**Entrada:**  
-- `medicationId (int)`: ID do medicamento.  
-- `amount (double)`: Quantidade a adicionar.  
-- `note (String?)`: Observação opcional.  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
----
-
-### NotificationService
-Serviço responsável por interação direta com as APIs de notificações locais (ex.: flutter_local_notifications) para agendar, mostrar e cancelar notificações.
-
-**Principais métodos e descrições**
-
-#### Future<void> init()
-Inicializa o plugin de notificações, configura canais e callbacks onSelectNotification.
-
-**Entrada:** Nenhuma.  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
-#### Future<int> scheduleNotification({required int id, required String title, required String body, required DateTime scheduledDate, String? payload})
-Agenda uma notificação para uma data/hora específica.
-
-**Entrada:**  
-- `id (int)`: Identificador único da notificação.  
-- `title (String)`: Título da notificação.  
-- `body (String)`: Corpo da notificação.  
-- `scheduledDate (DateTime)`: Data e hora agendada.  
-- `payload (String?)`: Dados adicionais opcionais.  
-**Retorno:** `Future<int>` - ID retornado/persistido da notificação (se aplicável).
-
-#### Future<void> cancelNotification(int id)
-Cancela uma notificação agendada localmente pelo seu `id`.
-
-**Entrada:**  
-- `id (int)`: ID da notificação.  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
----
-
-### NotificationController
-Controller que gerencia o mapeamento entre `NotificationModel` e o `NotificationService`, além do histórico de notificações.
-
-**Principais métodos**
-
-#### Future<void> scheduleForModel(NotificationModel model)
-Converte o `NotificationModel` para parâmetros do `NotificationService` e agenda a notificação.
-
-**Entrada:**  
-- `model (NotificationModel)`: Modelo contendo título, corpo, hora e payload.  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
-#### Future<void> cancelByModel(NotificationModel model)
-Cancela notificações baseadas em dados do modelo (ex.: id armazenado).
-
-**Entrada:**  
-- `model (NotificationModel)`: Modelo com referência para cancelar.  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
----
-
-### ProfileController
-Gerencia perfis (pacientes), seleção do perfil ativo e associação de dados (agendamentos, histórico).
-
-**Principais métodos**
-
-#### Future<Profile> createProfile(Profile profile)
-Cria um novo perfil e retorna o registro com `id` gerado.
-
-**Entrada:**  
-- `profile (Profile)`: Dados do perfil a criar.  
-**Retorno:** `Future<Profile>` - Perfil criado com ID.
-
-#### Future<void> updateProfile(Profile profile)
-Atualiza os dados de um perfil existente.
-
-**Entrada:**  
-- `profile (Profile)`: Perfil com alterações.  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
-#### Future<void> deleteProfile(int id)
-Exclui (ou marca como excluído) um perfil e realiza limpeza de dados relacionados se necessário.
-
-**Entrada:**  
-- `id (int)`: ID do perfil.  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
----
-
-### HealthDataController
-Controlador para gerenciar leituras biométricas e métricas de saúde.
-
-**Principais métodos**
-
-#### Future<void> addHealthData(HealthData data)
-Insere um registro de dados de saúde no banco.
-
-**Entrada:**  
-- `data (HealthData)`: Objeto contendo tipo (pressão, glicose), valor, data/hora e observações.  
-**Retorno:** `Future<void>` - Operação assíncrona.
-
-#### Future<List<HealthData>> getHealthDataForProfile(int profileId, {DateTime? from, DateTime? to})
-Retorna leituras filtradas por perfil e período.
-
-**Entrada:**  
-- `profileId (int)`, `from (DateTime?)`, `to (DateTime?)`.  
-**Retorno:** `Future<List<HealthData>>` - Lista de leituras.
-
----
-
-## Modelos (exemplos detalhados)
-
-### ScheduledMedication
-Modelo que representa um agendamento de medicação.
-
-**Atributos (comuns):**
-- `id (int?)`
-- `medicamentoId (int)`
-- `hora (String)` - horário no formato "HH:mm"
-- `dose (double)`
-- `intervalo (int)` - em minutos ou outra unidade conforme implementação
-- `dias (String)` - representação dos dias da semana/periodicidade
-- `dataInicio (String / DateTime?)`
-- `dataFim (String / DateTime?)`
-- `paraSempre (bool)` - se o agendamento não expira
-
-**Métodos utilitários**
-- `toMap()` / `fromMap(Map<String, dynamic>)` para persistência no SQLite.
-
----
-
-### Medication
-**Atributos:**
-- `id (int?)`
-- `nome (String)`
-- `estoque (double)`
-- `tipo (String)`
-- `caminhoImagem (String?)`
-- `observacao (String?)`
-- `dataCriacao (String)`
-- `dataAtualizacao (String)`
-
-**Métodos:**
-- `toMap()` / `fromMap(Map<String, dynamic>)`
-
----
-
-
