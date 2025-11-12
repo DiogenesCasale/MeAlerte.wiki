@@ -90,6 +90,10 @@ Permite ao perfil selecionado alterar o tema visual do aplicativo (claro, escuro
 
 Realiza o envio de notificações de lembretes de agendamentos vinculados a um perfil, apresentando informações como nome do perfil, nome do medicamento, dose e horário. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Exibir-Notifica%C3%A7%C3%B5es) para mais detalhes.
 
+## RF23. Compartilhar Mensagem do Perfil
+
+O usuário, na tela de Perfil, pode compartilhar uma mensagem personalizada com informações básicas do perfil (nome, idade, dados de saúde, etc.) através de aplicativos externos (WhatsApp, e-mail, etc.). Para mais detalhes, Consulte [aqui]() para mais detalhes.
+
 # Requisitos Não Funcionais
 
 Descrevem propriedades do sistema.
