@@ -2,7 +2,7 @@ Os casos de uso descrevem o comportamento básico do sistema. A figura abaixo ex
 
 <img width="1245" height="719" alt="image" src="https://github.com/user-attachments/assets/a600cbd2-0294-4eb5-a97a-de646187e5ba" />
 
-Os únicos atores neste sistema é o usuário, que utiliza o sistema de forma irrestrita. E o sistema, que apresentará notificações dos agendamentos cadastrados pelo usuário.
+O único ator neste sistema é o usuário, que utiliza o sistema de forma irrestrita. O sistema apresentará apenas notificações dos agendamentos cadastrados pelo usuário.
 
 # Casos de Uso
 
