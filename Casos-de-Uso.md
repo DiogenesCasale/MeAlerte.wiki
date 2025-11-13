@@ -165,3 +165,9 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 O sistema exibe mensagens de lembretes dos agendamentos de medicamentos nas notificações do celular do usuário (caso o usuário permita a exibição de notificações do aplicativo). As notificações terão o texto do lembrete composto pelo nome do perfil, medicamento, dose e horário respectivo do agendamento.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Exibir-Notificações).
+
+## RF23. Compartilhar Mensagem do Perfil
+
+O usuário, na tela de Perfil, pode compartilhar uma mensagem personalizada com informações básicas do perfil (nome, idade, dados de saúde, etc.) através de aplicativos externos (WhatsApp, e-mail, etc.).
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso]().
