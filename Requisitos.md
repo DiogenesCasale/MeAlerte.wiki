@@ -92,7 +92,7 @@ Realiza o envio de notificações de lembretes de agendamentos vinculados a um p
 
 ## RF23. Compartilhar Mensagem do Perfil
 
-O usuário, na tela de Perfil, pode compartilhar uma mensagem personalizada com informações básicas do perfil (nome, idade, dados de saúde, etc.) através de aplicativos externos (WhatsApp, e-mail, etc.). Para mais detalhes, Consulte [aqui]() para mais detalhes.
+Permite ao usuário compartilhar uma mensagem personalizada previamente configurada no Perfil, contendo informações como nome do perfil, medicamento, horário do agendamento e demais dados definidos. Na tela "Início" (Home), ao selecionar um agendamento, o usuário pode acessar a opção “Compartilhar”, podendo copiar a mensagem configurada ou enviá-la diretamente por meio de aplicativos externos, como WhatsApp. O sistema monta a mensagem com base nas configurações do perfil e executa o compartilhamento conforme a opção escolhida. Consulte aqui[] para mais detalhes.
 
 # Requisitos Não Funcionais
 
