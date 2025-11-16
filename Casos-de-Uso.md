@@ -166,8 +166,8 @@ O sistema exibe mensagens de lembretes dos agendamentos de medicamentos nas noti
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Exibir-Notificações).
 
-## RF23. Compartilhar Mensagem do Perfil
+## RF23. Compartilhar Mensagem do Medicamento
 
-O usuário, na tela de Perfil, pode compartilhar uma mensagem personalizada com informações básicas do perfil (nome, idade, dados de saúde, etc.) através de aplicativos externos (WhatsApp, e-mail, etc.).
+O usuário, na tela de Perfil, pode configurar uma mensagem personalizada com informações básicas do perfil (nome do perfil, medicamento, hora do agendamento, etc...). Ao acessar a tela "Início"(Home), pode selecionar um agendamento, e clicar na opção "Compartilhar", então poderá copiar a mensagem, ou compartilhar direto através do aplicativo externo do WhatsApp.
 
-Para mais detalhes, consulte o [detalhamento deste caso de uso]().
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Compartilhar-Mensagem-Do-Perfil).
