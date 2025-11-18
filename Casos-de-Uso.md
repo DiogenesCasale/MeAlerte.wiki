@@ -171,3 +171,19 @@ Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.c
 O usuário, na tela de "Perfil", pode configurar uma mensagem personalizada com informações básicas do perfil (nome do perfil, medicamento, hora do agendamento, etc...). Ao acessar a tela "Início"(Home), pode selecionar um agendamento, e clicar na opção "Compartilhar", então poderá copiar a mensagem configurada, ou compartilhar direto através do aplicativo externo do WhatsApp.
 
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Compartilhar-Mensagem-Do-Perfil).
+
+## RF24 – Gerar Relatórios
+Permite ao usuário visualizar relatórios resumidos de uso, incluindo histórico de agendamentos, doses tomadas, notificações e dados de saúde associados ao perfil.  
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Gerar-Relatórios).
+
+## RF25 – Backup de Dados
+Disponibiliza ao usuário opções de exportar e restaurar todos os dados do aplicativo, incluindo backup completo e backup por perfil, utilizando arquivos JSON. Também inclui gerenciamento dos arquivos de backup.
+  
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Backup-De-Dados).
+
+## RF26 – Apagar Todos os Dados
+Permite ao usuário excluir completamente todas as informações do aplicativo através da aba "Backup", removendo tabelas, dados de perfil, histórico e arquivos locais.  
+
+Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Apagar-Todos-Os-Dados).
+
