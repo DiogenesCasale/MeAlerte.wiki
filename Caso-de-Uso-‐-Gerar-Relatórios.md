@@ -13,4 +13,4 @@ Usuário.
 ## Pós-condição:
 - O sistema exibe o relatório selecionado (medicamentos, doses, dados de saúde, notificações etc.).
 - O relatório é apresentado na interface conforme filtros escolhidos.
-- Caso não existam dados suficientes, o sistema exibe mensagem adequada.
+- Caso não existam dados suficientes, o sistema exibe mensagem "Nenhuma dose encontrada no período selecionado".
