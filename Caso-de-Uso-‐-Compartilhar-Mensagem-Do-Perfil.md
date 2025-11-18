@@ -6,7 +6,8 @@ Para maiores informações sobre o requisito, consulte o [RF23](https://github.c
 Usuário.
 
 ## Pré-condição: 
-- O usuário deve estar logado no aplicativo
+- O usuário deve estar logado no aplicativo.
+- O perfil deve possuir 1 ou mais agendamentos.
 
-## Pós-condição:  
-- Os dados do perfil são enviados através do meio selecionado
+## Pós-condição:
+- Os dados do agendamento escolhido são enviados através do meio selecionado, formatados a partir da mensagem do perfil.
