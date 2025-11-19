@@ -200,7 +200,7 @@ Essas configurações são armazenadas diretamente no dispositivo usando a bibli
 
 - jbh_ringtone — utiliza preferências de áudio e toque
 
-#### Para mais informações sobre essa e outras ferramentas, consulte [Tecnologias](https://github.com/DiogenesCasale/MeAlerte/wiki/Tecnologias).
+#### Para mais informações sobre essa e outras bibliotecas, consulte [Tecnologias](https://github.com/DiogenesCasale/MeAlerte/wiki/Tecnologias).
 
 ---
 
