@@ -96,7 +96,7 @@ Caso não existam dados no período selecionado, o sistema exibe a mensagem: **"
 - Mudanças frequentes de período podem gerar múltiplas consultas ao banco.
 - Em períodos longos, a lista pode carregar mais lentamente dependendo do dispositivo.
 
-Diagrama de Sequência
+## Diagrama de Sequência
 
 
 ```mermaid
