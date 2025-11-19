@@ -1342,6 +1342,61 @@ Retorna uma descrição de cada modo de tema.
 
 ---
 
+### BackupScreen
+
+Tela responsável por exibir e gerenciar as operações de backup e restauração do aplicativo. Permite criar um arquivo JSON com todos os dados do usuário e apagar permanentemente todas as informações do app. Utiliza BackupController para controlar as ações e estados, incluindo carregamento e processamento.
+
+**Principais métodos e descrições**
+
+#### Widget build(BuildContext context)
+Constrói a interface principal da tela, incluindo AppBar, card informativo, seção de backup e zona de perigo.
+
+**Entrada:**  
+* context (BuildContext): Contexto atual da tela.  
+**Retorno:** Widget
+
+#### Widget _buildInfoCard()
+Constrói o card informativo explicando o que está incluído no backup e como o usuário pode utilizá-lo.
+
+**Entrada:** Nenhuma.  
+**Retorno:** Widget
+
+#### Widget _buildSectionHeader(String title)
+Cria um cabeçalho de seção estilizado usado para separar visualmente as áreas da tela.
+
+**Entrada:**  
+* title (String): Título da seção.  
+**Retorno:** Widget
+
+#### Widget _buildBackupCard(BackupController controller)
+Constrói o card que exibe a opção de criar backup, utilizando o controller para executar a operação.
+
+**Entrada:**  
+* controller (BackupController): Controlador responsável pelas ações de backup.  
+**Retorno:** Widget
+
+#### Widget _buildDangerCard(BackupController controller)
+Constrói o card da zona de perigo, incluindo a opção de apagar permanentemente todos os dados do aplicativo.
+
+**Entrada:**  
+* controller (BackupController): Controlador responsável por gerenciar a remoção de dados.  
+**Retorno:** Widget
+
+#### Widget _buildActionTile({required IconData icon, required Color iconColor, required String title, required String subtitle, required VoidCallback onTap, required BackupController controller, bool isDanger = false})
+Cria um item de ação reutilizável contendo ícone, título, subtítulo e comportamento ao tocar. Utiliza Obx para reagir ao estado de carregamento do controller, exibindo um indicador de progresso quando necessário.
+
+**Entrada:**  
+* icon (IconData): Ícone exibido ao lado da ação.  
+* iconColor (Color): Cor principal do ícone.  
+* title (String): Título da ação.  
+* subtitle (String): Descrição breve da ação.  
+* onTap (VoidCallback): Função executada ao tocar no item.  
+* controller (BackupController): Controlador para verificar estado de carregamento.  
+* isDanger (bool): Indica se o item representa uma ação crítica (opcional).  
+**Retorno:** Widget
+
+---
+
 ### SoundSelectionScreen / _SoundSelectionScreenState
 
 Tela para seleção de sons de notificação do aplicativo. Permite tocar, parar e selecionar um som, retornando o som selecionado para a tela anterior. Utiliza JbhRingtone para manipulação dos ringtones e ToastService para feedback de erros.
@@ -1488,6 +1543,86 @@ Adiciona novas colunas à `tblPerfil`, cria tabelas (`tblEstoqueMedicamento`, `t
 * db (Database): Instância atual do banco.  
 
 **Retorno:** Future<void>
+
+---
+
+### BackupController
+
+Controlador responsável por gerenciar a criação, restauração e listagem de backups do aplicativo. Ele administra a leitura e escrita de arquivos, solicita permissões, usa autenticação biométrica e fornece feedback ao usuário durante cada processo. Também garante a integridade dos dados antes de sobrescrever arquivos existentes.
+
+**Principais métodos e descrições**
+
+#### Future<void> initialize()
+Inicializa o controlador, verifica se o diretório de backups existe e o cria caso não exista. Em seguida, carrega a lista de backups atuais.
+
+Entrada: Nenhuma.
+Retorno: Future<void>
+
+#### Future<void> loadBackups()
+Carrega todos os backups disponíveis no diretório e atualiza a lista observável.
+
+Entrada: Nenhuma.
+Retorno: Future<void>
+
+#### Future<void> createBackup(BuildContext context)
+Cria um novo backup da base de dados do aplicativo, salva o arquivo no diretório definido e exibe feedback ao usuário.
+
+Entrada:
+* context (BuildContext): Contexto atual para mostrar diálogos e mensagens.
+Retorno: Future<void>
+
+#### Future<void> deleteBackup(String filePath)
+Remove um arquivo de backup específico do sistema de arquivos e atualiza a lista de backups.
+
+Entrada:
+* filePath (String): Caminho do arquivo a ser apagado.
+Retorno: Future<void>
+
+#### Future<void> restoreBackup(BuildContext context, String filePath)
+Restaura um backup escolhido pelo usuário. Isso inclui leitura do arquivo, validação opcional via biometria e substituição dos dados atuais pelos dados do backup. Em seguida, fornece feedback visual.
+
+Entrada:
+* context (BuildContext): Contexto atual para diálogos e mensagens.
+* filePath (String): Caminho do arquivo de backup a ser restaurado.
+Retorno: Future<void>
+
+#### Future<bool> _requestBiometricAuth(BuildContext context)
+Solicita autenticação biométrica ao usuário antes de prosseguir com uma ação sensível, como restaurar um backup. Exibe mensagens apropriadas em caso de falha.
+
+Entrada:
+* context (BuildContext): Contexto atual.
+Retorno: bool
+
+#### Future<String?> _getBackupDirectory()
+Obtém o diretório padrão onde os backups devem ser armazenados, criando-o caso não exista.
+
+Entrada: Nenhuma.
+Retorno: String?
+
+#### Future<void> _saveFileToDirectory(File sourceFile, String targetPath)
+Salva um arquivo no diretório de backups, substituindo qualquer arquivo existente com o mesmo nome.
+
+Entrada:
+* sourceFile (File): Arquivo de origem.
+* targetPath (String): Caminho final para salvar o arquivo.
+Retorno: Future<void>
+
+#### Future<void> _showSnack(BuildContext context, String message)
+Exibe um Snackbar com a mensagem informada.
+
+Entrada:
+* context (BuildContext): Contexto do widget.
+* message (String): Texto exibido.
+Retorno: Future<void>
+
+#### Future<bool> _confirmAction(BuildContext context, String title, String message)
+Exibe um diálogo de confirmação antes de executar ações importantes, como sobrescrever dados.
+
+Entrada:
+* context (BuildContext): Contexto atual.
+* title (String): Título do diálogo.
+* message (String): Mensagem explicativa.
+Retorno: bool
 
 ---
 
