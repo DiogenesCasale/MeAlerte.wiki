@@ -167,6 +167,43 @@ Tabela onde são armazenadas as informações relacionadas à anotações da apl
 
 ---
 
+## Configurações Locais (Fora do Banco de Dados)
+
+Além das tabelas armazenadas no banco SQLite, o aplicativo utiliza um conjunto de informações que não são salvas no banco de dados, pois representam apenas preferências locais do usuário.
+
+Essas configurações são armazenadas diretamente no dispositivo usando a biblioteca shared_preferences, que permite gravar dados simples no formato chave-valor. Por se tratarem de ajustes pessoais do usuário e não de dados estruturados, não fazem parte do modelo relacional e não possuem tabela no banco.
+
+
+## Preferências do Aplicativo (armazenadas via shared_preferences)
+
+### As seguintes informações são exemplos de dados armazenados localmente:
+
+- Tema escolhido pelo usuário (claro, escuro ou seguindo o tema do sistema)
+
+- Preferência para permitir ou não o envio de notificações
+
+- Preferência para habilitar ou desabilitar o som das notificações
+
+- Preferência para habilitar ou desabilitar a vibração
+
+- Seleção de toque personalizado para alertas
+
+- Indicação se o usuário já visualizou o tutorial inicial
+
+- Outras preferências simples relacionadas ao comportamento visual e funcional do aplicativo
+
+### Tecnologias Relacionadas:
+
+- shared_preferences — responsável por armazenar as preferências locais
+
+- flutter_local_notifications — utiliza algumas dessas preferências para configurar alertas
+
+- jbh_ringtone — utiliza preferências de áudio e toque
+
+#### Você pode estar consultando mais informações dessas e de outras tecnologias utilizadas clicando [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Tecnologias).
+
+---
+
 # Diagrama Relacional
 
 #### Foi desenvolvido para representar a estrutura do banco de dados de forma visual, facilitando a compreensão das relações entre as tabelas e os dados. Foi utilizado o [dbdiagram.io](https://dbdiagram.io/d) para criação do diagrama, ele permite que você visualize as tabelas, seus campos, e as relações entre elas.
