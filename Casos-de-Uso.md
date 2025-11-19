@@ -178,7 +178,7 @@ Permite ao usuário visualizar relatórios resumidos de uso, incluindo históric
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Gerar-Relatórios).
 
 ## RF25 – Backup de Dados
-Disponibiliza ao usuário opções de exportar e restaurar todos os dados do aplicativo, incluindo backup completo e backup por perfil, utilizando arquivos JSON. Também inclui gerenciamento dos arquivos de backup.
+Disponibiliza ao usuário opções de exportar e restaurar todos os dados do aplicativo, incluindo backup completo e restauração dos dados atráves desse, utilizando arquivos JSON. Também inclui gerenciamento dos arquivos de backup.
   
 Para mais detalhes, consulte o [detalhamento deste caso de uso](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Backup-De-Dados).
 
