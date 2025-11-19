@@ -1,6 +1,6 @@
 Os casos de uso descrevem o comportamento básico do sistema. A figura abaixo exibe o diagrama de casos de uso do sistema.
 
-<img width="1245" height="719" alt="image" src="https://github.com/user-attachments/assets/a600cbd2-0294-4eb5-a97a-de646187e5ba" />
+<img width="1363" height="837" alt="image" src="https://github.com/user-attachments/assets/f39a06de-684a-4c38-8c75-1f09f103a0bf" />
 
 O único ator neste sistema é o usuário, que utiliza o sistema de forma irrestrita. O sistema apresentará apenas notificações dos agendamentos cadastrados pelo usuário.
 
