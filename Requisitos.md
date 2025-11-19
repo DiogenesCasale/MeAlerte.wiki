@@ -101,7 +101,7 @@ Permite ao usuário gerar e visualizar relatórios sobre os agendamentos, doses 
 Permite ao usuário realizar backup dos dados do aplicativo, podendo restaura-los se necessário. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Backup-De-Dados) para mais detalhes.
 
 ## RF26 - Apagar Todos os Dados
-Permite ao usuário excluir todos os dados do aplicativo, removendo tabelas, dados de perfil, histórico e arquivos locais. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Gerar-Relat%C3%B3rios) para mais detalhes.
+Permite ao usuário excluir todos os dados do aplicativo, removendo tabelas, dados de perfil, histórico e arquivos locais. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Apagar-Todos-Os-Dados) para mais detalhes.
 
 # Requisitos Não Funcionais
 
