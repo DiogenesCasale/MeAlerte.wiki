@@ -90,9 +90,18 @@ Permite ao perfil selecionado alterar o tema visual do aplicativo (claro, escuro
 
 Realiza o envio de notificações de lembretes de agendamentos vinculados a um perfil, apresentando informações como nome do perfil, nome do medicamento, dose e horário. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Exibir-Notifica%C3%A7%C3%B5es) para mais detalhes.
 
-## RF23. Compartilhar Mensagem do Perfil
+## RF23 - Compartilhar Mensagem do Perfil
 
 Permite ao usuário compartilhar uma mensagem personalizada previamente configurada no Perfil, contendo informações como nome do perfil, medicamento, horário do agendamento e demais dados definidos. Na tela "Início" (Home), ao selecionar um agendamento, o usuário pode acessar a opção “Compartilhar”, podendo copiar a mensagem configurada ou enviá-la diretamente por meio de aplicativos externos, como WhatsApp. O sistema monta a mensagem com base nas configurações do perfil e executa o compartilhamento conforme a opção escolhida. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Compartilhar-Mensagem-Do-Perfil). para mais detalhes.
+
+## RF24 - Gerar Relatórios
+Permite ao usuário gerar e visualizar relatórios sobre os agendamentos, doses tomadas, notificações e dados de saúde associados ao perfil. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Gerar-Relat%C3%B3rios) para mais detalhes.
+
+## RF25 - Backup de Dados
+Permite ao usuário realizar backup dos dados do aplicativo, podendo restaura-los se necessário. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Backup-De-Dados) para mais detalhes.
+
+## RF26 - Apagar Todos os Dados
+Permite ao usuário excluir todos os dados do aplicativo, removendo tabelas, dados de perfil, histórico e arquivos locais. Consulte [aqui](https://github.com/DiogenesCasale/MeAlerte/wiki/Caso-de-Uso-%E2%80%90-Gerar-Relat%C3%B3rios) para mais detalhes.
 
 # Requisitos Não Funcionais
 
