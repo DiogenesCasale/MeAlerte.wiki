@@ -1,4 +1,5 @@
-<img width="913" height="800" alt="image" src="https://github.com/user-attachments/assets/51a96b89-40d6-4664-8101-61c6cd969a3a" />
+<img width="1370" height="621" alt="image" src="https://github.com/user-attachments/assets/d68b3e26-38c4-4095-a87b-da1f53b5a4e0" />
+
 
 [Para uma melhor visualização, clique aqui.](https://www.figma.com/board/UIuydy7kxZVZXuYVY1NYi9/DIAGRAMA-DE-CLASSES?node-id=0-1&t=34ImIT8TJ0FU88SR-1)
 ## 🏠 Estrutura Principal
