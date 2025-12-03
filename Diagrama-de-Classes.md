@@ -256,6 +256,36 @@ Exibe um banner de aviso quando o horário está marcado como edição única (`
 
 ---
 
+### UsageReportScreen
+
+Tela responsável por exibir o relatório de uso e previsão de duração dos medicamentos cadastrados. Lista todos os medicamentos, calcula automaticamente os dias restantes de estoque e permite visualizar o histórico completo de movimentações (entradas e saídas). Também apresenta alertas visuais quando o estoque está baixo.
+
+**Principais métodos e descrições**
+
+#### Widget build(BuildContext context)
+Constrói toda a interface da tela, incluindo lista de medicamentos, carregamento reativo via GetX e exibição de estado vazio quando não há registros.
+
+Entrada:
+* context (BuildContext): Contexto atual da aplicação.
+Retorno: Widget
+
+#### Widget _buildUsageCard(dynamic medication, double daysRemaining)
+Cria o card individual de cada medicamento, exibindo nome, estoque atual, previsão de dias restantes e botão para visualização de histórico.
+
+Entrada:
+* medication (dynamic): Dados completos do medicamento.
+* daysRemaining (double): Quantidade estimada de dias restantes de estoque.
+Retorno: Widget
+
+#### void _showHistoryModal(int medicationId)
+Exibe um modal inferior apresentando todo o histórico de movimentações do medicamento selecionado, incluindo entradas e saídas, com data e quantidade.
+
+Entrada:
+* medicationId (int): ID do medicamento para buscar o histórico.
+Retorno: void
+
+---
+
 ### DosesReportScreen
 
 Tela responsável por apresentar o relatório de doses tomadas, perdidas e totais em um intervalo de datas selecionado. Permite filtrar períodos rápidos, definir datas personalizadas e visualizar estatísticas detalhadas, aderência e lista agrupada por dia. Também utiliza o controlador para atualização dinâmica das informações exibidas.
