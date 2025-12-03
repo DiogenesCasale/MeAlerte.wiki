@@ -84,6 +84,21 @@ O aplicativo MeAlerte foi desenvolvido com foco em criar uma solução multiplat
 - **Objetivo**: Informações do dispositivo.
 - **Descrição**: Fornece detalhes sobre o dispositivo, como modelo, sistema operacional, versão e outros dados importantes para otimização e diagnóstico.
 
+### **pdf** – ^3.11.3
+
+- **Objetivo**: Criação e manipulação de PDFs.
+- **Descrição**: Biblioteca utilizada para gerar documentos em PDF diretamente no Flutter. Permite criar layouts personalizados com textos, imagens, tabelas e outros elementos gráficos. É ideal para gerar relatórios, comprovantes, documentos exportáveis e conteúdos impressos dentro do próprio app.
+
+### **printing** – ^5.13.1
+
+- **Objetivo**: Impressão e geração de arquivos no Android/iOS.
+- **Descrição**: Trabalha em conjunto com a biblioteca pdf, permitindo visualizar, compartilhar e enviar documentos PDF para impressão em dispositivos físicos. Também possibilita salvar arquivos gerados no dispositivo, tornando o fluxo de geração de relatórios e documentos mais completo e integrado ao sistema do usuário.
+
+### **csv** – ^6.0.0
+
+- **Objetivo**: Exportação e leitura de dados em CSV.
+- **Descrição**: Biblioteca utilizada para criar, ler e manipular arquivos no formato CSV (Comma-Separated Values). É especialmente útil para exportar listas, tabelas, relatórios e dados estruturados de forma simples, permitindo que o usuário abra essas informações em aplicativos externos como Excel, Google Sheets, LibreOffice, entre outros.
+
 ## Outras Ferramentas:
 - **IDE:** O desenvolvimento foi realizado utilizando Visual Studio Code (versão 1.103.2), com plugins para Flutter e Dart que facilitam a codificação, depuração e testes.
 
