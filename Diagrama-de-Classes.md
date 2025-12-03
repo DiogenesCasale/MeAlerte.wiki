@@ -1627,6 +1627,59 @@ Retorno: bool
 
 ---
 
+### ReportController
+
+Controlador responsável por gerenciar a geração, filtragem e organização dos dados de relatório relacionados às doses de medicamentos. Ele realiza a busca no banco de dados, expande agendamentos, identifica doses tomadas, perdidas ou excluídas e calcula estatísticas de adesão, além de atualizar dinamicamente o período selecionado.
+
+**Principais métodos e descrições**
+
+#### Future<void> _initializeReport()
+Inicializa o controlador, aguardando o carregamento do perfil e, após isso, executa a busca inicial dos dados do relatório.
+
+Entrada: Nenhuma.
+Retorno: Future<void>
+
+#### Future<void> changePeriod(ReportPeriod period)
+Atualiza o período selecionado do relatório e ajusta automaticamente as datas de início e fim com base na opção escolhida.
+
+Entrada:
+* period (ReportPeriod): Período selecionado.
+Retorno: Future<void>
+
+#### Future<void> setCustomPeriod(DateTime start, DateTime end)
+Define um intervalo de datas personalizado informado pelo usuário e atualiza o relatório.
+
+Entrada:
+* start (DateTime): Data inicial.
+* end (DateTime): Data final.
+Retorno: Future<void>
+
+#### Future<void> fetchReport()
+Carrega todos os dados necessários para o relatório, incluindo doses tomadas, agendamentos, doses excluídas e identificação de doses perdidas. Também ordena os resultados e atualiza as estatísticas.
+
+Entrada: Nenhuma.
+Retorno: Future<void>
+
+#### void _calculateStatistics()
+Calcula estatísticas gerais do relatório, como total de doses, doses tomadas, doses perdidas e taxa de adesão.
+
+Entrada: Nenhuma.
+Retorno: void
+
+#### Future<void> reloadReport()
+Recarrega o relatório completo, útil quando há mudanças no perfil ou quando o usuário solicita atualização manual.
+
+Entrada: Nenhuma.
+Retorno: Future<void>
+
+#### String getPeriodDescription()
+Retorna uma descrição legível do período selecionado, incluindo intervalos personalizados quando aplicável.
+
+Entrada: Nenhuma.
+Retorno: String
+
+---
+
 ### SchedulesController
 
 Controlador responsável por gerenciar todos os agendamentos de medicamentos, incluindo carregamento de dados do banco, marcação e desmarcação de doses, atualização de estoque e reagendamento de notificações. Ele depende de outros controladores como ProfileController, MedicationController e NotificationController para realizar suas operações.
