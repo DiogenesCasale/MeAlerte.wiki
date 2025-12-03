@@ -256,6 +256,93 @@ Exibe um banner de aviso quando o horário está marcado como edição única (`
 
 ---
 
+### DosesReportScreen
+
+Tela responsável por apresentar o relatório de doses tomadas, perdidas e totais em um intervalo de datas selecionado. Permite filtrar períodos rápidos, definir datas personalizadas e visualizar estatísticas detalhadas, aderência e lista agrupada por dia. Também utiliza o controlador para atualização dinâmica das informações exibidas.
+
+**Principais métodos e descrições**
+
+#### Widget build(BuildContext context)
+Constrói toda a interface da tela, incluindo filtros, estatísticas, indicador de aderência e lista das doses agrupadas por dia.
+
+Entrada:
+* context (BuildContext): Contexto atual da aplicação.
+Retorno: Widget
+
+#### Widget _buildPeriodChip(String label, ReportPeriod period, ReportController controller)
+Cria um chip de seleção usado para alterar rapidamente o período do relatório.
+
+Entrada:
+* label (String): Texto exibido no chip.
+* period (ReportPeriod): Período representado pelo chip.
+* controller (ReportController): Controlador usado para atualizar o período.
+Retorno: Widget
+
+#### Widget _buildDateButton(BuildContext context, String label, DateTime date, Function(DateTime) onDateSelected)
+Cria um botão de seleção de data utilizando o seletor nativo do Flutter.
+
+Entrada:
+* context (BuildContext): Contexto atual.
+* label (String): Texto exibido no botão.
+* date (DateTime): Data atual selecionada.
+* onDateSelected (Function(DateTime)): Função chamada ao escolher nova data.
+Retorno: Widget
+
+#### Widget _buildStatCard(String label, String value, IconData icon, Color color)
+Constrói um card exibindo um valor estatístico do relatório, acompanhado de ícone e título.
+
+Entrada:
+* label (String): Nome da estatística.
+* value (String): Valor calculado.
+* icon (IconData): Ícone representativo.
+* color (Color): Cor associada ao card.
+Retorno: Widget
+
+#### Widget _buildDateGroup(String date, List<ReportData> doses)
+Agrupa e exibe todas as doses referentes a uma mesma data.
+
+Entrada:
+* date (String): Data agrupada.
+* doses (List<ReportData>): Lista de doses referentes à data.
+Retorno: Widget
+
+#### Widget _buildDoseCard(ReportData dose)
+Exibe um card completo contendo detalhes de uma dose específica, incluindo horário, imagem, quantidade, status e observações.
+
+Entrada:
+* dose (ReportData): Dados completos da dose exibida.
+Retorno: Widget
+
+#### IconData _getAdherenceIcon(double rate)
+Define qual ícone melhor representa a taxa de aderência atual.
+
+Entrada:
+* rate (double): Taxa de aderência calculada.
+Retorno: IconData
+
+#### Color _getAdherenceColor(double rate)
+Define a cor que representa visualmente o nível de aderência.
+
+Entrada:
+* rate (double): Taxa de aderência calculada.
+Retorno: Color
+
+#### List<Color> _getAdherenceGradient(double rate)
+Retorna o gradiente utilizado no card de aderência, baseado na taxa atual.
+
+Entrada:
+* rate (double): Taxa de aderência calculada.
+Retorno: List<Color>
+
+#### String _getAdherenceMessage(double rate)
+Retorna uma mensagem correspondente ao nível de aderência do usuário.
+
+Entrada:
+* rate (double): Taxa de aderência.
+Retorno: String
+
+---
+
 ### ScheduleListScreen
 Lista todos os agendamentos ativos e concluídos.
 
