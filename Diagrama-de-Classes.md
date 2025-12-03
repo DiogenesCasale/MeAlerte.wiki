@@ -1515,6 +1515,32 @@ Cria um item de ação reutilizável contendo ícone, título, subtítulo e comp
 
 ---
 
+### ReportsScreen
+
+**Principais métodos e descrições**
+
+#### Widget build(BuildContext context)
+Constrói a tela principal de relatórios utilizando um `DefaultTabController` com duas abas: "Doses" e "Uso e Estoque". Define o layout contendo `AppBar`, `TabBar` e `TabBarView`, além das cores e estilos aplicados. Retorna a estrutura completa da interface.
+
+**Atributos e suas funções**
+
+#### StatelessWidget
+A classe estende `StatelessWidget`, indicando que a tela não mantém estado interno.
+
+#### int length = 2
+Define que o `DefaultTabController` terá duas abas.
+
+#### AppBar appBar
+Barra superior exibindo o título "Relatórios", com cores, estilos e o `TabBar` incorporado.
+
+#### TabBar tabs
+Contém duas abas: "Doses" e "Uso e Estoque", com cores personalizadas e indicador ativo.
+
+#### TabBarView children
+Gerencia o conteúdo exibido para cada aba, mostrando `DosesReportScreen` na primeira e `UsageReportScreen` na segunda.
+
+---
+
 ### SoundSelectionScreen / _SoundSelectionScreenState
 
 Tela para seleção de sons de notificação do aplicativo. Permite tocar, parar e selecionar um som, retornando o som selecionado para a tela anterior. Utiliza JbhRingtone para manipulação dos ringtones e ToastService para feedback de erros.
